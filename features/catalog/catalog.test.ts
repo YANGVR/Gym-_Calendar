@@ -76,7 +76,7 @@ describe("머신 목록", () => {
     }
   });
 
-  it("사진을 아직 구하지 못한 머신 모델은 두 개뿐이고, 나머지는 실제 파일이 있다", () => {
+  it("사진을 아직 구하지 못한 머신 모델은 세 개뿐이고, 나머지는 실제 파일이 있다", () => {
     const missing: string[] = [];
     for (const part of PARTS) {
       for (const exercise of exercisesOf(part)) {
@@ -92,7 +92,7 @@ describe("머신 목록", () => {
         }
       }
     }
-    expect(missing.sort()).toEqual(["T바 로우|Prime", "레터럴 레이즈|Technogym"]);
+    expect(missing.sort()).toEqual(["T바 로우|Prime", "레그 프레스|Star Trac", "레터럴 레이즈|Technogym"]);
   });
 
   it("모든 종목·브랜드에 머신 모델이 하나 이상 있고, 같은 브랜드 안에서 이름이 겹치지 않는다", () => {
@@ -212,7 +212,7 @@ describe("머신 목록", () => {
 
 describe("안쪽·바깥쪽 겸용 머신", () => {
   it("같은 모델이 어덕션과 어브덕션에 모두 있으면 두 방향을 고를 수 있다", () => {
-    const model = "Instinct Dual Inner Outer Thigh (9NL-D1015)";
+    const model = "Inspiration Abduction/Adduction (IP-S1319)";
 
     expect(sideVariants("힙 어덕션", "Star Trac", model)?.map((side) => side.exercise)).toEqual(["힙 어덕션", "힙 어브덕션"]);
     expect(sideVariants("힙 어브덕션", "Star Trac", model)?.map((side) => side.exercise)).toEqual(["힙 어덕션", "힙 어브덕션"]);

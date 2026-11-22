@@ -1497,98 +1497,6 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Panatta Fit Evo Torsion Machine (1FE066)", category: "Pin", src: "/machines/x-panatta-fit-evo-torsion-machine-1fe066-9f6fdd.jpg" },
     { name: "Panatta Freeweight HP Combo Twist (1HP506)", category: "Plate", src: "/machines/x-panatta-freeweight-hp-combo-twist-1hp506-229b62.jpg" },
   ],
-  "체스트 프레스|Star Trac": [
-    { name: "Instinct Chest Press (9NL-S2100)", category: "Pin", src: "/machines/star-trac-instinct-chest-press.jpg" },
-    { name: "Instinct Dual Multi-Press (9NL-D2120)", category: "Pin", src: "/machines/star-trac-instinct-dual-multi-press.jpg" },
-    { name: "Inspiration Chest Press (IPVP5)", category: "Pin", src: "/machines/star-trac-inspiration-chest-press.jpg" },
-  ],
-  "펙덱 플라이|Star Trac": [
-    { name: "Instinct Dual Pectoral Fly Rear Deltoid (9NL-D2110)", category: "Pin", src: "/machines/star-trac-instinct-dual-pectoral-fly-rear-deltoid.jpg" },
-    { name: "Inspiration Pec Fly/Rear Deltoid (IPPF5)", category: "Pin", src: "/machines/star-trac-inspiration-pec-fly-rear-deltoid.jpg" },
-  ],
-  "리어 델트 머신|Star Trac": [
-    { name: "Instinct Dual Pectoral Fly Rear Deltoid (9NL-D2110)", category: "Pin", src: "/machines/star-trac-instinct-dual-pectoral-fly-rear-deltoid.jpg" },
-    { name: "Inspiration Pec Fly/Rear Deltoid (IPPF5)", category: "Pin", src: "/machines/star-trac-inspiration-pec-fly-rear-deltoid.jpg" },
-  ],
-  "숄더 프레스|Star Trac": [
-    { name: "Instinct Dual Multi-Press (9NL-D2120)", category: "Pin", src: "/machines/star-trac-instinct-dual-multi-press.jpg" },
-    { name: "Instinct Shoulder Press (9NL-S4100)", category: "Pin", src: "/machines/star-trac-instinct-shoulder-press.jpg" },
-    { name: "Inspiration Shoulder Press (IPSP5)", category: "Pin", src: "/machines/star-trac-inspiration-shoulder-press.jpg" },
-  ],
-  "렛풀다운|Star Trac": [
-    { name: "Instinct Lat Pull Down (9NL-S3310)", category: "Pin", src: "/machines/star-trac-instinct-lat-pull-down.jpg" },
-    { name: "Instinct Dual Lat Pull Down Vertical Row (9NL-D3340)", category: "Pin", src: "/machines/star-trac-instinct-dual-lat-pull-down-vertical-row.jpg" },
-    { name: "Inspiration Lat Pull Down (IPPD5)", category: "Pin", src: "/machines/star-trac-inspiration-lat-pull-down.jpg" },
-  ],
-  "시티드 로우|Star Trac": [
-    { name: "Instinct Vertical Row (9NL-S3320)", category: "Pin", src: "/machines/star-trac-instinct-vertical-row.jpg" },
-    { name: "Instinct Dual Lat Pull Down Vertical Row (9NL-D3340)", category: "Pin", src: "/machines/star-trac-instinct-dual-lat-pull-down-vertical-row.jpg" },
-    { name: "Inspiration Vertical Row (IPVR5)", category: "Pin", src: "/machines/star-trac-inspiration-vertical-row.jpg" },
-  ],
-  "바이셉 컬|Star Trac": [
-    { name: "Instinct Dual Biceps Curl Triceps Extension (9NL-D5120)", category: "Pin", src: "/machines/star-trac-instinct-dual-biceps-curl-triceps-extension.jpg" },
-    { name: "Inspiration Biceps Curl (IPBC5)", category: "Pin", src: "/machines/star-trac-inspiration-biceps-curl.jpg" },
-    { name: "Inspiration Bilateral Arm Curl (IPBA5)", category: "Pin", src: "/machines/star-trac-inspiration-bilateral-arm-curl.jpg" },
-  ],
-  "트라이셉스 익스텐션|Star Trac": [
-    { name: "Instinct Dual Biceps Curl Triceps Extension (9NL-D5120)", category: "Pin", src: "/machines/star-trac-instinct-dual-biceps-curl-triceps-extension.jpg" },
-    { name: "Inspiration Triceps Extension (IPTE5)", category: "Pin", src: "/machines/star-trac-inspiration-triceps-extension.jpg" },
-  ],
-  "레그 익스텐션|Star Trac": [
-    { name: "Instinct Leg Extension (9NL-S1010)", category: "Pin", src: "/machines/star-trac-instinct-leg-extension.jpg" },
-    { name: "Instinct Dual Leg Extension Leg Curl (9NL-D1014)", category: "Pin", src: "/machines/star-trac-instinct-dual-leg-extension-leg-curl.jpg" },
-    { name: "Inspiration Leg Extension (IPLE5)", category: "Pin", src: "/machines/star-trac-inspiration-leg-extension.jpg" },
-  ],
-  "레그 컬|Star Trac": [
-    { name: "Instinct Leg Curl (9NL-S1011)", category: "Pin", src: "/machines/star-trac-instinct-leg-curl.jpg" },
-    { name: "Instinct Dual Leg Extension Leg Curl (9NL-D1014)", category: "Pin", src: "/machines/star-trac-instinct-dual-leg-extension-leg-curl.jpg" },
-    { name: "Inspiration Leg Curl (IPLC5)", category: "Pin", src: "/machines/star-trac-inspiration-leg-curl.jpg" },
-  ],
-  "레그 프레스|Star Trac": [
-    { name: "Instinct Dual Leg Press Calf Raise (9NL-D1013)", category: "Pin", src: "/machines/star-trac-instinct-dual-leg-press-calf-raise.jpg" },
-    { name: "Inspiration Leg Press (IPLP5)", category: "Pin", src: "/machines/star-trac-inspiration-leg-press.jpg" },
-  ],
-  "시티드 카프 레이즈|Star Trac": [
-    { name: "45° Calf Press", category: "Pin", src: "/machines/star-trac-45-calf-press.jpg" },
-    { name: "Instinct Dual Leg Press Calf Raise (9NL-D1013)", category: "Pin", src: "/machines/star-trac-instinct-dual-leg-press-calf-raise.jpg" },
-    { name: "Inspiration Leg Press (IPLP5)", category: "Pin", src: "/machines/star-trac-inspiration-leg-press.jpg" },
-  ],
-  "힙 어덕션|Star Trac": [
-    { name: "Instinct Dual Inner Outer Thigh (9NL-D1015)", category: "Pin", src: "/machines/star-trac-instinct-dual-inner-outer-thigh.jpg" },
-    { name: "Inspiration Abduction/Adduction (IPAA5)", category: "Pin", src: "/machines/star-trac-inspiration-abduction-adduction.jpg" },
-  ],
-  "힙 어브덕션|Star Trac": [
-    { name: "Instinct Dual Inner Outer Thigh (9NL-D1015)", category: "Pin", src: "/machines/star-trac-instinct-dual-inner-outer-thigh.jpg" },
-    { name: "Inspiration Abduction/Adduction (IPAA5)", category: "Pin", src: "/machines/star-trac-inspiration-abduction-adduction.jpg" },
-  ],
-  "글루트 머신|Star Trac": [
-    { name: "Instinct Glute Press (9NL-S1012)", category: "Pin", src: "/machines/star-trac-instinct-glute-press.jpg" },
-    { name: "Inspiration Glute Press (IPGM5)", category: "Pin", src: "/machines/star-trac-inspiration-glute-press.jpg" },
-  ],
-  "토르소 로테이션 머신|Star Trac": [
-    { name: "Instinct Rotary Torso (9NL-S6300)", category: "Pin", src: "/machines/star-trac-instinct-rotary-torso.jpg" },
-    { name: "Inspiration Rotary Torso (IPRT5)", category: "Pin", src: "/machines/star-trac-inspiration-rotary-torso.jpg" },
-  ],
-  "어브도미널 크런치 머신|Star Trac": [
-    { name: "Instinct Dual Abdominal Lower Back (9NL-D6330)", category: "Pin", src: "/machines/star-trac-instinct-dual-abdominal-lower-back.jpg" },
-    { name: "Inspiration Abdominal Crunch (IPAC5)", category: "Pin", src: "/machines/star-trac-inspiration-abdominal-crunch.jpg" },
-  ],
-  "백 익스텐션 머신|Star Trac": [
-    { name: "Instinct Dual Abdominal Lower Back (9NL-D6330)", category: "Pin", src: "/machines/star-trac-instinct-dual-abdominal-lower-back.jpg" },
-    { name: "Inspiration Back Extension (IPBE5)", category: "Pin", src: "/machines/star-trac-inspiration-back-extension.jpg" },
-  ],
-  "케이블 크로스오버|Star Trac": [
-    { name: "Instinct Dual Adjustable Pulley (9NL-D2002)", category: "Pin", src: "/machines/star-trac-instinct-dual-adjustable-pulley.jpg" },
-  ],
-  "레터럴 레이즈|Star Trac": [
-    { name: "Inspiration Deltoid Raise (IPDR5)", category: "Pin", src: "/machines/star-trac-inspiration-deltoid-raise.jpg" },
-  ],
-  "트라이셉스 딥 머신|Star Trac": [
-    { name: "Inspiration Tricep Dip (IPTD5)", category: "Pin", src: "/machines/star-trac-inspiration-tricep-dip.jpg" },
-  ],
-  "풀오버 머신|Star Trac": [
-    { name: "Inspiration Pull Over (IPPO5)", category: "Pin", src: "/machines/star-trac-inspiration-pull-over.jpg" },
-  ],
   "인클라인 프레스|Newtech": [
     { name: "ON HIM Incline Chest Press", category: "Pin", src: "/machines/newtech-on-him-11-incline-chest-press.jpg" },
     { name: "ADVANCE Incline Chest Press", category: "Pin", src: "/machines/newtech-advance-5-incline-chest-press.jpg" },
@@ -1821,5 +1729,66 @@ export const MODELS: Record<string, MachineModel[]> = {
   "케이블 크로스오버|Paramount": [
     { name: "FS-70 Functional Trainer", category: "Pin", src: "/machines/paramount-fs-70-functional-trainer.jpg" },
     { name: "FS-100 Functional Trainer", category: "Pin", src: "/machines/paramount-fs-100-fitness-line-functional-trainer.jpg" },
+  ],
+  "레그 익스텐션|Star Trac": [
+    { name: "Inspiration Leg Extension (IP-S1314)", category: "Pin", src: "/machines/star-trac-official-leg-extension.jpg" },
+  ],
+  "레그 컬|Star Trac": [
+    { name: "Inspiration Leg Curl (IP-S1315)", category: "Pin", src: "/machines/star-trac-official-leg-curl.jpg" },
+  ],
+  "레그 프레스|Star Trac": [
+    { name: "Inspiration Leg Press (IP-S1313)", category: "Pin" },
+  ],
+  "글루트 머신|Star Trac": [
+    { name: "Inspiration Glute Press (IP-S1317)", category: "Pin", src: "/machines/star-trac-official-glute-press.jpg" },
+  ],
+  "힙 어덕션|Star Trac": [
+    { name: "Inspiration Abduction/Adduction (IP-S1319)", category: "Pin", src: "/machines/star-trac-official-abduction-adduction.jpg" },
+  ],
+  "힙 어브덕션|Star Trac": [
+    { name: "Inspiration Abduction/Adduction (IP-S1319)", category: "Pin", src: "/machines/star-trac-official-abduction-adduction.jpg" },
+  ],
+  "체스트 프레스|Star Trac": [
+    { name: "Inspiration Chest Press (IP-S2304)", category: "Pin", src: "/machines/star-trac-official-chest-press.jpg" },
+  ],
+  "시티드 로우|Star Trac": [
+    { name: "Inspiration Row (IP-S3342)", category: "Pin", src: "/machines/star-trac-official-row.jpg" },
+  ],
+  "렛풀다운|Star Trac": [
+    { name: "Inspiration Lat Pull Down (IP-S3341)", category: "Pin", src: "/machines/star-trac-official-lat-pull-down.jpg" },
+  ],
+  "펙덱 플라이|Star Trac": [
+    { name: "Inspiration Pec Fly/Rear Deltoid (IP-S2305)", category: "Pin", src: "/machines/star-trac-official-pec-fly-rear-deltoid.jpg" },
+  ],
+  "리어 델트 머신|Star Trac": [
+    { name: "Inspiration Pec Fly/Rear Deltoid (IP-S2305)", category: "Pin", src: "/machines/star-trac-official-pec-fly-rear-deltoid.jpg" },
+  ],
+  "숄더 프레스|Star Trac": [
+    { name: "Inspiration Shoulder Press (IP-S4305)", category: "Pin", src: "/machines/star-trac-official-shoulder-press.jpg" },
+  ],
+  "레터럴 레이즈|Star Trac": [
+    { name: "Inspiration Deltoid Raise (IP-S4306)", category: "Pin", src: "/machines/star-trac-official-deltoid-raise.jpg" },
+  ],
+  "바이셉 컬|Star Trac": [
+    { name: "Inspiration Biceps Curl (IP-S5307)", category: "Pin", src: "/machines/star-trac-official-biceps-curl.jpg" },
+    { name: "Inspiration Bilateral Arm Curl (IP-S5309)", category: "Pin", src: "/machines/star-trac-official-bilateral-arm-curl.jpg" },
+  ],
+  "트라이셉스 딥 머신|Star Trac": [
+    { name: "Inspiration Triceps Press (IP-S5308)", category: "Pin", src: "/machines/star-trac-official-triceps-press.jpg" },
+  ],
+  "트라이셉스 익스텐션|Star Trac": [
+    { name: "Inspiration Triceps Extension (IP-S5310)", category: "Pin", src: "/machines/star-trac-official-triceps-extension.jpg" },
+  ],
+  "어브도미널 크런치 머신|Star Trac": [
+    { name: "Inspiration Abdominal Machine (IP-S6331)", category: "Pin", src: "/machines/star-trac-official-abdominal.jpg" },
+  ],
+  "백 익스텐션 머신|Star Trac": [
+    { name: "Inspiration Back Extension (IP-S3343)", category: "Pin", src: "/machines/star-trac-official-back-extension.jpg" },
+  ],
+  "케이블 크로스오버|Star Trac": [
+    { name: "Inspiration Dual Adjustable Pulley (IP-D9302)", category: "Pin", src: "/machines/star-trac-official-dual-adjustable-pulley.jpg" },
+  ],
+  "시티드 카프 레이즈|Star Trac": [
+    { name: "45° Calf Press", category: "Pin", src: "/machines/star-trac-45-calf-press.jpg" },
   ],
 };

@@ -163,7 +163,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "풀오버 머신",
-      brands: ["Hammer Strength", "Technogym", "Gym80", "Prime", "Nautilus", "Atlantis", "Panatta", "Star Trac"],
+      brands: ["Hammer Strength", "Technogym", "Gym80", "Prime", "Nautilus", "Atlantis", "Panatta"],
       steps: [
         "좌석 높이를 맞추고 벨트를 채운 뒤 팔꿈치를 패드에 올리고 시작 자세를 잡습니다.",
         "팔꿈치로 패드를 밀어 팔을 머리 위에서 몸 앞쪽으로 크게 호를 그리며 내립니다.",
@@ -387,7 +387,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "토르소 로테이션 머신",
-      brands: ["Hammer Strength", "Life Fitness", "Technogym", "Cybex", "Gym80", "Prime", "Nautilus", "Matrix", "Precor", "Hoist", "Panatta", "Star Trac", "Newtech"],
+      brands: ["Hammer Strength", "Life Fitness", "Technogym", "Cybex", "Gym80", "Prime", "Nautilus", "Matrix", "Precor", "Hoist", "Panatta", "Newtech"],
       steps: [
         "의자에 앉아 무릎과 허벅지를 패드에 고정하고 가슴 패드와 핸들을 잡습니다.",
         "골반은 고정한 채 상체만 한쪽으로 천천히 회전해 옆구리를 수축합니다.",

@@ -76,7 +76,7 @@ describe("머신 목록", () => {
     }
   });
 
-  it("사진을 아직 구하지 못한 머신 모델은 세 개뿐이고, 나머지는 실제 파일이 있다", () => {
+  it("사진을 아직 구하지 못한 머신 모델은 두 개뿐이고, 나머지는 실제 파일이 있다", () => {
     const missing: string[] = [];
     for (const part of PARTS) {
       for (const exercise of exercisesOf(part)) {
@@ -92,7 +92,7 @@ describe("머신 목록", () => {
         }
       }
     }
-    expect(missing.sort()).toEqual(["T바 로우|Prime", "레그 프레스|Star Trac", "레터럴 레이즈|Technogym"]);
+    expect(missing.sort()).toEqual(["T바 로우|Prime", "레터럴 레이즈|Technogym"]);
   });
 
   it("모든 종목·브랜드에 머신 모델이 하나 이상 있고, 같은 브랜드 안에서 이름이 겹치지 않는다", () => {

@@ -1737,7 +1737,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Inspiration Leg Curl (IP-S1315)", category: "Pin", src: "/machines/star-trac-official-leg-curl.jpg" },
   ],
   "레그 프레스|Star Trac": [
-    { name: "Inspiration Leg Press (IP-S1313)", category: "Pin" },
+    { name: "Inspiration Leg Press (IP-S1313)", category: "Pin", src: "/machines/star-trac-official-leg-press.jpg" },
   ],
   "글루트 머신|Star Trac": [
     { name: "Inspiration Glute Press (IP-S1317)", category: "Pin", src: "/machines/star-trac-official-glute-press.jpg" },

@@ -15,6 +15,7 @@ export {
   partOf,
   partOfCombo,
   partsOf,
+  sideVariants,
   type ExerciseKind,
   type MachineCategory,
   type MachineModel,

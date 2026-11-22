@@ -18,6 +18,7 @@ import {
   KINDS,
   partOfCombo,
   partsOf,
+  sideVariants,
   EQUIPMENT,
   equipmentOf,
   freeWeightExercises,
@@ -55,6 +56,9 @@ describe("머신 목록", () => {
       "Atlantis",
       "Hoist",
       "Panatta",
+      "Star Trac",
+      "Newtech",
+      "Paramount",
     ]);
   });
 
@@ -203,5 +207,20 @@ describe("머신 목록", () => {
     expect(partOfCombo("시티드 로우", "Cable")).toBe("등");
     expect(partOfCombo("시티드 로우", "Barbell")).toBeUndefined();
     expect(imageOf("시티드 로우", "Cable")?.src).toBe("/free-weight/cable-seated-row.png");
+  });
+});
+
+describe("안쪽·바깥쪽 겸용 머신", () => {
+  it("같은 모델이 어덕션과 어브덕션에 모두 있으면 두 방향을 고를 수 있다", () => {
+    const model = "Instinct Dual Inner Outer Thigh (9NL-D1015)";
+
+    expect(sideVariants("힙 어덕션", "Star Trac", model)?.map((side) => side.exercise)).toEqual(["힙 어덕션", "힙 어브덕션"]);
+    expect(sideVariants("힙 어브덕션", "Star Trac", model)?.map((side) => side.exercise)).toEqual(["힙 어덕션", "힙 어브덕션"]);
+  });
+
+  it("한 방향만 있는 머신이나 다른 종목은 방향을 고르지 않는다", () => {
+    expect(sideVariants("힙 어덕션", "Technogym", "Selection Adductor (M917)")).toBeNull();
+    expect(sideVariants("레그 컬", "Star Trac", "Instinct Leg Curl (9NL-S1011)")).toBeNull();
+    expect(sideVariants("힙 어덕션", "Star Trac", "")).toBeNull();
   });
 });

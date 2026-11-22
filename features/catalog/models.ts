@@ -26,6 +26,9 @@ export const MODELS: Record<string, MachineModel[]> = {
   "렛풀다운|Life Fitness": [
     { name: "Insignia Series Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness.jpg" },
     { name: "Axiom Series Lat Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness-axiom.jpg" },
+    { name: "Insignia Series Dual Axis Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness-insignia-dual-axis.jpg" },
+    { name: "Axiom Series Lat Pulldown/Low Row", category: "Pin", src: "/machines/lat-pulldown-life-fitness-axiom-lat-pulldown-low-row.jpg" },
+    { name: "Circuit Series Lat Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness-circuit.jpg" },
   ],
   "렛풀다운|Technogym": [
     { name: "Selection 900 Lat Machine", category: "Pin", src: "/machines/lat-pulldown-technogym.jpg" },
@@ -121,12 +124,14 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "시티드 로우|Life Fitness": [
     { name: "Insignia Series Row", category: "Pin", src: "/machines/seated-row-life-fitness.jpg" },
+    { name: "Axiom Series Lat Pulldown/Low Row", category: "Pin", src: "/machines/lat-pulldown-life-fitness-axiom-lat-pulldown-low-row.jpg" },
   ],
   "시티드 로우|Nautilus": [
     { name: "Impact Low Row", category: "Pin", src: "/machines/seated-row-nautilus.png" },
   ],
   "시티드 로우|Technogym": [
     { name: "Selection 900 Low Row", category: "Pin", src: "/machines/seated-row-technogym.jpg" },
+    { name: "Selection Pulley", category: "Pin", src: "/machines/seated-row-technogym-selection-pulley.jpg" },
   ],
   "T바 로우|Gym80": [
     { name: "Pure Kraft T-Bar Row", category: "Plate", src: "/machines/t-bar-row-gym80.png" },
@@ -315,6 +320,9 @@ export const MODELS: Record<string, MachineModel[]> = {
   "핵 스쿼트|Precor": [
     { name: "Discovery Plate Loaded Hack Squat (DPL0603)", category: "Plate", src: "/machines/legs-precor-discovery-plate-loaded-hack-squat.jpg" },
   ],
+  "스쿼트 머신|Precor": [
+    { name: "Discovery Plate Loaded Squat Machine (DPL0624)", category: "Plate", src: "/machines/legs-precor-discovery-plate-loaded-squat.jpg" },
+  ],
   "핵 스쿼트|Hoist": [
     { name: "Commercial Hack Squat (CF-3356)", category: "Plate", src: "/machines/legs-hoist-cf-3356-hack-squat.jpg" },
     { name: "RPL-5356 Hack Squat/Dead Lift/Shrug", category: "Plate", src: "/machines/x-hoist-hoist-rpl-5356-hack-squat-dead-lift-shrug-97d82f.jpg" },
@@ -387,9 +395,6 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "프리처 컬 머신|Atlantis": [
     { name: "B856 Poliquin Seated Preacher Curl", category: "Plate", src: "/machines/arms-atlantis-poliquin-seated-preacher-curl.jpg" },
-  ],
-  "트라이셉스 딥 머신|Hammer Strength": [
-    { name: "Plate Loaded Seated Dip", category: "Plate", src: "/machines/arms-hammer-strength-plate-loaded-seated-dip.jpg" },
   ],
   "트라이셉스 딥 머신|Hoist": [
     { name: "RS-2101 Seated Dip (ROC-IT)", category: "Pin", src: "/machines/arms-hoist-rs-2101-seated-dip.jpg" },
@@ -668,6 +673,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Insignia Series Sit / Stand Hip Abductor", category: "Pin", src: "/machines/x-life-fitness-insignia-series-sit-stand-hip-abductor-3857d9.jpg" },
   ],
   "힙 어덕션|Life Fitness": [
+    { name: "Insignia Series Hip Abductor / Adductor", category: "Pin", src: "/machines/x-life-fitness-insignia-series-hip-abductor-adductor-ee910e.jpg" },
     { name: "Insignia Series Hip Adduction", category: "Pin", src: "/machines/x-life-fitness-insignia-series-hip-adduction-fed0e9.jpg" },
   ],
   "시티드 카프 레이즈|Life Fitness": [
@@ -698,6 +704,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "로우 로우|Technogym": [
     { name: "Pure Strength Low Row (MG2500)", category: "Plate", src: "/machines/x-technogym-pure-low-row-mg2500-a9331b.jpg" },
+    { name: "Selection Low Row", category: "Pin", src: "/machines/low-row-technogym-selection.jpg" },
   ],
   "풀오버 머신|Technogym": [
     { name: "Pure Strength Pullover (MG9000)", category: "Plate", src: "/machines/x-technogym-pure-pullover-mg9000-20fee0.jpg" },
@@ -1107,10 +1114,14 @@ export const MODELS: Record<string, MachineModel[]> = {
   "힙 쓰러스트 머신|Precor": [
     { name: "Glutebuilder Plate Loaded Hip Thrust Elite", category: "Plate", src: "/machines/x-precor-hip-thrust-glutebuilder-11ab63.jpg" },
   ],
+  "시티드 딥|Hammer Strength": [
+    { name: "Plate Loaded Seated Dip", category: "Plate", src: "/machines/chest-hammer-strength-plate-loaded-seated-dip.jpg" },
+  ],
+  "시티드 딥|Precor": [
+    { name: "Discovery Plate Loaded Seated Dip (DPL0521)", category: "Plate", src: "/machines/chest-precor-discovery-plate-loaded-seated-dip.jpg" },
+  ],
   "트라이셉스 딥 머신|Precor": [
     { name: "Resolute Seated Dip (RSL0215)", category: "Pin", src: "/machines/x-precor-seated-dip-rsl0215-141292.jpg" },
-    { name: "Discovery Plate Loaded Seated Dip (DPL0521)", category: "Plate", src: "/machines/x-precor-seated-dip-dpl0521-97c416.jpg" },
-    { name: "Precor Discovery Series Seated Dip DPL0521", category: "Plate", src: "/machines/x-precor-precor-discovery-seated-dip-plate-72d829.jpg" },
     { name: "Precor Discovery Series Seated Dip DSL0215", category: "Pin", src: "/machines/x-precor-precor-discovery-seated-dip-dsl0215-8308c1.jpg" },
     { name: "Precor Resolute Series Seated Dip RSL0215", category: "Pin", src: "/machines/x-precor-precor-resolute-seated-dip-rsl0215-6dace4.jpg" },
   ],
@@ -1396,6 +1407,8 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Panatta Fit Evo Adductor/Abductor Machine (1FE093)", category: "Pin", src: "/machines/x-panatta-fit-evo-adductor-abductor-machine-1fe093-1ec438.jpg" },
   ],
   "힙 어덕션|Panatta": [
+    { name: "Panatta Sec1 Adductor/Abductor Machine (1SC093)", category: "Pin", src: "/machines/x-panatta-sec1-adductor-abductor-machine-1sc093-490aaf.jpg" },
+    { name: "Panatta Fit Evo Adductor/Abductor Machine (1FE093)", category: "Pin", src: "/machines/x-panatta-fit-evo-adductor-abductor-machine-1fe093-1ec438.jpg" },
     { name: "Panatta Monolith Adductor Machine (1MTH087)", category: "Pin", src: "/machines/x-panatta-monolith-adductor-machine-1mth087-dd9033.jpg" },
     { name: "Panatta Sec1 Adductor Machine (1SC087)", category: "Pin", src: "/machines/x-panatta-sec1-adductor-machine-1sc087-6de2bf.jpg" },
     { name: "Panatta Fit Evo Adductor Machine (1FE087)", category: "Pin", src: "/machines/x-panatta-fit-evo-adductor-machine-1fe087-aa47a5.jpg" },
@@ -1483,5 +1496,330 @@ export const MODELS: Record<string, MachineModel[]> = {
   "토르소 로테이션 머신|Panatta": [
     { name: "Panatta Fit Evo Torsion Machine (1FE066)", category: "Pin", src: "/machines/x-panatta-fit-evo-torsion-machine-1fe066-9f6fdd.jpg" },
     { name: "Panatta Freeweight HP Combo Twist (1HP506)", category: "Plate", src: "/machines/x-panatta-freeweight-hp-combo-twist-1hp506-229b62.jpg" },
+  ],
+  "체스트 프레스|Star Trac": [
+    { name: "Instinct Chest Press (9NL-S2100)", category: "Pin", src: "/machines/star-trac-instinct-chest-press.jpg" },
+    { name: "Instinct Dual Multi-Press (9NL-D2120)", category: "Pin", src: "/machines/star-trac-instinct-dual-multi-press.jpg" },
+    { name: "Inspiration Chest Press (IPVP5)", category: "Pin", src: "/machines/star-trac-inspiration-chest-press.jpg" },
+  ],
+  "펙덱 플라이|Star Trac": [
+    { name: "Instinct Dual Pectoral Fly Rear Deltoid (9NL-D2110)", category: "Pin", src: "/machines/star-trac-instinct-dual-pectoral-fly-rear-deltoid.jpg" },
+    { name: "Inspiration Pec Fly/Rear Deltoid (IPPF5)", category: "Pin", src: "/machines/star-trac-inspiration-pec-fly-rear-deltoid.jpg" },
+  ],
+  "리어 델트 머신|Star Trac": [
+    { name: "Instinct Dual Pectoral Fly Rear Deltoid (9NL-D2110)", category: "Pin", src: "/machines/star-trac-instinct-dual-pectoral-fly-rear-deltoid.jpg" },
+    { name: "Inspiration Pec Fly/Rear Deltoid (IPPF5)", category: "Pin", src: "/machines/star-trac-inspiration-pec-fly-rear-deltoid.jpg" },
+  ],
+  "숄더 프레스|Star Trac": [
+    { name: "Instinct Dual Multi-Press (9NL-D2120)", category: "Pin", src: "/machines/star-trac-instinct-dual-multi-press.jpg" },
+    { name: "Instinct Shoulder Press (9NL-S4100)", category: "Pin", src: "/machines/star-trac-instinct-shoulder-press.jpg" },
+    { name: "Inspiration Shoulder Press (IPSP5)", category: "Pin", src: "/machines/star-trac-inspiration-shoulder-press.jpg" },
+  ],
+  "렛풀다운|Star Trac": [
+    { name: "Instinct Lat Pull Down (9NL-S3310)", category: "Pin", src: "/machines/star-trac-instinct-lat-pull-down.jpg" },
+    { name: "Instinct Dual Lat Pull Down Vertical Row (9NL-D3340)", category: "Pin", src: "/machines/star-trac-instinct-dual-lat-pull-down-vertical-row.jpg" },
+    { name: "Inspiration Lat Pull Down (IPPD5)", category: "Pin", src: "/machines/star-trac-inspiration-lat-pull-down.jpg" },
+  ],
+  "시티드 로우|Star Trac": [
+    { name: "Instinct Vertical Row (9NL-S3320)", category: "Pin", src: "/machines/star-trac-instinct-vertical-row.jpg" },
+    { name: "Instinct Dual Lat Pull Down Vertical Row (9NL-D3340)", category: "Pin", src: "/machines/star-trac-instinct-dual-lat-pull-down-vertical-row.jpg" },
+    { name: "Inspiration Vertical Row (IPVR5)", category: "Pin", src: "/machines/star-trac-inspiration-vertical-row.jpg" },
+  ],
+  "바이셉 컬|Star Trac": [
+    { name: "Instinct Dual Biceps Curl Triceps Extension (9NL-D5120)", category: "Pin", src: "/machines/star-trac-instinct-dual-biceps-curl-triceps-extension.jpg" },
+    { name: "Inspiration Biceps Curl (IPBC5)", category: "Pin", src: "/machines/star-trac-inspiration-biceps-curl.jpg" },
+    { name: "Inspiration Bilateral Arm Curl (IPBA5)", category: "Pin", src: "/machines/star-trac-inspiration-bilateral-arm-curl.jpg" },
+  ],
+  "트라이셉스 익스텐션|Star Trac": [
+    { name: "Instinct Dual Biceps Curl Triceps Extension (9NL-D5120)", category: "Pin", src: "/machines/star-trac-instinct-dual-biceps-curl-triceps-extension.jpg" },
+    { name: "Inspiration Triceps Extension (IPTE5)", category: "Pin", src: "/machines/star-trac-inspiration-triceps-extension.jpg" },
+  ],
+  "레그 익스텐션|Star Trac": [
+    { name: "Instinct Leg Extension (9NL-S1010)", category: "Pin", src: "/machines/star-trac-instinct-leg-extension.jpg" },
+    { name: "Instinct Dual Leg Extension Leg Curl (9NL-D1014)", category: "Pin", src: "/machines/star-trac-instinct-dual-leg-extension-leg-curl.jpg" },
+    { name: "Inspiration Leg Extension (IPLE5)", category: "Pin", src: "/machines/star-trac-inspiration-leg-extension.jpg" },
+  ],
+  "레그 컬|Star Trac": [
+    { name: "Instinct Leg Curl (9NL-S1011)", category: "Pin", src: "/machines/star-trac-instinct-leg-curl.jpg" },
+    { name: "Instinct Dual Leg Extension Leg Curl (9NL-D1014)", category: "Pin", src: "/machines/star-trac-instinct-dual-leg-extension-leg-curl.jpg" },
+    { name: "Inspiration Leg Curl (IPLC5)", category: "Pin", src: "/machines/star-trac-inspiration-leg-curl.jpg" },
+  ],
+  "레그 프레스|Star Trac": [
+    { name: "Instinct Dual Leg Press Calf Raise (9NL-D1013)", category: "Pin", src: "/machines/star-trac-instinct-dual-leg-press-calf-raise.jpg" },
+    { name: "Inspiration Leg Press (IPLP5)", category: "Pin", src: "/machines/star-trac-inspiration-leg-press.jpg" },
+  ],
+  "시티드 카프 레이즈|Star Trac": [
+    { name: "45° Calf Press", category: "Pin", src: "/machines/star-trac-45-calf-press.jpg" },
+    { name: "Instinct Dual Leg Press Calf Raise (9NL-D1013)", category: "Pin", src: "/machines/star-trac-instinct-dual-leg-press-calf-raise.jpg" },
+    { name: "Inspiration Leg Press (IPLP5)", category: "Pin", src: "/machines/star-trac-inspiration-leg-press.jpg" },
+  ],
+  "힙 어덕션|Star Trac": [
+    { name: "Instinct Dual Inner Outer Thigh (9NL-D1015)", category: "Pin", src: "/machines/star-trac-instinct-dual-inner-outer-thigh.jpg" },
+    { name: "Inspiration Abduction/Adduction (IPAA5)", category: "Pin", src: "/machines/star-trac-inspiration-abduction-adduction.jpg" },
+  ],
+  "힙 어브덕션|Star Trac": [
+    { name: "Instinct Dual Inner Outer Thigh (9NL-D1015)", category: "Pin", src: "/machines/star-trac-instinct-dual-inner-outer-thigh.jpg" },
+    { name: "Inspiration Abduction/Adduction (IPAA5)", category: "Pin", src: "/machines/star-trac-inspiration-abduction-adduction.jpg" },
+  ],
+  "글루트 머신|Star Trac": [
+    { name: "Instinct Glute Press (9NL-S1012)", category: "Pin", src: "/machines/star-trac-instinct-glute-press.jpg" },
+    { name: "Inspiration Glute Press (IPGM5)", category: "Pin", src: "/machines/star-trac-inspiration-glute-press.jpg" },
+  ],
+  "토르소 로테이션 머신|Star Trac": [
+    { name: "Instinct Rotary Torso (9NL-S6300)", category: "Pin", src: "/machines/star-trac-instinct-rotary-torso.jpg" },
+    { name: "Inspiration Rotary Torso (IPRT5)", category: "Pin", src: "/machines/star-trac-inspiration-rotary-torso.jpg" },
+  ],
+  "어브도미널 크런치 머신|Star Trac": [
+    { name: "Instinct Dual Abdominal Lower Back (9NL-D6330)", category: "Pin", src: "/machines/star-trac-instinct-dual-abdominal-lower-back.jpg" },
+    { name: "Inspiration Abdominal Crunch (IPAC5)", category: "Pin", src: "/machines/star-trac-inspiration-abdominal-crunch.jpg" },
+  ],
+  "백 익스텐션 머신|Star Trac": [
+    { name: "Instinct Dual Abdominal Lower Back (9NL-D6330)", category: "Pin", src: "/machines/star-trac-instinct-dual-abdominal-lower-back.jpg" },
+    { name: "Inspiration Back Extension (IPBE5)", category: "Pin", src: "/machines/star-trac-inspiration-back-extension.jpg" },
+  ],
+  "케이블 크로스오버|Star Trac": [
+    { name: "Instinct Dual Adjustable Pulley (9NL-D2002)", category: "Pin", src: "/machines/star-trac-instinct-dual-adjustable-pulley.jpg" },
+  ],
+  "레터럴 레이즈|Star Trac": [
+    { name: "Inspiration Deltoid Raise (IPDR5)", category: "Pin", src: "/machines/star-trac-inspiration-deltoid-raise.jpg" },
+  ],
+  "트라이셉스 딥 머신|Star Trac": [
+    { name: "Inspiration Tricep Dip (IPTD5)", category: "Pin", src: "/machines/star-trac-inspiration-tricep-dip.jpg" },
+  ],
+  "풀오버 머신|Star Trac": [
+    { name: "Inspiration Pull Over (IPPO5)", category: "Pin", src: "/machines/star-trac-inspiration-pull-over.jpg" },
+  ],
+  "인클라인 프레스|Newtech": [
+    { name: "ON HIM Incline Chest Press", category: "Pin", src: "/machines/newtech-on-him-11-incline-chest-press.jpg" },
+    { name: "ADVANCE Incline Chest Press", category: "Pin", src: "/machines/newtech-advance-5-incline-chest-press.jpg" },
+    { name: "PLATE LOAD Plate Incline Press", category: "Plate", src: "/machines/newtech-plate-load-82-plate-incline-press.jpg" },
+    { name: "M-TORTURE Incline Chest Press", category: "Plate", src: "/machines/newtech-m-torture-21-incline-chest-press.jpg" },
+    { name: "M-TORTURE 2 Incline Chest Press", category: "Plate", src: "/machines/newtech-m-torture-2-172-incline-chest-press.jpg" },
+    { name: "M-TORTURE 2 Shoulder & Incline Combo", category: "Plate", src: "/machines/newtech-m-torture-2-174-shoulder-incline-combo.jpg" },
+  ],
+  "펙덱 플라이|Newtech": [
+    { name: "ON HIM Pec Dec Fly (With Reverse)", category: "Pin", src: "/machines/newtech-on-him-16-pec-dec-fly-with-reverse.jpg" },
+    { name: "ON HIM Chest Fly", category: "Pin", src: "/machines/newtech-on-him-177-chest-fly.jpg" },
+    { name: "ADVANCE Pec Deck Fly with Reverse", category: "Pin", src: "/machines/newtech-advance-6-pec-deck-fly-with-reverse.jpg" },
+    { name: "M-TORTURE Pec Dec Fly", category: "Plate", src: "/machines/newtech-m-torture-27-pec-dec-fly.jpg" },
+  ],
+  "리어 델트 머신|Newtech": [
+    { name: "ON HIM Pec Dec Fly (With Reverse)", category: "Pin", src: "/machines/newtech-on-him-16-pec-dec-fly-with-reverse.jpg" },
+    { name: "ADVANCE Pec Deck Fly with Reverse", category: "Pin", src: "/machines/newtech-advance-6-pec-deck-fly-with-reverse.jpg" },
+  ],
+  "케이블 크로스오버|Newtech": [
+    { name: "ON HIM Standing Fly Chest&Back", category: "Pin", src: "/machines/newtech-on-him-57-standing-fly-chest-back.jpg" },
+    { name: "ADVANCE Standing Fly Chest&Back", category: "Pin", src: "/machines/newtech-advance-7-standing-fly-chest-back.jpg" },
+    { name: "CABLE MOTION Cable Cross Over", category: "Pin", src: "/machines/newtech-cable-motion-4-cable-cross-over.jpg" },
+    { name: "CABLE MOTION Dual Pulley", category: "Pin", src: "/machines/newtech-cable-motion-115-dual-pulley.jpg" },
+  ],
+  "렛풀다운|Newtech": [
+    { name: "ON HIM Lat Pulldown (High Pulley)", category: "Pin", src: "/machines/newtech-on-him-58-lat-pulldown-high-pulley.jpg" },
+    { name: "ADVANCE Lat Pulldown (High Pulley)", category: "Pin", src: "/machines/newtech-advance-42-lat-pulldown-high-pulley.jpg" },
+    { name: "ADVANCE PRO Lat Pulldown (Rotary)", category: "Pin", src: "/machines/newtech-advance-pro-175-lat-pulldown-rotary.jpg" },
+    { name: "M-TORTURE Wide Pulldown Front", category: "Plate", src: "/machines/newtech-m-torture-13-wide-pulldown-front.jpg" },
+    { name: "M-TORTURE Wide Pulldown Rear", category: "Plate", src: "/machines/newtech-m-torture-26-wide-pulldown-rear.jpg" },
+    { name: "M-TORTURE Vertical Pull Down", category: "Plate", src: "/machines/newtech-m-torture-124-vertical-pull-down.jpg" },
+  ],
+  "시티드 로우|Newtech": [
+    { name: "ON HIM Seated Row", category: "Pin", src: "/machines/newtech-on-him-59-seated-row.jpg" },
+    { name: "ON HIM R Seated Row (Inward)", category: "Pin", src: "/machines/newtech-on-him-r-18-seated-row-inward.jpg" },
+    { name: "ON HIM R Seated Row (Outward)", category: "Pin", src: "/machines/newtech-on-him-r-17-seated-row-outward.jpg" },
+    { name: "ADVANCE Seated Row", category: "Pin", src: "/machines/newtech-advance-43-seated-row.jpg" },
+    { name: "M-TORTURE Seated Row", category: "Plate", src: "/machines/newtech-m-torture-2-seated-row.jpg" },
+    { name: "M-TORTURE Front Row", category: "Plate", src: "/machines/newtech-m-torture-12-front-row.jpg" },
+    { name: "M-TORTURE Two Way Row", category: "Plate", src: "/machines/newtech-m-torture-24-two-way-row.jpg" },
+    { name: "M-TORTURE R Standing & Seated Row Combo (R)", category: "Plate", src: "/machines/newtech-m-torture-r-134-standing-seated-row-combo-r.jpg" },
+  ],
+  "로우 로우|Newtech": [
+    { name: "ON HIM Adjustable Low Pulley", category: "Pin", src: "/machines/newtech-on-him-60-adjustable-low-pulley.jpg" },
+    { name: "ON HIM Multi Low Cable", category: "Pin", src: "/machines/newtech-on-him-138-multi-low-cable.jpg" },
+    { name: "ADVANCE Low Pully (Long Pull)", category: "Pin", src: "/machines/newtech-advance-128-low-pully-long-pull.jpg" },
+    { name: "M-TORTURE Low Row", category: "Plate", src: "/machines/newtech-m-torture-9-low-row.jpg" },
+    { name: "M-TORTURE R Low Row (R)", category: "Plate", src: "/machines/newtech-m-torture-r-127-low-row-r.jpg" },
+  ],
+  "어시스티드 풀업/딥|Newtech": [
+    { name: "ON HIM Chin-Up, Dip Assist", category: "Pin", src: "/machines/newtech-on-him-61-chin-up-dip-assist.jpg" },
+    { name: "ADVANCE Chin-Up, Dip Assist", category: "Pin", src: "/machines/newtech-advance-44-chin-up-dip-assist.jpg" },
+  ],
+  "숄더 프레스|Newtech": [
+    { name: "ON HIM Shoulder Press", category: "Pin", src: "/machines/newtech-on-him-62-shoulder-press.jpg" },
+    { name: "ADVANCE Shoulder Press", category: "Pin", src: "/machines/newtech-advance-45-shoulder-press.jpg" },
+    { name: "PLATE LOAD Plate Shoulder Press", category: "Plate", src: "/machines/newtech-plate-load-84-plate-shoulder-press.jpg" },
+    { name: "M-TORTURE Shoulder Press", category: "Plate", src: "/machines/newtech-m-torture-19-shoulder-press.jpg" },
+    { name: "M-TORTURE 2 Shoulder & Incline Combo", category: "Plate", src: "/machines/newtech-m-torture-2-174-shoulder-incline-combo.jpg" },
+  ],
+  "레터럴 레이즈|Newtech": [
+    { name: "ON HIM Seated Lateral Raise", category: "Pin", src: "/machines/newtech-on-him-63-seated-lateral-raise.jpg" },
+    { name: "ON HIM Standing Lateral Raise", category: "Pin", src: "/machines/newtech-on-him-64-standing-lateral-raise.jpg" },
+    { name: "ON HIM Single Lateral Raise", category: "Pin", src: "/machines/newtech-on-him-65-single-lateral-raise.jpg" },
+    { name: "ADVANCE Standing Lateral Raise", category: "Pin", src: "/machines/newtech-advance-46-standing-lateral-raise.jpg" },
+    { name: "PLATE LOAD Multi Lateral Raise", category: "Plate", src: "/machines/newtech-plate-load-103-multi-lateral-raise.jpg" },
+    { name: "M-TORTURE Lateral Raise", category: "Plate", src: "/machines/newtech-m-torture-28-lateral-raise.jpg" },
+  ],
+  "바이셉 컬|Newtech": [
+    { name: "ON HIM Arm Curl", category: "Pin", src: "/machines/newtech-on-him-66-arm-curl.jpg" },
+    { name: "ADVANCE Arm Curl", category: "Pin", src: "/machines/newtech-advance-47-arm-curl.jpg" },
+    { name: "M-TORTURE Arm Curl", category: "Plate", src: "/machines/newtech-m-torture-23-arm-curl.jpg" },
+  ],
+  "트라이셉스 딥 머신|Newtech": [
+    { name: "ON HIM Seated Dip", category: "Pin", src: "/machines/newtech-on-him-67-seated-dip.jpg" },
+    { name: "ADVANCE Seated Dip", category: "Pin", src: "/machines/newtech-advance-48-seated-dip.jpg" },
+  ],
+  "토르소 로테이션 머신|Newtech": [
+    { name: "ON HIM Rotary Torso", category: "Pin", src: "/machines/newtech-on-him-68-rotary-torso.jpg" },
+    { name: "ADVANCE Rotary Torso", category: "Pin", src: "/machines/newtech-advance-49-rotary-torso.jpg" },
+  ],
+  "어브도미널 크런치 머신|Newtech": [
+    { name: "ON HIM Abdominal", category: "Pin", src: "/machines/newtech-on-him-69-abdominal.jpg" },
+    { name: "ADVANCE Abdominal", category: "Pin", src: "/machines/newtech-advance-50-abdominal.jpg" },
+  ],
+  "레그 익스텐션|Newtech": [
+    { name: "ON HIM Leg Extension", category: "Pin", src: "/machines/newtech-on-him-70-leg-extension.jpg" },
+    { name: "ADVANCE Leg Extension", category: "Pin", src: "/machines/newtech-advance-51-leg-extension.jpg" },
+    { name: "M-TORTURE Leg Extension", category: "Plate", src: "/machines/newtech-m-torture-36-leg-extension.jpg" },
+  ],
+  "레그 컬|Newtech": [
+    { name: "ON HIM Leg Curl", category: "Pin", src: "/machines/newtech-on-him-71-leg-curl.jpg" },
+    { name: "ON HIM Seated Leg Curl", category: "Pin", src: "/machines/newtech-on-him-143-seated-leg-curl.jpg" },
+    { name: "ADVANCE Leg Curl", category: "Pin", src: "/machines/newtech-advance-52-leg-curl.jpg" },
+    { name: "M-TORTURE Kneeling Leg Curl", category: "Plate", src: "/machines/newtech-m-torture-37-kneeling-leg-curl.jpg" },
+    { name: "M-TORTURE Leg Curl", category: "Plate", src: "/machines/newtech-m-torture-38-leg-curl.jpg" },
+  ],
+  "레그 프레스|Newtech": [
+    { name: "ON HIM Super Leg Press", category: "Pin", src: "/machines/newtech-on-him-168-super-leg-press.jpg" },
+    { name: "ON HIM Seated Leg Press", category: "Pin", src: "/machines/newtech-on-him-72-seated-leg-press.jpg" },
+    { name: "ADVANCE Seated Leg Press", category: "Pin", src: "/machines/newtech-advance-53-seated-leg-press.jpg" },
+    { name: "M-TORTURE Power Leg Press", category: "Plate", src: "/machines/newtech-m-torture-30-power-leg-press.jpg" },
+    { name: "M-TORTURE Hack Press", category: "Plate", src: "/machines/newtech-m-torture-35-hack-press.jpg" },
+    { name: "PREMIUM Power Leg Press(Premium)", category: "Plate", src: "/machines/newtech-premium-142-power-leg-press-premium.jpg" },
+  ],
+  "힙 어브덕션|Newtech": [
+    { name: "ON HIM Hip Abduction (Single Move)", category: "Pin", src: "/machines/newtech-on-him-126-hip-abduction-single-move.jpg" },
+    { name: "ON HIM Hip Adduction/Abduction Combo", category: "Pin", src: "/machines/newtech-on-him-73-hip-adduction-abduction-combo.jpg" },
+    { name: "ADVANCE Hip Adduction/Abduction Combo", category: "Pin", src: "/machines/newtech-advance-54-hip-adduction-abduction-combo.jpg" },
+  ],
+  "힙 어덕션|Newtech": [
+    { name: "ON HIM Hip Adduction/Abduction Combo", category: "Pin", src: "/machines/newtech-on-him-73-hip-adduction-abduction-combo.jpg" },
+    { name: "ADVANCE Hip Adduction/Abduction Combo", category: "Pin", src: "/machines/newtech-advance-54-hip-adduction-abduction-combo.jpg" },
+  ],
+  "글루트 머신|Newtech": [
+    { name: "ON HIM Glute Kick-Back", category: "Pin", src: "/machines/newtech-on-him-125-glute-kick-back.jpg" },
+    { name: "ON HIM Kneeling Hip Raise", category: "Pin", src: "/machines/newtech-on-him-137-kneeling-hip-raise.jpg" },
+    { name: "ADVANCE Glute Kick-Back", category: "Pin", src: "/machines/newtech-advance-55-glute-kick-back.jpg" },
+    { name: "M-TORTURE Glute Kick Back", category: "Plate", src: "/machines/newtech-m-torture-41-glute-kick-back.jpg" },
+  ],
+  "백 익스텐션 머신|Newtech": [
+    { name: "ON HIM Reverse Hyper", category: "Pin", src: "/machines/newtech-on-him-139-reverse-hyper.jpg" },
+  ],
+  "체스트 프레스|Newtech": [
+    { name: "ON HIM R Seated Chest Press", category: "Pin", src: "/machines/newtech-on-him-r-10-seated-chest-press.jpg" },
+    { name: "ADVANCE Seated Chest Press", category: "Pin", src: "/machines/newtech-advance-1-seated-chest-press.jpg" },
+    { name: "PLATE LOAD Plate Flat Press", category: "Plate", src: "/machines/newtech-plate-load-81-plate-flat-press.jpg" },
+    { name: "M-TORTURE Wide Chest Press", category: "Plate", src: "/machines/newtech-m-torture-22-wide-chest-press.jpg" },
+    { name: "M-TORTURE Chest & Decline Combo", category: "Plate", src: "/machines/newtech-m-torture-20-chest-decline-combo.jpg" },
+    { name: "M-TORTURE R Seated Chest Press(R)", category: "Plate", src: "/machines/newtech-m-torture-r-123-seated-chest-press-r.jpg" },
+    { name: "M-TORTURE 2 Wide Chest Press", category: "Plate", src: "/machines/newtech-m-torture-2-171-wide-chest-press.jpg" },
+    { name: "M-TORTURE 2 Chest & Decline Combo", category: "Plate", src: "/machines/newtech-m-torture-2-173-chest-decline-combo.jpg" },
+  ],
+  "스미스 머신 벤치 프레스|Newtech": [
+    { name: "PLATE LOAD 3D + Smith + Half Rack", category: "Plate", src: "/machines/newtech-plate-load-129-3d-smith-half-rack.jpg" },
+    { name: "PLATE LOAD Smith + Half Rack", category: "Plate", src: "/machines/newtech-plate-load-3-smith-half-rack.jpg" },
+    { name: "PLATE LOAD Smith (Vertical 2000)", category: "Plate", src: "/machines/newtech-plate-load-75-smith-vertical-2000.jpg" },
+    { name: "PLATE LOAD Smith (Angle 2000)", category: "Plate", src: "/machines/newtech-plate-load-76-smith-angle-2000.jpg" },
+  ],
+  "디클라인 프레스|Newtech": [
+    { name: "PLATE LOAD Plate Decline Press", category: "Plate", src: "/machines/newtech-plate-load-83-plate-decline-press.jpg" },
+    { name: "M-TORTURE Chest & Decline Combo", category: "Plate", src: "/machines/newtech-m-torture-20-chest-decline-combo.jpg" },
+    { name: "M-TORTURE 2 Chest & Decline Combo", category: "Plate", src: "/machines/newtech-m-torture-2-173-chest-decline-combo.jpg" },
+  ],
+  "T바 로우|Newtech": [
+    { name: "PLATE LOAD T-Bar Row", category: "Plate", src: "/machines/newtech-plate-load-104-t-bar-row.jpg" },
+    { name: "M-TORTURE Linear T-Bar Row", category: "Plate", src: "/machines/newtech-m-torture-170-linear-t-bar-row.jpg" },
+  ],
+  "시티드 카프 레이즈|Newtech": [
+    { name: "PLATE LOAD Seated Calf Raise", category: "Plate", src: "/machines/newtech-plate-load-105-seated-calf-raise.jpg" },
+  ],
+  "하이 로우|Newtech": [
+    { name: "M-TORTURE High Row", category: "Plate", src: "/machines/newtech-m-torture-122-high-row.jpg" },
+  ],
+  "트라이셉스 익스텐션|Newtech": [
+    { name: "M-TORTURE Over Head Extension", category: "Plate", src: "/machines/newtech-m-torture-29-over-head-extension.jpg" },
+  ],
+  "핵 스쿼트|Newtech": [
+    { name: "M-TORTURE Hack Squat", category: "Plate", src: "/machines/newtech-m-torture-31-hack-squat.jpg" },
+    { name: "PREMIUM Hack Squat(Premium)", category: "Plate", src: "/machines/newtech-premium-141-hack-squat-premium.jpg" },
+  ],
+  "스쿼트 머신|Newtech": [
+    { name: "M-TORTURE Belt Squat", category: "Plate", src: "/machines/newtech-m-torture-140-belt-squat.jpg" },
+    { name: "M-TORTURE Squat & Calf Raise", category: "Plate", src: "/machines/newtech-m-torture-33-squat-calf-raise.jpg" },
+    { name: "M-TORTURE Drop Squat", category: "Plate", src: "/machines/newtech-m-torture-34-drop-squat.jpg" },
+  ],
+  "스탠딩 카프 레이즈|Newtech": [
+    { name: "M-TORTURE Squat & Calf Raise", category: "Plate", src: "/machines/newtech-m-torture-33-squat-calf-raise.jpg" },
+  ],
+  "힙 쓰러스트 머신|Newtech": [
+    { name: "M-TORTURE Hip Thrust", category: "Plate", src: "/machines/newtech-m-torture-39-hip-thrust.jpg" },
+    { name: "M-TORTURE R Hip Thrust (R)", category: "Plate", src: "/machines/newtech-m-torture-r-133-hip-thrust-r.jpg" },
+  ],
+  "레그 익스텐션|Paramount": [
+    { name: "FS-50 Leg Extension/Leg Curl", category: "Pin", src: "/machines/paramount-fs-50-leg-extension-leg-curl.jpg" },
+    { name: "FS-60 Leg Extension", category: "Pin", src: "/machines/paramount-fs-60-leg-extension.jpg" },
+  ],
+  "레그 컬|Paramount": [
+    { name: "FS-50 Leg Extension/Leg Curl", category: "Pin", src: "/machines/paramount-fs-50-leg-extension-leg-curl.jpg" },
+    { name: "FS-61 Seated Leg Curl", category: "Pin", src: "/machines/paramount-fs-61-seated-leg-curl.jpg" },
+  ],
+  "레그 프레스|Paramount": [
+    { name: "FS-51 Leg/Calf Press", category: "Pin", src: "/machines/paramount-fs-51-leg-calf-press.jpg" },
+  ],
+  "시티드 카프 레이즈|Paramount": [
+    { name: "FS-51 Leg/Calf Press", category: "Pin", src: "/machines/paramount-fs-51-leg-calf-press.jpg" },
+  ],
+  "힙 어덕션|Paramount": [
+    { name: "FS-52 Inner/Outer Thigh", category: "Pin", src: "/machines/paramount-fs-52-inner-outer-thigh.jpg" },
+  ],
+  "힙 어브덕션|Paramount": [
+    { name: "FS-52 Inner/Outer Thigh", category: "Pin", src: "/machines/paramount-fs-52-inner-outer-thigh.jpg" },
+  ],
+  "렛풀다운|Paramount": [
+    { name: "FS-53 Lat Pulldown/Seated Row", category: "Pin", src: "/machines/paramount-fs-53-lat-pulldown-seated-row-machine.jpg" },
+  ],
+  "시티드 로우|Paramount": [
+    { name: "FS-53 Lat Pulldown/Seated Row", category: "Pin", src: "/machines/paramount-fs-53-lat-pulldown-seated-row-machine.jpg" },
+  ],
+  "체스트 프레스|Paramount": [
+    { name: "FS-54 Multi-Press", category: "Pin", src: "/machines/paramount-fs-54-multi-press.jpg" },
+  ],
+  "인클라인 프레스|Paramount": [
+    { name: "FS-54 Multi-Press", category: "Pin", src: "/machines/paramount-fs-54-multi-press.jpg" },
+  ],
+  "숄더 프레스|Paramount": [
+    { name: "FS-54 Multi-Press", category: "Pin", src: "/machines/paramount-fs-54-multi-press.jpg" },
+  ],
+  "펙덱 플라이|Paramount": [
+    { name: "FS-55 Pec Fly/Rear Delt", category: "Pin", src: "/machines/paramount-fs-55-pec-fly-rear-delt.jpg" },
+  ],
+  "리어 델트 머신|Paramount": [
+    { name: "FS-55 Pec Fly/Rear Delt", category: "Pin", src: "/machines/paramount-fs-55-pec-fly-rear-delt.jpg" },
+  ],
+  "바이셉 컬|Paramount": [
+    { name: "FS-56 Biceps/Triceps", category: "Pin", src: "/machines/paramount-fs-56-biceps-triceps.jpg" },
+  ],
+  "트라이셉스 익스텐션|Paramount": [
+    { name: "FS-56 Biceps/Triceps", category: "Pin", src: "/machines/paramount-fs-56-biceps-triceps.jpg" },
+  ],
+  "백 익스텐션 머신|Paramount": [
+    { name: "FS-57 Low Back/Abdominal", category: "Pin", src: "/machines/paramount-fs-57-low-back-abdominal.jpg" },
+  ],
+  "어브도미널 크런치 머신|Paramount": [
+    { name: "FS-57 Low Back/Abdominal", category: "Pin", src: "/machines/paramount-fs-57-low-back-abdominal.jpg" },
+  ],
+  "스미스 머신 벤치 프레스|Paramount": [
+    { name: "FS-30 Smith Machine", category: "Pin", src: "/machines/paramount-fs-30-smith-machine.jpg" },
+  ],
+  "케이블 크로스오버|Paramount": [
+    { name: "FS-70 Functional Trainer", category: "Pin", src: "/machines/paramount-fs-70-functional-trainer.jpg" },
+    { name: "FS-100 Functional Trainer", category: "Pin", src: "/machines/paramount-fs-100-fitness-line-functional-trainer.jpg" },
   ],
 };

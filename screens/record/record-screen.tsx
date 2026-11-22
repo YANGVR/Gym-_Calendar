@@ -4,6 +4,7 @@ import { MinusIcon, PlusIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { ConfirmButton } from "@/components/confirm-button";
 import { MachineImage } from "@/components/machine-image";
 import { NumberField } from "@/components/number-field";
@@ -22,6 +23,7 @@ import { useBaseWeight } from "@/features/base-weight";
 import {
   KINDS,
   PARTS,
+  brandLogo,
   brandsIn,
   categoriesOf,
   exercisesOf,
@@ -342,6 +344,11 @@ function ExercisePicker({
                       onClick={() => setOpenBrand(brand)}
                       className="flex flex-col gap-0.5 rounded-lg border bg-card p-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-muted aria-pressed:bg-muted"
                     >
+                      <BrandLogo
+                        brand={brand}
+                        src={brandLogo(brand)}
+                        className="mb-1.5 aspect-[3/1] w-full max-w-32"
+                      />
                       <span className="text-sm font-semibold">{brand}</span>
                       <span className="text-xs text-muted-foreground">
                         머신 {models.length}종 ·{" "}

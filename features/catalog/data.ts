@@ -21,6 +21,28 @@ export const BRANDS = [
 
 type Brand = (typeof BRANDS)[number];
 
+/** 브랜드 로고. 공식 로고를 구하지 못한 브랜드는 없다. */
+const BRAND_LOGOS: Partial<Record<Brand, string>> = {
+  "Hammer Strength": "/brands/hammer-strength.png",
+  "Life Fitness": "/brands/life-fitness.png",
+  Technogym: "/brands/technogym.png",
+  Cybex: "/brands/cybex.png",
+  Matrix: "/brands/matrix.png",
+  Panatta: "/brands/panatta.png",
+  Gym80: "/brands/gym80.png",
+  Prime: "/brands/prime.png",
+  Nautilus: "/brands/nautilus.png",
+  Precor: "/brands/precor.png",
+  Atlantis: "/brands/atlantis.png",
+  Hoist: "/brands/hoist.png",
+  "Star Trac": "/brands/star-trac.png",
+  Newtech: "/brands/newtech.png",
+};
+
+export function brandLogo(brand: string): string | undefined {
+  return BRAND_LOGOS[brand as Brand];
+}
+
 type ExerciseEntry = {
   name: string;
   brands: Brand[];

@@ -1,5 +1,6 @@
 export {
   BRANDS,
+  brandLogo,
   CATEGORIES,
   KINDS,
   PARTS,

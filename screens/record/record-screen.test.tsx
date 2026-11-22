@@ -86,14 +86,18 @@ describe("운동 고르기: 머신 모델", () => {
     expect(url.searchParams.get("model")).toBe("MTS Iso-Lateral Chest Press");
   });
 
-  it("모델이 하나뿐인 브랜드도 모델 카드를 눌러 선택하고, 브랜드 카드에는 이미지가 없다", () => {
+  it("모델이 하나뿐인 브랜드도 모델 카드를 눌러 선택하고, 브랜드 카드에는 머신 이미지 없이 로고만 있다", () => {
     render(<RecordScreen />);
 
     fireEvent.click(screen.getByRole("button", { name: "등" }));
     fireEvent.click(screen.getByRole("button", { name: "시티드 로우" }));
     const technogym = screen.getByRole("button", { name: /Technogym/ });
 
-    expect(within(technogym).queryByRole("img")).not.toBeInTheDocument();
+    expect(
+      within(technogym)
+        .getAllByRole("img")
+        .map((img) => img.getAttribute("alt")),
+    ).toEqual(["Technogym 로고"]);
     fireEvent.click(technogym);
     expect(replace).not.toHaveBeenCalled();
 

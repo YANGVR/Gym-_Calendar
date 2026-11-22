@@ -1,13 +1,8 @@
 "use client";
 
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  MinusIcon,
-  PlusIcon,
-} from "lucide-react";
+import { MinusIcon, PlusIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { ConfirmButton } from "@/components/confirm-button";
 import { MachineImage } from "@/components/machine-image";
@@ -21,9 +16,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { InputGroupButton } from "@/components/ui/input-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useBaseWeight } from "@/features/base-weight";
 import {
   KINDS,
   PARTS,
@@ -39,6 +34,7 @@ import {
   equipmentOf,
   freeWeightExercises,
   partsOf,
+  sideVariants,
   type Equipment,
   type ExerciseKind,
   type MachineCategory,
@@ -50,21 +46,21 @@ import {
   type WeightUnit,
 } from "@/features/weight-unit";
 import {
-  addSet,
+  appendSet,
   compareSet,
   findWorkout,
   isRecorded,
   previousSession,
   recordedSets,
-  removeSet,
   removeWorkout,
+  saveSets,
   sessionsOf,
-  setSetValue,
   useWorkoutLog,
+  withoutBlankSets,
   workoutsOn,
   type WorkoutSet,
 } from "@/features/workout-log";
-import { formatDateLabel, shiftDate } from "@/lib/date";
+import { formatDateLabel } from "@/lib/date";
 import { useToday } from "@/lib/use-today";
 import { cn } from "@/lib/utils";
 
@@ -437,7 +433,13 @@ function WorkoutPanel({
   }) => void;
 }) {
   const [log, updateLog] = useWorkoutLog();
-  const [unit, setUnit] = useWeightUnit();
+  const [unit, setUnit] = useWeightUnit(selected);
+  const [baseKg, setBaseKg] = useBaseWeight(selected);
+  const isPlate =
+    !isEquipment(selected.brand) &&
+    modelsOf(selected.exercise, selected.brand).find(
+      (model) => model.name === selected.model,
+    )?.category === "Plate";
   const [guideOpen, setGuideOpen] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
   const image = imageOf(selected.exercise, selected.brand, selected.model);
@@ -449,11 +451,25 @@ function WorkoutPanel({
   const workout = findWorkout(log, target);
   const previous = previousSession(log, selected, date);
   const previousSets = previous ? recordedSets(previous) : [];
-  const rows: WorkoutSet[] =
+  // 입력 중인 세트는 이 화면에만 두고, 저장 버튼을 눌러야 기록에 반영한다.
+  const [rows, setRows] = useState<WorkoutSet[]>(
     workout && workout.sets.length > 0
       ? workout.sets
-      : [{ weightKg: null, reps: null }];
+      : [{ weightKg: null, reps: null }],
+  );
+  const dirty =
+    JSON.stringify(withoutBlankSets(rows)) !==
+    JSON.stringify(workout?.sets ?? []);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
   const video = hasVideo(selected.exercise, selected.brand);
+  const sides = isEquipment(selected.brand)
+    ? null
+    : sideVariants(selected.exercise, selected.brand, selected.model);
 
   function removeAndShowNext() {
     if (!workout) return;
@@ -533,6 +549,25 @@ function WorkoutPanel({
         </div>
       </div>
 
+      {sides && (
+        <ToggleGroup
+          variant="outline"
+          spacing={1}
+          aria-label="운동 방향"
+          value={[selected.exercise]}
+          onValueChange={(value) =>
+            value[0] &&
+            onNavigate({ ...selected, exercise: value[0], date })
+          }
+        >
+          {sides.map((side) => (
+            <ToggleGroupItem key={side.exercise} value={side.exercise}>
+              {side.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      )}
+
       {guideOpen && (
         <Card size="sm" aria-label="운동 방법">
           <CardHeader>
@@ -589,44 +624,29 @@ function WorkoutPanel({
         </Card>
       )}
 
-      <div className="flex items-center gap-1.5">
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="전날"
-          onClick={() => onNavigate({ ...selected, date: shiftDate(date, -1) })}
-        >
-          <ChevronLeftIcon />
-        </Button>
-        <Input
-          type="date"
-          aria-label="기록 날짜"
-          max={today}
-          value={date}
-          className="h-9 flex-1 font-semibold"
-          onChange={(event) =>
-            event.target.value &&
-            onNavigate({ ...selected, date: event.target.value })
-          }
-        />
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="다음날"
-          disabled={date >= today}
-          onClick={() => onNavigate({ ...selected, date: shiftDate(date, 1) })}
-        >
-          <ChevronRightIcon />
-        </Button>
-        {date !== today && (
-          <Button
-            variant="outline"
-            onClick={() => onNavigate({ ...selected, date: today })}
-          >
-            오늘로
-          </Button>
-        )}
-      </div>
+      {isPlate && (
+        <div className="flex items-center gap-3">
+          <span className="shrink-0 text-sm font-medium">기본 머신 무게</span>
+          <div className="w-44">
+            <NumberField
+              label="기본 머신 무게"
+              value={baseKg}
+              suffix={unit}
+              inputMode="decimal"
+              placeholder="없음"
+              resetKey={unit}
+              toText={(value) => (value === null ? "" : formatWeight(value, unit))}
+              fromText={(text) => {
+                const value = Number(text.trim().replace(",", "."));
+                return text.trim() === "" || Number.isNaN(value) || value < 0
+                  ? null
+                  : fromDisplayWeight(value, unit);
+              }}
+              onCommit={setBaseKg}
+            />
+          </div>
+        </div>
+      )}
 
       <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
         {previous
@@ -644,14 +664,18 @@ function WorkoutPanel({
             set={set}
             previousSet={previousSets[index]}
             unit={unit}
+            baseKg={baseKg}
             onToggleUnit={() => setUnit(unit === "kg" ? "lb" : "kg")}
             onChange={(patch) =>
-              updateLog((current) =>
-                setSetValue(current, { ...target }, index, patch),
+              setRows((current) =>
+                current.map((row, i) => (i === index ? { ...row, ...patch } : row)),
               )
             }
             onRemove={() =>
-              updateLog((current) => removeSet(current, target, index))
+              setRows((current) => {
+                const next = current.filter((_, i) => i !== index);
+                return next.length > 0 ? next : [{ weightKg: null, reps: null }];
+              })
             }
           />
         ))}
@@ -659,10 +683,24 @@ function WorkoutPanel({
 
       <Button
         size="lg"
-        onClick={() => updateLog((current) => addSet(current, target))}
+        variant="outline"
+        onClick={() => setRows((current) => appendSet(current))}
       >
         <PlusIcon data-icon="inline-start" />
         세트 추가
+      </Button>
+      <Button
+        size="lg"
+        disabled={!dirty}
+        onClick={() => {
+          const saved = withoutBlankSets(rows);
+          updateLog((current) => saveSets(current, target, rows));
+          setRows(
+            saved.length > 0 ? saved : [{ weightKg: null, reps: null }],
+          );
+        }}
+      >
+        {dirty ? "저장" : "저장됨"}
       </Button>
       {workout && recordedSets(workout).length > 0 && (
         <ConfirmButton
@@ -675,8 +713,9 @@ function WorkoutPanel({
         </ConfirmButton>
       )}
       <p className="text-center text-xs text-muted-foreground">
-        입력하는 즉시 {date === today ? "오늘" : formatDateLabel(date)} 기록에
-        저장돼요
+        {dirty
+          ? "저장 버튼을 눌러야 기록에 반영돼요"
+          : `${date === today ? "오늘" : formatDateLabel(date)} 기록에 저장돼 있어요`}
       </p>
     </div>
   );
@@ -687,6 +726,7 @@ function SetRow({
   set,
   previousSet,
   unit,
+  baseKg,
   onToggleUnit,
   onChange,
   onRemove,
@@ -695,6 +735,7 @@ function SetRow({
   set: WorkoutSet;
   previousSet: { weightKg: number; reps: number } | undefined;
   unit: WeightUnit;
+  baseKg: number | null;
   onToggleUnit: () => void;
   onChange: (patch: Partial<WorkoutSet>) => void;
   onRemove: () => void;
@@ -753,13 +794,19 @@ function SetRow({
         variant="outline"
         className="h-10 w-full text-destructive"
         aria-label={`${index + 1}세트 삭제`}
-        confirmLabel="삭제?"
+        confirmLabel="삭제"
         immediate={blank}
         onConfirm={onRemove}
       >
         <MinusIcon />
       </ConfirmButton>
       <p className="col-start-2 col-end-5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+        {baseKg !== null && set.weightKg !== null && (
+          <span className="font-semibold text-foreground">
+            합계 {formatWeight(baseKg + set.weightKg, unit)}
+            {unit}
+          </span>
+        )}
         {previousSet ? (
           <>
             <span>

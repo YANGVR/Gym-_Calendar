@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { buildChartData, ProgressChart, setColor } from "@/features/progress-chart";
-import { formatWeight, toDisplayVolume, useWeightUnit } from "@/features/weight-unit";
+import { formatWeight, toDisplayVolume, useUnitOf } from "@/features/weight-unit";
 import { recordedSets, sessionsOf, useWorkoutLog } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
 import { useHydrated } from "@/lib/persisted-store";
@@ -16,7 +16,7 @@ const comboKey = (c: { exercise: string; brand: string; model: string }) => `${c
 export function ChartScreen() {
   const hydrated = useHydrated();
   const [log] = useWorkoutLog();
-  const [unit] = useWeightUnit();
+  const unitOf = useUnitOf();
   const [picked, setPicked] = useState<string | null>(null);
   const [chosenIndex, setChosenIndex] = useState<number | null>(null);
 
@@ -45,6 +45,7 @@ export function ChartScreen() {
   }
 
   const combo = combos.find((c) => comboKey(c) === picked) ?? combos[0];
+  const unit = unitOf(combo);
   const sessions = sessionsOf(log, combo);
   const data = buildChartData(sessions, unit);
   const recent = sessions.slice(-data.dates.length);

@@ -9,7 +9,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { imageOf, isEquipment } from "@/features/catalog";
 import { fetchFriendLists } from "@/features/friends";
-import { formatWeight, useWeightUnit } from "@/features/weight-unit";
+import { formatWeight, useUnitOf } from "@/features/weight-unit";
 import { datesWithRecords, fetchWorkoutsOf, recordedSets, workoutsOn, type Workout } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
 
@@ -18,7 +18,7 @@ type State = { status: "loading" } | { status: "error" } | { status: "ready"; us
 /** 친구의 운동 기록을 날짜별로 읽기만 한다. */
 export function FriendLogScreen() {
   const { id } = useParams<{ id: string }>();
-  const [unit] = useWeightUnit();
+  const unitOf = useUnitOf();
   const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
@@ -96,8 +96,8 @@ export function FriendLogScreen() {
                         <li key={index} className="flex gap-2">
                           <span className="w-10 text-muted-foreground">{index + 1}세트</span>
                           <span>
-                            {formatWeight(set.weightKg, unit)}
-                            {unit} × {set.reps}회
+                            {formatWeight(set.weightKg, unitOf(workout))}
+                            {unitOf(workout)} × {set.reps}회
                           </span>
                         </li>
                       ))}

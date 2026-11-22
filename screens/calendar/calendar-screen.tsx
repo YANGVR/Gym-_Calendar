@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { imageOf, isEquipment } from "@/features/catalog";
-import { formatWeight, fromDisplayWeight, useWeightUnit, type WeightUnit } from "@/features/weight-unit";
+import { formatWeight, fromDisplayWeight, useUnitOf, type WeightUnit } from "@/features/weight-unit";
 import {
   addSet,
   datesWithRecords,
@@ -140,7 +140,7 @@ function DayRecords({
 }) {
   const today = useToday();
   const [log, updateLog] = useWorkoutLog();
-  const [unit] = useWeightUnit();
+  const unitOf = useUnitOf();
 
   if (!date) {
     return (
@@ -170,7 +170,7 @@ function DayRecords({
           <WorkoutCard
             key={workout.id}
             workout={workout}
-            unit={unit}
+            unit={unitOf(workout)}
             editing={editing === workout.id}
             onToggleEdit={() => onEdit(editing === workout.id ? null : workout.id)}
             onDelete={() => {
@@ -273,7 +273,7 @@ function WorkoutCard({
                   variant="outline"
                   className="h-10 w-full text-destructive"
                   aria-label={`${index + 1}세트 삭제`}
-                  confirmLabel="삭제?"
+                  confirmLabel="삭제"
                   onConfirm={() => onRemoveSet(index)}
                 >
                   <MinusIcon />

@@ -15,7 +15,9 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { DateBar } from "@/components/date-bar";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { PARTS } from "@/features/catalog";
 import { useDarkMode } from "@/features/theme";
 import { flushWorkouts, resetWorkouts, useWorkoutLog, useWorkoutSync, workoutsOn } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
@@ -49,6 +51,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const record = today ? parseRecordLink(params, today) : null;
   const stripDate = onRecord && record ? record.date : today;
   const workouts = stripDate ? workoutsOn(log, stripDate) : [];
+  // 그날 한 운동을 부위별로 센다. 예: 가슴3+등1
+  const partSummary = PARTS.map((part) => [part, workouts.filter((workout) => workout.part === part).length] as const)
+    .filter(([, count]) => count > 0)
+    .map(([part, count]) => `${part}${count}`)
+    .join("+");
   const current = TABS.find((tab) => isActive(tab.href, pathname)) ?? TABS[0];
 
   // 좁은 화면에서 운동을 고른 뒤 세트를 입력하는 중이면, 한 단계 앞인 운동 고르기로 돌아간다.
@@ -130,10 +137,21 @@ export function AppShell({ children }: { children: ReactNode }) {
         ))}
       </nav>
 
+      {today && onRecord && record && (
+        <section aria-label="기록 날짜" className="order-3">
+          <DateBar
+            date={record.date}
+            today={today}
+            onChange={(date) => router.replace(recordHref({ ...record.selected, date, pick: record.pick }, today))}
+          />
+        </section>
+      )}
+
       {today && onRecord && (
         <section aria-label="운동 목록" className="order-3 flex flex-col gap-2">
           <h2 className="text-xs font-medium text-muted-foreground">
             {stripDate === today ? "오늘 한 운동" : `${formatDateLabel(stripDate)} 한 운동`}
+            {partSummary && <span className="ml-2 font-semibold text-foreground">{partSummary}</span>}
           </h2>
           <div className="flex flex-wrap gap-1.5">
             {onRecord && (
@@ -162,9 +180,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   )}
                 >
                   <span>{workout.exercise}</span>
-                  <small className="truncate text-[0.7rem] opacity-70">
-                    {workout.model ? `${workout.brand} ${workout.model}` : workout.brand}
-                  </small>
+                  <small className="truncate text-[0.7rem] opacity-70">{workout.brand}</small>
                 </Link>
               );
             })}

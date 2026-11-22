@@ -7,6 +7,7 @@ import {
   previousSession,
   removeSet,
   removeWorkout,
+  saveSets,
   setSetValue,
   workoutsOn,
   type Workout,
@@ -54,7 +55,7 @@ describe("세트 입력", () => {
   it("이미 있는 세트의 값은 고치고 다른 세트는 그대로 둔다", () => {
     let log = setSetValue([], target, 0, { weightKg: 50, reps: 10 });
     log = addSet(log, target);
-    log = setSetValue(log, target, 1, { reps: 9 });
+    log = setSetValue(log, target, 1, { weightKg: 50, reps: 9 });
 
     expect(log[0].sets).toEqual([
       { weightKg: 50, reps: 10 },
@@ -62,11 +63,33 @@ describe("세트 입력", () => {
     ]);
   });
 
-  it("세트 추가는 직전 세트 값을 채운 줄을 만든다", () => {
+  it("세트 추가는 이전 세트 값을 채우지 않은 빈 줄을 만든다", () => {
     let log = setSetValue([], target, 0, { weightKg: 52.5, reps: 8 });
     log = addSet(log, target);
 
-    expect(log[0].sets[1]).toEqual({ weightKg: 52.5, reps: 8 });
+    expect(log[0].sets[1]).toEqual({ weightKg: null, reps: null });
+  });
+});
+
+describe("저장", () => {
+  it("입력한 세트로 통째로 바꿔 저장하고, 빈 줄은 버린다", () => {
+    const log = saveSets([], target, [
+      { weightKg: 50, reps: 10 },
+      { weightKg: null, reps: null },
+      { weightKg: 52.5, reps: null },
+    ]);
+
+    expect(log[0].sets).toEqual([
+      { weightKg: 50, reps: 10 },
+      { weightKg: 52.5, reps: null },
+    ]);
+  });
+
+  it("남는 줄이 없으면 운동을 지우고, 비어 있던 기록은 만들지 않는다", () => {
+    const log = [workout("a", "2026-10-29", "Hammer Strength", [[50, 10]])];
+
+    expect(saveSets(log, target, [{ weightKg: null, reps: null }])).toEqual([]);
+    expect(saveSets([], target, [{ weightKg: null, reps: null }])).toEqual([]);
   });
 });
 

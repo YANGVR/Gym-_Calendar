@@ -46,6 +46,7 @@ test.describe("로그인한 뒤", () => {
     await page.getByRole("button", { name: /Hammer Strength/ }).click();
     await page.getByLabel("1세트 무게").fill("52.5");
     await page.getByLabel("1세트 횟수").fill("8");
+    await page.getByRole("button", { name: "저장", exact: true }).click();
     await expect(page.getByText("저장 중…")).toHaveCount(0, { timeout: 10_000 });
 
     await page.reload();

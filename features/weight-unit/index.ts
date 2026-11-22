@@ -1,6 +1,6 @@
 export type WeightUnit = "kg" | "lb";
 
-export { useWeightUnit } from "./use-weight-unit";
+export { useUnitOf, useWeightUnit } from "./use-weight-unit";
 
 const LB_PER_KG = 2.20462;
 

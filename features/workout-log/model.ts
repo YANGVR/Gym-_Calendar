@@ -79,13 +79,25 @@ export function setSetValue(
   });
 }
 
-/** 직전 세트 값을 채운 새 줄을 맨 아래에 붙인다. */
+/** 세트 목록 맨 아래에 빈 줄을 붙인다. 이전 세트 값은 채우지 않는다. */
+export function appendSet(sets: WorkoutSet[]): WorkoutSet[] {
+  const base = sets.length === 0 ? [{ ...BLANK }] : sets;
+  return [...base, { ...BLANK }];
+}
+
+/** 빈 줄을 맨 아래에 붙인다. */
 export function addSet(log: Workout[], target: WorkoutTarget): Workout[] {
-  return upsert(log, target, (sets) => {
-    const base = sets.length === 0 ? [{ ...BLANK }] : sets;
-    const last = [...base].reverse().find(isRecorded) ?? base[base.length - 1];
-    return [...base, { ...last }];
-  });
+  return upsert(log, target, appendSet);
+}
+
+/** 값이 하나도 없는 빈 줄을 뺀다. */
+export function withoutBlankSets(sets: WorkoutSet[]): WorkoutSet[] {
+  return sets.filter((set) => set.weightKg !== null || set.reps !== null);
+}
+
+/** 운동의 세트를 입력한 목록으로 통째로 바꿔 저장한다. 빈 줄은 버리고, 남는 줄이 없으면 운동을 지운다. */
+export function saveSets(log: Workout[], target: WorkoutTarget, sets: WorkoutSet[]): Workout[] {
+  return upsert(log, target, () => withoutBlankSets(sets));
 }
 
 export function removeSet(log: Workout[], key: WorkoutKey, index: number): Workout[] {

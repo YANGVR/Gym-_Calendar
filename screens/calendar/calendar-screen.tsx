@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeftIcon, ChevronRightIcon, MinusIcon, PlusIcon } from "lucide-react";
+import { Jua } from "next/font/google";
 import { useState } from "react";
 
 import { ConfirmButton } from "@/components/confirm-button";
@@ -9,7 +10,7 @@ import { NumberField } from "@/components/number-field";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
-import { imageOf, isEquipment } from "@/features/catalog";
+import { PARTS, imageOf, isEquipment } from "@/features/catalog";
 import { formatWeight, fromDisplayWeight, useUnitOf, type WeightUnit } from "@/features/weight-unit";
 import {
   addSet,
@@ -27,6 +28,9 @@ import { useToday } from "@/lib/use-today";
 import { cn } from "@/lib/utils";
 
 const WEEKDAYS = [...("일월화수목금토")];
+
+// 날짜 아래 부위 이름에만 쓰는 둥근 글꼴. 굵기가 하나뿐이라 따로 굵게 하지 않는다.
+const partFont = Jua({ weight: "400", subsets: ["latin"] });
 
 export function CalendarScreen() {
   const today = useToday();
@@ -80,6 +84,8 @@ export function CalendarScreen() {
                   isToday={iso === today}
                   isSelected={iso === day}
                   hasRecord={recordedDates.has(iso)}
+                  // 그날 기록이 있는 부위를 가슴, 등, 어깨, 하체, 팔, 복근 순서로 한 번씩만 보여 준다.
+                  parts={PARTS.filter((part) => workoutsOn(log, iso).some((workout) => workout.part === part))}
                   onSelect={() => {
                     setSelected(iso);
                     setEditing(null);
@@ -101,12 +107,14 @@ function DayCell({
   isToday,
   isSelected,
   hasRecord,
+  parts,
   onSelect,
 }: {
   iso: string;
   isToday: boolean;
   isSelected: boolean;
   hasRecord: boolean;
+  parts: string[];
   onSelect: () => void;
 }) {
   const dayNumber = Number(iso.slice(8));
@@ -114,17 +122,27 @@ function DayCell({
     <Button
       variant={isSelected ? "default" : "ghost"}
       aria-pressed={isSelected}
-      aria-label={`${Number(iso.slice(5, 7))}월 ${dayNumber}일${hasRecord ? ", 기록 있음" : ""}`}
-      className={cn("relative h-10 font-medium tabular-nums", isToday && !isSelected && "ring-1 ring-foreground")}
+      aria-label={`${Number(iso.slice(5, 7))}월 ${dayNumber}일${hasRecord ? `, 기록 있음: ${parts.join(", ")}` : ""}`}
+      className={cn(
+        "h-auto min-h-14 flex-col justify-start gap-0.5 self-stretch px-0 py-1 font-medium tabular-nums",
+        isToday && !isSelected && "ring-1 ring-foreground",
+      )}
       onClick={onSelect}
     >
-      {dayNumber}
-      {hasRecord && (
+      <span>{dayNumber}</span>
+      {parts.map((part) => (
         <span
+          key={part}
           aria-hidden="true"
-          className={cn("absolute bottom-1 size-1.5 rounded-full", isSelected ? "bg-primary-foreground" : "bg-set-1")}
-        />
-      )}
+          className={cn(
+            partFont.className,
+            "text-xs leading-tight",
+            isSelected ? "text-primary-foreground" : "text-set-1",
+          )}
+        >
+          {part}
+        </span>
+      ))}
     </Button>
   );
 }

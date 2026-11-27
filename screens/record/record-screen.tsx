@@ -44,6 +44,7 @@ import {
 import {
   formatWeight,
   fromDisplayWeight,
+  toDisplayVolume,
   useWeightUnit,
   type WeightUnit,
 } from "@/features/weight-unit";
@@ -821,16 +822,13 @@ function SetRow({
               {unit} × {previousSet.reps}
             </span>
             {diff && (
-              <>
-                <Diff
-                  value={diff.weightDiffKg}
-                  display={(v) => formatWeight(Math.abs(v), unit) + unit}
-                />
-                <Diff
-                  value={diff.repsDiff}
-                  display={(v) => `${Math.abs(v)}회`}
-                />
-              </>
+              <Diff
+                label="운동량"
+                value={diff.volumeDiffKg}
+                display={(v) =>
+                  `${(Math.round(toDisplayVolume(Math.abs(v), unit) * 10) / 10).toLocaleString()}${unit}`
+                }
+              />
             )}
           </>
         ) : (
@@ -842,9 +840,11 @@ function SetRow({
 }
 
 function Diff({
+  label,
   value,
   display,
 }: {
+  label: string;
   value: number;
   display: (value: number) => string;
 }) {
@@ -858,7 +858,7 @@ function Diff({
         value === 0 && "text-muted-foreground",
       )}
     >
-      {sign}
+      {label} {sign}
       {display(value)}
     </span>
   );

@@ -129,12 +129,11 @@ export function previousSession(
     .at(-1);
 }
 
+/** 지난번 같은 번호의 세트와 운동량(무게 × 횟수)의 차이. 비교할 세트가 없으면 null. */
 export function compareSet(current: RecordedSet, previous: RecordedSet | undefined) {
   if (!previous) return null;
-  return {
-    weightDiffKg: Math.round((current.weightKg - previous.weightKg) * 100) / 100,
-    repsDiff: current.reps - previous.reps,
-  };
+  const diff = current.weightKg * current.reps - previous.weightKg * previous.reps;
+  return { volumeDiffKg: Math.round(diff * 100) / 100 };
 }
 
 /** 값이 하나라도 기록된 운동만, 그날의 목록으로 돌려준다. */

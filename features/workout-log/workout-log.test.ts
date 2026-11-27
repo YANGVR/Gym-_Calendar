@@ -140,11 +140,10 @@ describe("조회와 비교", () => {
     ).toBeUndefined();
   });
 
-  it("세트 비교는 무게와 횟수의 차이를 돌려준다", () => {
-    expect(compareSet({ weightKg: 52.5, reps: 8 }, { weightKg: 50, reps: 10 })).toEqual({
-      weightDiffKg: 2.5,
-      repsDiff: -2,
-    });
+  it("세트 비교는 무게 × 횟수의 차이를 돌려준다", () => {
+    // 52.5 × 8 = 420, 50 × 10 = 500
+    expect(compareSet({ weightKg: 52.5, reps: 8 }, { weightKg: 50, reps: 10 })).toEqual({ volumeDiffKg: -80 });
+    expect(compareSet({ weightKg: 50, reps: 12 }, { weightKg: 50, reps: 10 })).toEqual({ volumeDiffKg: 100 });
     expect(compareSet({ weightKg: 50, reps: 8 }, undefined)).toBeNull();
   });
 

@@ -43,3 +43,11 @@ export function formatShortDate(iso: string): string {
   const date = parseISODate(iso);
   return `${date.getMonth() + 1}/${date.getDate()}`;
 }
+
+const WEEKDAYS_EN = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+/** "2026. 11. 27. (FRI)" */
+export function formatDateWithEnglishWeekday(iso: string): string {
+  const date = parseISODate(iso);
+  return `${date.getFullYear()}. ${date.getMonth() + 1}. ${date.getDate()}. (${WEEKDAYS_EN[date.getDay()]})`;
+}

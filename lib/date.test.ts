@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDateLabel, monthCells, shiftDate } from "./date";
+import { formatDateLabel, formatDateWithEnglishWeekday, monthCells, shiftDate } from "./date";
 
 describe("날짜", () => {
   it("월 달력은 1일의 요일만큼 앞을 비워 둔다", () => {
@@ -19,5 +19,12 @@ describe("날짜", () => {
 
   it("날짜 라벨은 월/일과 요일로 보여준다", () => {
     expect(formatDateLabel("2026-10-29")).toBe("10/29 (목)");
+  });
+});
+
+describe("영어 요일 날짜", () => {
+  it("연, 월, 일 뒤에 영어 요일을 붙인다", () => {
+    expect(formatDateWithEnglishWeekday("2026-11-27")).toBe("2026. 11. 27. (FRI)");
+    expect(formatDateWithEnglishWeekday("2026-11-01")).toBe("2026. 11. 1. (SUN)");
   });
 });

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { PARTS } from "@/features/catalog";
 import { buildChartData, ProgressChart, setColor } from "@/features/progress-chart";
 import { formatWeight, toDisplayVolume, useUnitOf } from "@/features/weight-unit";
 import { recordedSets, sessionsOf, useWorkoutLog } from "@/features/workout-log";
@@ -17,6 +18,8 @@ export function ChartScreen() {
   const hydrated = useHydrated();
   const [log] = useWorkoutLog();
   const unitOf = useUnitOf();
+  const [pickedPart, setPickedPart] = useState<string | null>(null);
+  const [pickedBrand, setPickedBrand] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [chosenIndex, setChosenIndex] = useState<number | null>(null);
 
@@ -28,7 +31,7 @@ export function ChartScreen() {
         .filter((workout) => recordedSets(workout).length > 0)
         .map((workout) => [
           comboKey(workout),
-          { exercise: workout.exercise, brand: workout.brand, model: workout.model },
+          { part: workout.part, exercise: workout.exercise, brand: workout.brand, model: workout.model },
         ])
     ).values(),
   ];
@@ -44,7 +47,16 @@ export function ChartScreen() {
     );
   }
 
-  const combo = combos.find((c) => comboKey(c) === picked) ?? combos[0];
+  // 부위 → 머신 → 운동 순서로 좁힌다. 각 단계에는 기록이 있는 것만 나오고, 앞 단계를 바꿔 고른 값이 없어지면 첫 번째로 돌아간다.
+  const parts = [...new Set(combos.map((c) => c.part))].sort(
+    (a, b) => (PARTS as readonly string[]).indexOf(a) - (PARTS as readonly string[]).indexOf(b),
+  );
+  const part = pickedPart && parts.includes(pickedPart) ? pickedPart : parts[0];
+  const inPart = combos.filter((c) => c.part === part);
+  const brands = [...new Set(inPart.map((c) => c.brand))];
+  const brand = pickedBrand && brands.includes(pickedBrand) ? pickedBrand : brands[0];
+  const exercises = inPart.filter((c) => c.brand === brand);
+  const combo = exercises.find((c) => comboKey(c) === picked) ?? exercises[0];
   const unit = unitOf(combo);
   const sessions = sessionsOf(log, combo);
   const data = buildChartData(sessions, unit);
@@ -56,21 +68,41 @@ export function ChartScreen() {
 
   return (
     <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-7">
-      <NativeSelect
-        className="w-full lg:col-span-2 lg:max-w-sm"
-        aria-label="종목과 머신"
-        value={comboKey(combo)}
-        onChange={(event) => {
-          setPicked(event.target.value);
-          setChosenIndex(null);
-        }}
-      >
-        {combos.map((c) => (
-          <NativeSelectOption key={comboKey(c)} value={comboKey(c)}>
-            {c.brand} {c.model && `${c.model} `}{c.exercise}
-          </NativeSelectOption>
-        ))}
-      </NativeSelect>
+      <div className="grid gap-2 lg:col-span-2 lg:max-w-3xl lg:grid-cols-3">
+        <ChartSelect
+          label="부위"
+          value={part}
+          options={parts.map((name) => ({ value: name, text: name }))}
+          onChange={(value) => {
+            setPickedPart(value);
+            setPickedBrand(null);
+            setPicked(null);
+            setChosenIndex(null);
+          }}
+        />
+        <ChartSelect
+          label="머신"
+          value={brand}
+          options={brands.map((name) => ({ value: name, text: name }))}
+          onChange={(value) => {
+            setPickedBrand(value);
+            setPicked(null);
+            setChosenIndex(null);
+          }}
+        />
+        <ChartSelect
+          label="운동"
+          value={comboKey(combo)}
+          options={exercises.map((c) => ({
+            value: comboKey(c),
+            text: c.model ? `${c.exercise} · ${c.model}` : c.exercise,
+          }))}
+          onChange={(value) => {
+            setPicked(value);
+            setChosenIndex(null);
+          }}
+        />
+      </div>
 
       <Card>
         <CardContent className="flex flex-col gap-2">
@@ -113,5 +145,30 @@ export function ChartScreen() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+function ChartSelect({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: { value: string; text: string }[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="flex min-w-0 flex-col gap-1">
+      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+      <NativeSelect className="w-full" aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}>
+        {options.map((option) => (
+          <NativeSelectOption key={option.value} value={option.value}>
+            {option.text}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
+    </label>
   );
 }

@@ -1724,7 +1724,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "FS-57 Low Back/Abdominal", category: "Pin", src: "/machines/paramount-fs-57-low-back-abdominal.jpg" },
   ],
   "스미스 머신 벤치 프레스|Paramount": [
-    { name: "FS-30 Smith Machine", category: "Pin", src: "/machines/paramount-fs-30-smith-machine.jpg" },
+    { name: "FS-30 Smith Machine", category: "Plate", src: "/machines/paramount-fs-30-smith-machine.jpg" },
   ],
   "케이블 크로스오버|Paramount": [
     { name: "FS-70 Functional Trainer", category: "Pin", src: "/machines/paramount-fs-70-functional-trainer.jpg" },

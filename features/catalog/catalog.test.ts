@@ -19,6 +19,9 @@ import {
   partOfCombo,
   partsOf,
   sideVariants,
+  smithVariants,
+  pickerExercisesOf,
+  pickerLabel,
   EQUIPMENT,
   equipmentOf,
   freeWeightExercises,
@@ -222,5 +225,26 @@ describe("안쪽·바깥쪽 겸용 머신", () => {
     expect(sideVariants("힙 어덕션", "Technogym", "Selection Adductor (M917)")).toBeNull();
     expect(sideVariants("레그 컬", "Star Trac", "Instinct Leg Curl (9NL-S1011)")).toBeNull();
     expect(sideVariants("힙 어덕션", "Star Trac", "")).toBeNull();
+  });
+});
+
+describe("스미스 머신", () => {
+  it("모든 부위의 고르는 화면에 '스미스 머신'이 하나씩 있다", () => {
+    for (const part of PARTS) {
+      expect(pickerExercisesOf(part).filter((exercise) => pickerLabel(exercise) === "스미스 머신")).toHaveLength(1);
+    }
+  });
+
+  it("가슴의 스미스 동작은 플랫, 인클라인, 디클라인이고 모델을 함께 쓴다", () => {
+    const moves = smithVariants("스미스 머신 인클라인 벤치 프레스")!;
+
+    expect(moves.map((move) => move.label)).toEqual(["플랫", "인클라인", "디클라인"]);
+    for (const move of moves) {
+      expect(modelsOf(move.exercise, "Hammer Strength")).toEqual(modelsOf("스미스 머신 벤치 프레스", "Hammer Strength"));
+    }
+  });
+
+  it("스미스 머신이 아닌 종목은 동작을 고르지 않는다", () => {
+    expect(smithVariants("레그 컬")).toBeNull();
   });
 });

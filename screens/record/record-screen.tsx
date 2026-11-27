@@ -26,7 +26,6 @@ import {
   brandLogo,
   brandsIn,
   categoriesOf,
-  exercisesOf,
   hasVideo,
   howToSteps,
   imageOf,
@@ -36,6 +35,11 @@ import {
   equipmentOf,
   freeWeightExercises,
   partsOf,
+  pickerExercisesOf,
+  pickerExerciseOf,
+  pickerLabel,
+  machineExerciseOf,
+  smithVariants,
   sideVariants,
   type Equipment,
   type ExerciseKind,
@@ -100,13 +104,16 @@ export function RecordScreen() {
         />
       </div>
       {selected ? (
-        <WorkoutPanel
-          key={`${date}|${selected.exercise}|${selected.brand}|${selected.model}`}
-          selected={selected}
-          date={date}
-          today={today}
-          onNavigate={(link) => router.replace(recordHref(link, today))}
-        />
+        // 좁은 화면에서 운동을 고르는 중에는 이전 운동의 입력 화면을 숨긴다. 넓은 화면은 옆에 나란히 보여 준다.
+        <div className={cn(picking && "hidden lg:block")}>
+          <WorkoutPanel
+            key={`${date}|${selected.exercise}|${selected.brand}|${selected.model}`}
+            selected={selected}
+            date={date}
+            today={today}
+            onNavigate={(link) => router.replace(recordHref(link, today))}
+          />
+        </div>
       ) : (
         <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground lg:mt-0">
           머신 브랜드를 고르면 세트를 기록할 수 있어요.
@@ -132,7 +139,9 @@ function ExercisePicker({
   );
   const [part, setPart] = useState(selected?.part ?? PARTS[0]);
   const [exercise, setExercise] = useState(() =>
-    selected && !selectedEquipment ? selected.exercise : exercisesOf(part)[0],
+    selected && !selectedEquipment
+      ? pickerExerciseOf(selected.exercise)
+      : pickerExercisesOf(part)[0],
   );
   const [category, setCategory] = useState<MachineCategory>(() => {
     const model =
@@ -143,10 +152,8 @@ function ExercisePicker({
         : undefined;
     return model?.category ?? categoriesOf(exercise)[0];
   });
-  // 모델이 여러 개인 브랜드를 눌렀을 때 모델 카드를 펼치기 위해 기억한다.
-  const [openBrand, setOpenBrand] = useState<string | null>(() =>
-    selected && !selectedEquipment ? selected.brand : null,
-  );
+  // 브랜드를 누르면 그 브랜드의 머신 모델을 고르는 창을 연다.
+  const [openBrand, setOpenBrand] = useState<string | null>(null);
   const [equipment, setEquipment] = useState<Equipment>(
     selectedEquipment ?? equipmentOf(part)[0],
   );
@@ -185,7 +192,7 @@ function ExercisePicker({
             value={[part]}
             onValueChange={(value) => {
               if (!value[0]) return;
-              const first = exercisesOf(value[0])[0];
+              const first = pickerExercisesOf(value[0])[0];
               setPart(value[0]);
               setExercise(first);
               setCategory(categoriesOf(first)[0]);
@@ -293,9 +300,9 @@ function ExercisePicker({
                   setOpenBrand(null);
                 }}
               >
-                {exercisesOf(part).map((name) => (
+                {pickerExercisesOf(part).map((name) => (
                   <ToggleGroupItem key={name} value={name}>
-                    {name}
+                    {pickerLabel(name)}
                   </ToggleGroupItem>
                 ))}
               </ToggleGroup>
@@ -332,16 +339,17 @@ function ExercisePicker({
                   const models = modelsIn(exercise, brand, category);
                   const count = models.reduce(
                     (sum, model) =>
-                      sum +
-                      sessionsOf(log, { exercise, brand, model: model.name })
-                        .length,
+                      sum + countSessions(log, exercise, brand, model.name),
                     0,
                   );
                   return (
                     <button
                       key={brand}
                       type="button"
-                      aria-pressed={openBrand === brand}
+                      aria-pressed={
+                        selected?.brand === brand &&
+                        pickerExerciseOf(selected.exercise) === exercise
+                      }
                       onClick={() => setOpenBrand(brand)}
                       className="flex flex-col gap-0.5 rounded-lg border bg-card p-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-muted aria-pressed:bg-muted"
                     >
@@ -360,12 +368,18 @@ function ExercisePicker({
                 })}
               </div>
             </section>
-            {openBrand &&
-              modelsIn(exercise, openBrand, category).length > 0 && (
-                <section className="flex flex-col gap-2">
-                  <h2 className="text-xs font-medium text-muted-foreground">
-                    {openBrand} 머신 모델
-                  </h2>
+            <Dialog
+              open={openBrand !== null}
+              onOpenChange={(open) => !open && setOpenBrand(null)}
+            >
+              {openBrand && (
+                <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-2xl">
+                  <DialogHeader>
+                    <DialogTitle>{openBrand} 머신 모델</DialogTitle>
+                    <DialogDescription>
+                      {pickerLabel(exercise)} · {category}
+                    </DialogDescription>
+                  </DialogHeader>
                   <div
                     role="group"
                     aria-label="머신 모델"
@@ -373,27 +387,30 @@ function ExercisePicker({
                   >
                     {modelsIn(exercise, openBrand, category).map((model) => {
                       const on =
-                        selected?.exercise === exercise &&
+                        selected !== null &&
+                        pickerExerciseOf(selected.exercise) === exercise &&
                         selected.brand === openBrand &&
                         selected.model === model.name;
-                      const count = sessionsOf(log, {
+                      const count = countSessions(
+                        log,
                         exercise,
-                        brand: openBrand,
-                        model: model.name,
-                      }).length;
+                        openBrand,
+                        model.name,
+                      );
                       return (
                         <button
                           key={model.name}
                           type="button"
                           aria-pressed={on}
-                          onClick={() =>
+                          onClick={() => {
+                            setOpenBrand(null);
                             onSelect({
                               part,
                               exercise,
                               brand: openBrand,
                               model: model.name,
-                            })
-                          }
+                            });
+                          }}
                           className="flex flex-col gap-1.5 rounded-lg border bg-card p-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-muted aria-pressed:bg-muted"
                         >
                           <MachineImage
@@ -413,12 +430,30 @@ function ExercisePicker({
                       );
                     })}
                   </div>
-                </section>
+                </DialogContent>
               )}
+            </Dialog>
           </>
         )}
       </CardContent>
     </Card>
+  );
+}
+
+/** 이 머신으로 기록한 운동일 수. 스미스 머신은 부위의 모든 동작을 합친다. */
+function countSessions(
+  log: ReturnType<typeof useWorkoutLog>[0],
+  exercise: string,
+  brand: string,
+  model: string,
+) {
+  const moves = smithVariants(exercise)?.map((move) => move.exercise) ?? [
+    exercise,
+  ];
+  return moves.reduce(
+    (sum, move) =>
+      sum + sessionsOf(log, { exercise: move, brand, model }).length,
+    0,
   );
 }
 
@@ -442,7 +477,10 @@ function WorkoutPanel({
 }) {
   const [log, updateLog] = useWorkoutLog();
   const [unit, setUnit] = useWeightUnit(selected);
-  const [baseKg, setBaseKg] = useBaseWeight(selected);
+  const [baseKg, setBaseKg] = useBaseWeight({
+    ...selected,
+    exercise: machineExerciseOf(selected.exercise),
+  });
   const isPlate =
     !isEquipment(selected.brand) &&
     modelsOf(selected.exercise, selected.brand).find(
@@ -475,9 +513,11 @@ function WorkoutPanel({
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
   const video = hasVideo(selected.exercise, selected.brand);
-  const sides = isEquipment(selected.brand)
+  // 같은 머신으로 하는 다른 동작(안쪽·바깥쪽, 스미스 머신의 각 동작)을 이 화면에서 바꿔 고른다.
+  const variants = isEquipment(selected.brand)
     ? null
-    : sideVariants(selected.exercise, selected.brand, selected.model);
+    : (sideVariants(selected.exercise, selected.brand, selected.model) ??
+      smithVariants(selected.exercise));
 
   function removeAndShowNext() {
     if (!workout) return;
@@ -557,18 +597,19 @@ function WorkoutPanel({
         </div>
       </div>
 
-      {sides && (
+      {variants && (
         <ToggleGroup
           variant="outline"
           spacing={1}
-          aria-label="운동 방향"
+          className="flex-wrap"
+          aria-label="운동 동작"
           value={[selected.exercise]}
           onValueChange={(value) =>
             value[0] &&
             onNavigate({ ...selected, exercise: value[0], date })
           }
         >
-          {sides.map((side) => (
+          {variants.map((side) => (
             <ToggleGroupItem key={side.exercise} value={side.exercise}>
               {side.label}
             </ToggleGroupItem>

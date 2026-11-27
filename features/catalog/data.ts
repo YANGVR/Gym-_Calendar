@@ -1,4 +1,5 @@
 import { CATEGORIES, MODELS, type MachineCategory, type MachineModel } from "./models";
+import { SMITH_BASE, SMITH_MOVES, isSmithMove, pickerExerciseOf } from "./smith";
 import { freeWeightImage, freeWeightParts, freeWeightPartOf, freeWeightSteps, isEquipment } from "./free-weight";
 
 export const BRANDS = [
@@ -412,6 +413,19 @@ function findExercise(exercise: string): ExerciseEntry | undefined {
   return undefined;
 }
 
+// 스미스 머신은 부위마다 동작이 여러 개다. 브랜드는 기준 종목과 같고, 각 부위에서 첫 스미스 동작이 있던 자리(없으면 맨 뒤)에 모아 둔다.
+const smithBase = Object.values(CATALOG)
+  .flat()
+  .find((entry) => entry.name === SMITH_BASE)!;
+for (const [part, moves] of Object.entries(SMITH_MOVES)) {
+  const entries = CATALOG[part];
+  const added = moves
+    .filter((move) => move.name !== SMITH_BASE)
+    .map((move) => ({ name: move.name, brands: smithBase.brands, steps: move.steps! }));
+  const base = entries.findIndex((entry) => entry.name === SMITH_BASE);
+  entries.splice(base >= 0 ? base + 1 : entries.length, 0, ...added);
+}
+
 export const PARTS = Object.keys(CATALOG);
 
 export { CATEGORIES, type MachineCategory, type MachineModel };
@@ -467,7 +481,13 @@ export function sideVariants(exercise: string, brand: string, model: string): { 
 
 /** 종목·브랜드의 머신 모델. 모델 이름은 같은 브랜드의 같은 종목 안에서 구분된다. */
 export function modelsOf(exercise: string, brand: string): MachineModel[] {
-  return MODELS[`${exercise}|${brand}`] ?? [];
+  // 스미스 동작은 모두 같은 머신을 쓰므로 기준 종목의 모델 목록을 함께 쓴다.
+  return MODELS[`${isSmithMove(exercise) ? SMITH_BASE : exercise}|${brand}`] ?? [];
+}
+
+/** 고르는 화면에 보여 줄 종목. 부위의 스미스 동작은 첫 동작 하나로 합친다. */
+export function pickerExercisesOf(part: string): string[] {
+  return [...new Set(exercisesOf(part).map(pickerExerciseOf))];
 }
 
 /**

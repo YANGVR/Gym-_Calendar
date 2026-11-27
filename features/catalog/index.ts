@@ -16,9 +16,11 @@ export {
   partOf,
   partOfCombo,
   partsOf,
+  pickerExercisesOf,
   sideVariants,
   type ExerciseKind,
   type MachineCategory,
   type MachineModel,
 } from "./data";
 export { EQUIPMENT, equipmentOf, freeWeightExercises, isEquipment, type Equipment } from "./free-weight";
+export { machineExerciseOf, pickerExerciseOf, pickerLabel, smithVariants } from "./smith";

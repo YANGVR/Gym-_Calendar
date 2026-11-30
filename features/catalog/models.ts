@@ -59,6 +59,9 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Instinct Lat Pulldown", category: "Pin", src: "/machines/lat-pulldown-nautilus-instinct.jpg" },
     { name: "Inspiration Lat Pulldown", category: "Pin", src: "/machines/lat-pulldown-nautilus-inspiration.jpg" },
     { name: "Leverage Lat Pull Down", category: "Plate", src: "/machines/lat-pulldown-nautilus-leverage.jpg" },
+    { name: "Impact Fixed Lat Pull Down", category: "Pin", src: "/machines/nautilus-core-impact-fixed-lat-pull-down.jpg" },
+    { name: "Instinct Dual Lat Pull Down / Vertical Row", category: "Pin", src: "/machines/nautilus-core-instinct-dual-lat-pull-down-vertical-row.jpg" },
+    { name: "HumanSport Lat Pulley", category: "Pin", src: "/machines/nautilus-core-humansport-lat-pulley.jpg" },
   ],
   "체스트 프레스|Cybex": [
     { name: "Prestige VRS Chest Press", category: "Pin", src: "/machines/chest-press-cybex.png" },
@@ -109,6 +112,8 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "펙덱 플라이|Nautilus": [
     { name: "Impact Pec Fly / Rear Deltoid", category: "Pin", src: "/machines/pec-deck-nautilus.png" },
+    { name: "Inspiration Pec Fly / Rear Deltoid", category: "Pin", src: "/machines/nautilus-core-inspiration-pec-fly-rear-deltoid.jpg" },
+    { name: "Instinct Dual Pec Fly / Rear Deltoid", category: "Pin", src: "/machines/nautilus-core-instinct-dual-pectoral-fly-rear-deltoid.jpg" },
   ],
   "펙덱 플라이|Prime": [
     { name: "Hybrid Pec Fly", category: "Pin", src: "/machines/pec-deck-prime.jpg" },
@@ -128,6 +133,10 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "시티드 로우|Nautilus": [
     { name: "Impact Low Row", category: "Pin", src: "/machines/seated-row-nautilus.png" },
+    { name: "Impact Vertical Row", category: "Pin", src: "/machines/nautilus-core-impact-vertical-row.jpg" },
+    { name: "Inspiration Vertical Row", category: "Pin", src: "/machines/nautilus-core-inspiration-vertical-row.jpg" },
+    { name: "Instinct Dual Lat Pull Down / Vertical Row", category: "Pin", src: "/machines/nautilus-core-instinct-dual-lat-pull-down-vertical-row.jpg" },
+    { name: "Instinct Vertical Row", category: "Pin", src: "/machines/nautilus-core-instinct-vertical-row.jpg" },
   ],
   "시티드 로우|Technogym": [
     { name: "Selection 900 Low Row", category: "Pin", src: "/machines/seated-row-technogym.jpg" },
@@ -147,6 +156,8 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "레터럴 레이즈|Nautilus": [
     { name: "Inspiration Deltoid Raise", category: "Pin", src: "/machines/lateral-raise-nautilus.png" },
+    { name: "Impact Deltoid Raise", category: "Pin", src: "/machines/nautilus-core-impact-deltoid-raise.jpg" },
+    { name: "HumanSport Total Delts", category: "Pin", src: "/machines/nautilus-core-humansport-total-delts.jpg" },
   ],
   "숄더 프레스|Cybex": [
     { name: "Prestige VRS Overhead Press", category: "Pin", src: "/machines/shoulder-press-cybex.png" },
@@ -183,6 +194,9 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "레그 익스텐션|Nautilus": [
     { name: "Instinct Leg Extension", category: "Pin", src: "/machines/leg-extension-nautilus.png" },
+    { name: "Impact Leg Extension", category: "Pin", src: "/machines/nautilus-core-impact-leg-extension.jpg" },
+    { name: "Inspiration Leg Extension", category: "Pin", src: "/machines/nautilus-core-inspiration-leg-extension.jpg" },
+    { name: "Instinct Dual Leg Extension / Leg Curl", category: "Pin", src: "/machines/nautilus-core-instinct-dual-leg-extension-leg-curl.jpg" },
   ],
   "레그 익스텐션|Technogym": [
     { name: "Selection Leg Extension", category: "Pin", src: "/machines/leg-extension-technogym.png" },
@@ -210,6 +224,11 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "바이셉 컬|Nautilus": [
     { name: "Impact Biceps Curl", category: "Pin", src: "/machines/biceps-curl-nautilus.png" },
+    { name: "Inspiration Biceps Curl", category: "Pin", src: "/machines/nautilus-core-inspiration-biceps-curl.jpg" },
+    { name: "Inspiration Bilateral Arm Curl", category: "Pin", src: "/machines/nautilus-core-inspiration-bilateral-arm-curl.jpg" },
+    { name: "Instinct Dual Biceps Curl / Triceps Extension", category: "Pin", src: "/machines/nautilus-core-instinct-dual-biceps-curl-triceps-extension.jpg" },
+    { name: "HumanSport Arm Crunch", category: "Pin", src: "/machines/nautilus-core-humansport-arm-crunch.jpg" },
+    { name: "Leverage Biceps Curl", category: "Plate", src: "/machines/nautilus-core-leverage-biceps-curl.jpg" },
   ],
   "바이셉 컬|Technogym": [
     { name: "Selection Arm Curl", category: "Pin", src: "/machines/biceps-curl-technogym.png" },
@@ -969,6 +988,8 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Instinct Chest Press", category: "Pin", src: "/machines/x-nautilus-chest-press-instinct-34bdf1.jpg" },
     { name: "Inspiration Chest Press", category: "Pin", src: "/machines/x-nautilus-chest-press-inspiration-c6501d.jpg" },
     { name: "Leverage Chest Press", category: "Plate", src: "/machines/x-nautilus-chest-press-leverage-a7098b.jpg" },
+    { name: "Instinct Dual Multi-Press", category: "Pin", src: "/machines/nautilus-core-instinct-dual-multi-press.jpg" },
+    { name: "HumanSport Shoulder Chest", category: "Pin", src: "/machines/nautilus-core-humansport-shoulder-chest.jpg" },
   ],
   "인클라인 프레스|Nautilus": [
     { name: "Impact Incline Press", category: "Pin", src: "/machines/x-nautilus-incline-press-impact-99cd2c.jpg" },
@@ -980,6 +1001,8 @@ export const MODELS: Record<string, MachineModel[]> = {
   "케이블 크로스오버|Nautilus": [
     { name: "Multi-Station Cable Cross Over (NP-M9201)", category: "Pin", src: "/machines/x-nautilus-cable-crossover-m9201-26caae.jpg" },
     { name: "Inspiration Dual Adjustable Pulley", category: "Pin", src: "/machines/x-nautilus-cable-crossover-inspiration-dap-0323a9.jpg" },
+    { name: "Instinct Dual Adjustable Pulley", category: "Pin", src: "/machines/nautilus-core-instinct-dual-adjustable-pulley.jpg" },
+    { name: "HumanSport Freedom Trainer", category: "Pin", src: "/machines/nautilus-core-humansport-freedom-trainer.jpg" },
   ],
   "하이 로우|Nautilus": [
     { name: "Leverage High Row", category: "Plate", src: "/machines/x-nautilus-high-row-leverage-6ac8b8.jpg" },
@@ -997,12 +1020,15 @@ export const MODELS: Record<string, MachineModel[]> = {
   "백 익스텐션 머신|Nautilus": [
     { name: "Impact Low Back", category: "Pin", src: "/machines/x-nautilus-back-extension-impact-eae8de.jpg" },
     { name: "Inspiration Back Extension", category: "Pin", src: "/machines/x-nautilus-back-extension-inspiration-aa731e.jpg" },
+    { name: "Instinct Dual Abdominal / Lower Back", category: "Pin", src: "/machines/nautilus-core-instinct-dual-abdominal-lower-back.jpg" },
   ],
   "숄더 프레스|Nautilus": [
     { name: "Impact Shoulder Press", category: "Pin", src: "/machines/x-nautilus-shoulder-press-impact-b8d035.jpg" },
     { name: "Instinct Shoulder Press", category: "Pin", src: "/machines/x-nautilus-shoulder-press-instinct-bd9842.jpg" },
     { name: "Inspiration Shoulder Press", category: "Pin", src: "/machines/x-nautilus-shoulder-press-inspiration-ebf586.jpg" },
     { name: "Leverage Shoulder Press", category: "Plate", src: "/machines/x-nautilus-shoulder-press-leverage-76ecf1.jpg" },
+    { name: "Instinct Dual Multi-Press", category: "Pin", src: "/machines/nautilus-core-instinct-dual-multi-press.jpg" },
+    { name: "HumanSport Shoulder Chest", category: "Pin", src: "/machines/nautilus-core-humansport-shoulder-chest.jpg" },
   ],
   "이소 래터럴 숄더 프레스|Nautilus": [
     { name: "Leverage Shoulder Press", category: "Plate", src: "/machines/x-nautilus-shoulder-press-leverage-76ecf1.jpg" },
@@ -1010,6 +1036,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   "리어 델트 머신|Nautilus": [
     { name: "Impact Deltoid Fly", category: "Pin", src: "/machines/x-nautilus-rear-delt-impact-deltoid-fly-9cd222.jpg" },
     { name: "Inspiration Pec Fly / Rear Deltoid", category: "Pin", src: "/machines/x-nautilus-rear-delt-inspiration-bf200b.jpg" },
+    { name: "Instinct Dual Pec Fly / Rear Deltoid", category: "Pin", src: "/machines/nautilus-core-instinct-dual-pectoral-fly-rear-deltoid.jpg" },
   ],
   "레그 프레스|Nautilus": [
     { name: "Impact Seated Leg Press", category: "Pin", src: "/machines/x-nautilus-leg-press-impact-be9378.jpg" },
@@ -1022,25 +1049,33 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Impact Prone Leg Curl", category: "Pin", src: "/machines/x-nautilus-leg-curl-impact-prone-41ee35.jpg" },
     { name: "Inspiration Leg Curl", category: "Pin", src: "/machines/x-nautilus-leg-curl-inspiration-b11dc7.jpg" },
     { name: "Instinct Leg Curl", category: "Pin", src: "/machines/x-nautilus-leg-curl-instinct-c65f69.jpg" },
+    { name: "Impact Kneeling Leg Curl", category: "Pin", src: "/machines/nautilus-core-impact-kneeling-leg-curl.jpg" },
+    { name: "Instinct Dual Leg Extension / Leg Curl", category: "Pin", src: "/machines/nautilus-core-instinct-dual-leg-extension-leg-curl.jpg" },
   ],
   "핵 스쿼트|Nautilus": [
     { name: "Plate-Loaded Hack Squat (NP-L1130)", category: "Plate", src: "/machines/x-nautilus-hack-squat-l1130-23d46b.jpg" },
   ],
   "힙 어브덕션|Nautilus": [
     { name: "Impact Abductor", category: "Pin", src: "/machines/x-nautilus-hip-abduction-impact-e99e30.jpg" },
+    { name: "Inspiration Abduction/Adduction", category: "Pin", src: "/machines/nautilus-core-inspiration-abduction-adduction.jpg" },
+    { name: "Instinct Dual Inner / Outer Thigh", category: "Pin", src: "/machines/nautilus-core-instinct-dual-inner-outer-thigh.jpg" },
   ],
   "힙 어덕션|Nautilus": [
     { name: "Impact Adductor", category: "Pin", src: "/machines/x-nautilus-hip-adduction-impact-4fb8c0.jpg" },
+    { name: "Inspiration Abduction/Adduction", category: "Pin", src: "/machines/nautilus-core-inspiration-abduction-adduction.jpg" },
+    { name: "Instinct Dual Inner / Outer Thigh", category: "Pin", src: "/machines/nautilus-core-instinct-dual-inner-outer-thigh.jpg" },
   ],
   "스탠딩 카프 레이즈|Nautilus": [
     { name: "Impact Standing Calf", category: "Pin", src: "/machines/x-nautilus-standing-calf-impact-b03f58.jpg" },
   ],
   "시티드 카프 레이즈|Nautilus": [
     { name: "Plate-Loaded Tilt Seat Calf (NP-L1110)", category: "Plate", src: "/machines/x-nautilus-seated-calf-l1110-bf6ff2.jpg" },
+    { name: "Instinct Dual Leg Press / Calf Raise", category: "Pin", src: "/machines/nautilus-core-instinct-dual-leg-press-calf-raise.jpg" },
   ],
   "글루트 머신|Nautilus": [
     { name: "Inspiration Glute Press", category: "Pin", src: "/machines/x-nautilus-glute-inspiration-067efd.jpg" },
     { name: "Instinct Glute Press", category: "Pin", src: "/machines/x-nautilus-glute-instinct-b07f51.jpg" },
+    { name: "HumanSport Total Legs", category: "Pin", src: "/machines/nautilus-core-humansport-total-legs.jpg" },
   ],
   "힙 쓰러스트 머신|Nautilus": [
     { name: "Plate-Loaded Glute Drive (NP-L1131)", category: "Plate", src: "/machines/x-nautilus-hip-thrust-glute-drive-d9acdc.jpg" },
@@ -1049,6 +1084,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Impact Triceps Extension", category: "Pin", src: "/machines/x-nautilus-triceps-ext-impact-3f53e9.jpg" },
     { name: "Inspiration Triceps Extension", category: "Pin", src: "/machines/x-nautilus-triceps-ext-inspiration-0b2e5e.jpg" },
     { name: "Instinct Triceps Extension", category: "Pin", src: "/machines/x-nautilus-triceps-ext-instinct-dcbf0b.jpg" },
+    { name: "Instinct Dual Biceps Curl / Triceps Extension", category: "Pin", src: "/machines/nautilus-core-instinct-dual-biceps-curl-triceps-extension.jpg" },
   ],
   "트라이셉스 딥 머신|Nautilus": [
     { name: "Impact Dip Machine", category: "Pin", src: "/machines/x-nautilus-triceps-dip-impact-88bc5e.jpg" },
@@ -1060,6 +1096,8 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Impact Abdominal", category: "Pin", src: "/machines/x-nautilus-abdominal-crunch-impact-983d7f.jpg" },
     { name: "Inspiration Abdominal Crunch", category: "Pin", src: "/machines/x-nautilus-abdominal-crunch-inspiration-cd4e6b.jpg" },
     { name: "Leverage Abdominal Crunch", category: "Plate", src: "/machines/x-nautilus-abdominal-crunch-leverage-a412d0.jpg" },
+    { name: "Instinct Dual Abdominal / Lower Back", category: "Pin", src: "/machines/nautilus-core-instinct-dual-abdominal-lower-back.jpg" },
+    { name: "HumanSport Arm Crunch", category: "Pin", src: "/machines/nautilus-core-humansport-arm-crunch.jpg" },
   ],
   "토르소 로테이션 머신|Nautilus": [
     { name: "Inspiration Rotary Torso", category: "Pin", src: "/machines/x-nautilus-torso-rotation-inspiration-ddef50.jpg" },
@@ -1790,5 +1828,14 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "시티드 카프 레이즈|Star Trac": [
     { name: "45° Calf Press", category: "Pin", src: "/machines/star-trac-45-calf-press.jpg" },
+  ],
+  "스미스 머신 벤치 프레스|Nautilus": [
+    { name: "Plate-Loaded Smith Machine (NP-L8500)", category: "Plate", src: "/machines/nautilus-core-plate-loaded-smith-machine.jpg" },
+  ],
+  "T바 로우|Nautilus": [
+    { name: "Plate-Loaded Incline Lever Row (NP-L3140)", category: "Plate", src: "/machines/nautilus-core-plate-loaded-incline-lever-row.jpg" },
+  ],
+  "스쿼트 머신|Nautilus": [
+    { name: "Leverage Premier Belt Squat", category: "Plate", src: "/machines/nautilus-core-belt-squat.jpg" },
   ],
 };

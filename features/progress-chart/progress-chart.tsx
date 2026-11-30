@@ -1,10 +1,14 @@
 "use client";
 
 import type { ChartData } from "./chart-data";
+import { dotOffsets } from "./dot-layout";
 
 const WIDTH = 340;
 const HEIGHT = 220;
-const PLOT = { left: 40, right: 8, top: 10, bottom: 28 };
+/** 점 안에 세트 번호가 들어갈 크기. */
+const DOT_RADIUS = 6;
+const SELECTED_DOT_RADIUS = 7;
+const PLOT = { left: 40, right: 8, top: 10, bottom: 32 };
 const SET_COLORS = ["var(--set-1)", "var(--set-2)", "var(--set-3)", "var(--set-4)", "var(--set-5)"];
 
 export function setColor(setNumber: number): string {
@@ -25,6 +29,17 @@ export function ProgressChart({ data, selectedIndex, onSelect, formatDate }: Pro
   const columnWidth = plotWidth / Math.max(data.dates.length, 1);
   const x = (index: number) => PLOT.left + columnWidth * (index + 0.5);
   const y = (value: number) => PLOT.top + plotHeight - ((value - data.yMin) / (data.yMax - data.yMin)) * plotHeight;
+
+  // 같은 날 값이 비슷한 세트는 번호가 가려지지 않게 좌우로 비켜 놓는다. 선도 같은 위치를 잇는다.
+  const shifts = data.dates.map((_, index) => {
+    const present = data.lines.filter((line) => line.points[index] !== null);
+    const offsets = dotOffsets(
+      present.map((line) => y(line.points[index]!)),
+      SELECTED_DOT_RADIUS * 2,
+    );
+    return new Map(present.map((line, i) => [line.setNumber, offsets[i]]));
+  });
+  const dotX = (setNumber: number, index: number) => x(index) + (shifts[index].get(setNumber) ?? 0);
 
   return (
     <svg
@@ -68,7 +83,7 @@ export function ProgressChart({ data, selectedIndex, onSelect, formatDate }: Pro
               .map((segment) => (
                 <polyline
                   key={segment[0].index}
-                  points={segment.map((p) => `${x(p.index)},${y(p.value)}`).join(" ")}
+                  points={segment.map((p) => `${dotX(line.setNumber, p.index)},${y(p.value)}`).join(" ")}
                   fill="none"
                   stroke={setColor(line.setNumber)}
                   strokeWidth="2"
@@ -76,22 +91,38 @@ export function ProgressChart({ data, selectedIndex, onSelect, formatDate }: Pro
                   strokeLinecap="round"
                 />
               ))}
-            {line.points.map((value, index) =>
-              value === null ? null : (
-                <circle
-                  key={index}
-                  cx={x(index)}
-                  cy={y(value)}
-                  r={index === selectedIndex ? 5 : 3}
-                  fill={setColor(line.setNumber)}
-                  strokeWidth="1.5"
-                  className="stroke-card"
-                />
-              )
-            )}
           </g>
         );
       })}
+      {data.lines.map((line) =>
+        line.points.map((value, index) => {
+          if (value === null) return null;
+          const radius = index === selectedIndex ? SELECTED_DOT_RADIUS : DOT_RADIUS;
+          return (
+            <g key={`${line.setNumber}-${index}`} data-dot={line.setNumber}>
+              <circle
+                cx={dotX(line.setNumber, index)}
+                cy={y(value)}
+                r={radius}
+                fill={setColor(line.setNumber)}
+                strokeWidth="1"
+                className="stroke-card"
+              />
+              <text
+                x={dotX(line.setNumber, index)}
+                y={y(value)}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize={radius + 2}
+                fontWeight={700}
+                fill="#0a0a0a"
+              >
+                {line.setNumber}
+              </text>
+            </g>
+          );
+        }),
+      )}
       {data.dates.map((date, index) => (
         <g
           key={date}

@@ -32,6 +32,16 @@ const WEEKDAYS = [...("일월화수목금토")];
 // 날짜 아래 부위 이름에만 쓰는 둥근 글꼴. 굵기가 하나뿐이라 따로 굵게 하지 않는다.
 const partFont = Jua({ weight: "400", subsets: ["latin"] });
 
+// 부위마다 다른 배경색. 글자는 모두 흰색이라 흰 글자가 잘 보이는 진한 색만 쓴다.
+const PART_BACKGROUND: Record<string, string> = {
+  가슴: "bg-red-700",
+  등: "bg-blue-700",
+  어깨: "bg-amber-700",
+  하체: "bg-green-700",
+  팔: "bg-purple-700",
+  복근: "bg-teal-700",
+};
+
 export function CalendarScreen() {
   const today = useToday();
   const [log] = useWorkoutLog();
@@ -94,6 +104,19 @@ export function CalendarScreen() {
               )
             )}
           </div>
+          <ul
+            aria-label="부위 색상"
+            className="mt-1 flex flex-wrap justify-center gap-1.5 border-t pt-3"
+          >
+            {PARTS.map((part) => (
+              <li
+                key={part}
+                className={cn(partFont.className, "rounded-sm px-2 py-0.5 text-xs leading-tight text-white", PART_BACKGROUND[part])}
+              >
+                {part}
+              </li>
+            ))}
+          </ul>
         </CardContent>
       </Card>
 
@@ -136,8 +159,8 @@ function DayCell({
           aria-hidden="true"
           className={cn(
             partFont.className,
-            "text-xs leading-tight",
-            isSelected ? "text-primary-foreground" : "text-set-1",
+            "min-w-9 rounded-sm px-1 py-0.5 text-xs leading-tight text-white",
+            PART_BACKGROUND[part],
           )}
         >
           {part}

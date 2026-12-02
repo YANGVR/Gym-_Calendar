@@ -6,7 +6,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { PARTS } from "@/features/catalog";
-import { buildChartData, ProgressChart, setColor } from "@/features/progress-chart";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { buildChartData, buildTotalChartData, ProgressChart, setColor } from "@/features/progress-chart";
 import { formatWeight, toDisplayVolume, useUnitOf } from "@/features/weight-unit";
 import { recordedSets, sessionsOf, useWorkoutLog } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
@@ -22,6 +23,7 @@ export function ChartScreen() {
   const [pickedBrand, setPickedBrand] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [chosenIndex, setChosenIndex] = useState<number | null>(null);
+  const [view, setView] = useState<"sets" | "total">("sets");
 
   if (!hydrated) return null;
 
@@ -59,7 +61,7 @@ export function ChartScreen() {
   const combo = exercises.find((c) => comboKey(c) === picked) ?? exercises[0];
   const unit = unitOf(combo);
   const sessions = sessionsOf(log, combo);
-  const data = buildChartData(sessions, unit);
+  const data = view === "total" ? buildTotalChartData(sessions, unit) : buildChartData(sessions, unit);
   const recent = sessions.slice(-data.dates.length);
   const selectedIndex = Math.min(chosenIndex ?? recent.length - 1, recent.length - 1);
   const session = recent[selectedIndex];
@@ -106,18 +108,36 @@ export function ChartScreen() {
 
       <Card>
         <CardContent className="flex flex-col gap-2">
+          <ToggleGroup
+            variant="outline"
+            spacing={1}
+            aria-label="차트 종류"
+            value={[view]}
+            onValueChange={(value) => value[0] && setView(value[0] as "sets" | "total")}
+          >
+            <ToggleGroupItem value="sets">세트별</ToggleGroupItem>
+            <ToggleGroupItem value="total">총 합산</ToggleGroupItem>
+          </ToggleGroup>
           <p className="text-xs text-muted-foreground">
-            세트별 운동량 ({unit} × 회) · 최근 {data.dates.length}번 운동일
+            {view === "total" ? "총 운동량" : "세트별 운동량"} ({unit} × 회) · 최근 {data.dates.length}번 운동일
           </p>
-          <ProgressChart data={data} selectedIndex={selectedIndex} onSelect={setChosenIndex} formatDate={formatDateLabel} />
-          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground" aria-label="세트 색상">
-            {data.lines.map((line) => (
-              <li key={line.setNumber} className="flex items-center gap-1">
-                <span className="size-2.5 rounded-sm" style={{ background: setColor(line.setNumber) }} />
-                {line.setNumber}세트
-              </li>
-            ))}
-          </ul>
+          <ProgressChart
+            data={data}
+            total={view === "total"}
+            selectedIndex={selectedIndex}
+            onSelect={setChosenIndex}
+            formatDate={formatDateLabel}
+          />
+          {view === "sets" && (
+            <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground" aria-label="세트 색상">
+              {data.lines.map((line) => (
+                <li key={line.setNumber} className="flex items-center gap-1">
+                  <span className="size-2.5 rounded-sm" style={{ background: setColor(line.setNumber) }} />
+                  {line.setNumber}세트
+                </li>
+              ))}
+            </ul>
+          )}
         </CardContent>
       </Card>
 

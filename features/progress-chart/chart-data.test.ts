@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildChartData, type ChartSession } from "./chart-data";
+import { buildChartData, buildTotalChartData, type ChartSession } from "./chart-data";
 
 function session(date: string, sets: [number, number][]): ChartSession {
   return {
@@ -50,5 +50,21 @@ describe("차트 데이터", () => {
     const data = buildChartData([session("2026-10-26", [[100, 1]])], "lb");
 
     expect(data.lines[0].points[0]).toBeCloseTo(220.462, 2);
+  });
+});
+
+describe("총 운동량 차트", () => {
+  it("운동일마다 모든 세트의 운동량을 더한 선 하나를 만든다", () => {
+    const data = buildTotalChartData(
+      [
+        { date: "2026-12-01", sets: [{ weightKg: 27, reps: 16 }, { weightKg: 34, reps: 13 }] },
+        { date: "2026-12-02", sets: [{ weightKg: 40, reps: 10 }, { weightKg: 40, reps: null }] },
+      ],
+      "kg",
+    );
+
+    expect(data.lines).toEqual([{ setNumber: 1, points: [874, 400] }]);
+    expect(data.dates).toEqual(["2026-12-01", "2026-12-02"]);
+    expect(data.yMax).toBeGreaterThan(874);
   });
 });

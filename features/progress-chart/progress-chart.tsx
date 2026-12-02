@@ -1,7 +1,7 @@
 "use client";
 
 import type { ChartData } from "./chart-data";
-import { dotOffsets } from "./dot-layout";
+import { stackDots } from "./stack";
 
 const WIDTH = 340;
 const HEIGHT = 220;
@@ -20,32 +20,45 @@ type ProgressChartProps = {
   selectedIndex: number;
   onSelect: (index: number) => void;
   formatDate: (iso: string) => string;
+  /** 총 운동량 선 하나를 그릴 때 켠다. 점 안의 세트 번호 대신 점 위에 합계를 적는다. */
+  total?: boolean;
 };
 
 /** 최근 운동일별 세트 번호 선 차트. 날짜를 누르면 그날이 선택된다. */
-export function ProgressChart({ data, selectedIndex, onSelect, formatDate }: ProgressChartProps) {
+export function ProgressChart({ data, selectedIndex, onSelect, formatDate, total = false }: ProgressChartProps) {
   const plotWidth = WIDTH - PLOT.left - PLOT.right;
   const plotHeight = HEIGHT - PLOT.top - PLOT.bottom;
   const columnWidth = plotWidth / Math.max(data.dates.length, 1);
   const x = (index: number) => PLOT.left + columnWidth * (index + 0.5);
   const y = (value: number) => PLOT.top + plotHeight - ((value - data.yMin) / (data.yMax - data.yMin)) * plotHeight;
 
-  // 같은 날 값이 비슷한 세트는 번호가 가려지지 않게 좌우로 비켜 놓는다. 선도 같은 위치를 잇는다.
-  const shifts = data.dates.map((_, index) => {
-    const present = data.lines.filter((line) => line.points[index] !== null);
-    const offsets = dotOffsets(
-      present.map((line) => y(line.points[index]!)),
-      SELECTED_DOT_RADIUS * 2,
+  // 같은 날의 점은 한 세로줄에 두되, 번호가 가리지 않게 겹치는 점은 위아래로 조금씩 벌린다. 선도 벌린 위치를 잇는다.
+  const columns = data.dates.map((_, index) => {
+    const radius = index === selectedIndex ? SELECTED_DOT_RADIUS : DOT_RADIUS;
+    const dots = data.lines.flatMap((line) => {
+      const value = line.points[index];
+      return value === null ? [] : [{ setNumber: line.setNumber, trueY: y(value) }];
+    });
+    const placed = stackDots(
+      dots.map((dot) => dot.trueY),
+      radius * 1.5,
+      PLOT.top,
+      PLOT.top + plotHeight,
     );
-    return new Map(present.map((line, i) => [line.setNumber, offsets[i]]));
+    return dots.map((dot, i) => ({
+      ...dot,
+      cy: placed[i],
+      radius,
+      moved: Math.abs(placed[i] - dot.trueY) > 0.5,
+    }));
   });
-  const dotX = (setNumber: number, index: number) => x(index) + (shifts[index].get(setNumber) ?? 0);
+  const dotY = (setNumber: number, index: number) => columns[index].find((dot) => dot.setNumber === setNumber)!.cy;
 
   return (
     <svg
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
-      aria-label="최근 운동일별 세트 운동량 선 차트"
+      aria-label={total ? "최근 운동일별 총 운동량 선 차트" : "최근 운동일별 세트 운동량 선 차트"}
       className="block h-auto w-full lg:max-h-[340px]"
     >
       {data.ticks.map((tick) => (
@@ -83,7 +96,7 @@ export function ProgressChart({ data, selectedIndex, onSelect, formatDate }: Pro
               .map((segment) => (
                 <polyline
                   key={segment[0].index}
-                  points={segment.map((p) => `${dotX(line.setNumber, p.index)},${y(p.value)}`).join(" ")}
+                  points={segment.map((p) => `${x(p.index)},${dotY(line.setNumber, p.index)}`).join(" ")}
                   fill="none"
                   stroke={setColor(line.setNumber)}
                   strokeWidth="2"
@@ -94,34 +107,47 @@ export function ProgressChart({ data, selectedIndex, onSelect, formatDate }: Pro
           </g>
         );
       })}
-      {data.lines.map((line) =>
-        line.points.map((value, index) => {
-          if (value === null) return null;
-          const radius = index === selectedIndex ? SELECTED_DOT_RADIUS : DOT_RADIUS;
-          return (
-            <g key={`${line.setNumber}-${index}`} data-dot={line.setNumber}>
+      {/* 아래 점부터 그려서 위에 쌓인 점이 앞에 오게 한다. 자리를 옮긴 점은 약간 투명하게 보여 준다. */}
+      {columns.map((dots, index) =>
+        [...dots]
+          .sort((a, b) => b.cy - a.cy)
+          .map((dot) => (
+            <g key={`${index}-${dot.setNumber}`} data-dot={dot.setNumber}>
               <circle
-                cx={dotX(line.setNumber, index)}
-                cy={y(value)}
-                r={radius}
-                fill={setColor(line.setNumber)}
+                cx={x(index)}
+                cy={dot.cy}
+                r={dot.radius}
+                fill={setColor(dot.setNumber)}
+                fillOpacity={dot.moved ? 0.85 : 1}
                 strokeWidth="1"
                 className="stroke-card"
               />
-              <text
-                x={dotX(line.setNumber, index)}
-                y={y(value)}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontSize={radius + 2}
-                fontWeight={700}
-                fill="#0a0a0a"
-              >
-                {line.setNumber}
-              </text>
+              {total ? (
+                <text
+                  x={x(index)}
+                  y={dot.cy - dot.radius - 4}
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontWeight={700}
+                  className="fill-foreground"
+                >
+                  {Math.round(data.lines[0].points[index]!).toLocaleString()}
+                </text>
+              ) : (
+                <text
+                  x={x(index)}
+                  y={dot.cy}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize={dot.radius + 2}
+                  fontWeight={700}
+                  fill="#0a0a0a"
+                >
+                  {dot.setNumber}
+                </text>
+              )}
             </g>
-          );
-        }),
+          )),
       )}
       {data.dates.map((date, index) => (
         <g

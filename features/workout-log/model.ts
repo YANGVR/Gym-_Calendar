@@ -136,6 +136,12 @@ export function compareSet(current: RecordedSet, previous: RecordedSet | undefin
   return { volumeDiffKg: Math.round(diff * 100) / 100 };
 }
 
+/** 모든 세트의 운동량(무게 × 횟수)을 더한 값. 무게와 횟수가 모두 있는 세트만 센다. */
+export function totalVolumeKg(sets: WorkoutSet[]): number {
+  const total = sets.filter(isRecorded).reduce((sum, set) => sum + set.weightKg * set.reps, 0);
+  return Math.round(total * 100) / 100;
+}
+
 /** 값이 하나라도 기록된 운동만, 그날의 목록으로 돌려준다. */
 export function workoutsOn(log: Workout[], date: string): Workout[] {
   return log.filter((workout) => workout.date === date && recordedSets(workout).length > 0);

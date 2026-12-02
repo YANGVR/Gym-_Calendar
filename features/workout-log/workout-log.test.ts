@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   addSet,
   compareSet,
+  totalVolumeKg,
   datesWithRecords,
   previousSession,
   removeSet,
@@ -175,5 +176,18 @@ describe("머신 모델", () => {
     expect(previousSession(log, { ...key, model: "Select Lat Pulldown" }, "2026-10-29")?.id).toBe("a");
     expect(previousSession(log, { ...key, model: "Other Pulldown" }, "2026-10-29")?.id).toBe("b");
     expect(previousSession(log, { ...key, model: "" }, "2026-10-29")).toBeUndefined();
+  });
+});
+
+describe("총 운동량", () => {
+  it("모든 세트의 무게 × 횟수를 더하고, 값이 덜 채워진 세트는 빼고 센다", () => {
+    expect(
+      totalVolumeKg([
+        { weightKg: 50, reps: 10 },
+        { weightKg: 52.5, reps: 8 },
+        { weightKg: 60, reps: null },
+      ]),
+    ).toBe(920);
+    expect(totalVolumeKg([])).toBe(0);
   });
 });

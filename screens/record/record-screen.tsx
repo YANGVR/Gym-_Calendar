@@ -62,6 +62,7 @@ import {
   removeWorkout,
   saveSets,
   sessionsOf,
+  totalVolumeKg,
   useWorkoutLog,
   withoutBlankSets,
   workoutsOn,
@@ -730,6 +731,12 @@ function WorkoutPanel({
         ))}
       </ul>
 
+      <TotalVolume
+        currentKg={totalVolumeKg(rows)}
+        previousKg={previous ? totalVolumeKg(previous.sets) : null}
+        unit={unit}
+      />
+
       <Button
         size="lg"
         variant="outline"
@@ -766,6 +773,46 @@ function WorkoutPanel({
           ? "저장 버튼을 눌러야 기록에 반영돼요"
           : `${date === today ? "오늘" : formatDateLabel(date)} 기록에 저장돼 있어요`}
       </p>
+    </div>
+  );
+}
+
+/** 이 운동의 모든 세트를 합친 운동량과 지난 운동일의 합계를 비교한다. 입력하는 대로 바로 바뀐다. */
+function TotalVolume({
+  currentKg,
+  previousKg,
+  unit,
+}: {
+  currentKg: number;
+  previousKg: number | null;
+  unit: WeightUnit;
+}) {
+  const format = (kg: number) =>
+    `${(Math.round(toDisplayVolume(Math.abs(kg), unit) * 10) / 10).toLocaleString()}${unit}`;
+
+  return (
+    <div
+      aria-label="총 운동량"
+      className="flex flex-col gap-1 rounded-lg border bg-card px-3 py-2.5"
+    >
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-sm font-medium">총 운동량</span>
+        <span className="text-lg font-bold tabular-nums">
+          {format(currentKg)}
+        </span>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs text-muted-foreground">
+        <span>
+          {previousKg === null ? "지난 기록 없음" : `지난번 ${format(previousKg)}`}
+        </span>
+        {previousKg !== null && currentKg > 0 && (
+          <Diff
+            label="지난번보다"
+            value={Math.round((currentKg - previousKg) * 100) / 100}
+            display={format}
+          />
+        )}
+      </div>
     </div>
   );
 }

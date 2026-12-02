@@ -1770,64 +1770,84 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "레그 익스텐션|Star Trac": [
     { name: "Inspiration Leg Extension (IP-S1314)", category: "Pin", src: "/machines/star-trac-official-leg-extension.jpg" },
+    { name: "Impact Leg Extension", category: "Pin", src: "/machines/star-trac-impact-leg-extension.jpg" },
   ],
   "레그 컬|Star Trac": [
     { name: "Inspiration Leg Curl (IP-S1315)", category: "Pin", src: "/machines/star-trac-official-leg-curl.jpg" },
+    { name: "Impact Leg Curl", category: "Pin", src: "/machines/star-trac-impact-leg-curl.jpg" },
+    { name: "Impact Kneeling Leg Curl", category: "Pin", src: "/machines/star-trac-impact-kneeling-leg-curl.jpg" },
   ],
   "레그 프레스|Star Trac": [
     { name: "Inspiration Leg Press (IP-S1313)", category: "Pin", src: "/machines/star-trac-official-leg-press.jpg" },
+    { name: "Impact Seated Leg Press", category: "Pin", src: "/machines/star-trac-impact-seated-leg-press.jpg" },
   ],
   "글루트 머신|Star Trac": [
     { name: "Inspiration Glute Press (IP-S1317)", category: "Pin", src: "/machines/star-trac-official-glute-press.jpg" },
   ],
   "힙 어덕션|Star Trac": [
     { name: "Inspiration Abduction/Adduction (IP-S1319)", category: "Pin", src: "/machines/star-trac-official-abduction-adduction.jpg" },
+    { name: "Impact Adductor", category: "Pin", src: "/machines/star-trac-impact-adductor.jpg" },
   ],
   "힙 어브덕션|Star Trac": [
     { name: "Inspiration Abduction/Adduction (IP-S1319)", category: "Pin", src: "/machines/star-trac-official-abduction-adduction.jpg" },
+    { name: "Impact Abductor", category: "Pin", src: "/machines/star-trac-impact-abductor.jpg" },
   ],
   "체스트 프레스|Star Trac": [
     { name: "Inspiration Chest Press (IP-S2304)", category: "Pin", src: "/machines/star-trac-official-chest-press.jpg" },
+    { name: "Impact Chest Press", category: "Pin", src: "/machines/star-trac-impact-chest-press.jpg" },
   ],
   "시티드 로우|Star Trac": [
     { name: "Inspiration Row (IP-S3342)", category: "Pin", src: "/machines/star-trac-official-row.jpg" },
+    { name: "Impact Low Row", category: "Pin", src: "/machines/star-trac-impact-low-row.jpg" },
+    { name: "Impact Vertical Row", category: "Pin", src: "/machines/star-trac-impact-vertical-row.jpg" },
   ],
   "렛풀다운|Star Trac": [
     { name: "Inspiration Lat Pull Down (IP-S3341)", category: "Pin", src: "/machines/star-trac-official-lat-pull-down.jpg" },
+    { name: "Impact Lat Pull Down", category: "Pin", src: "/machines/star-trac-impact-lat-pull-down.jpg" },
+    { name: "Impact Fixed Lat Pull Down", category: "Pin", src: "/machines/star-trac-impact-fixed-lat-pull-down.jpg" },
   ],
   "펙덱 플라이|Star Trac": [
     { name: "Inspiration Pec Fly/Rear Deltoid (IP-S2305)", category: "Pin", src: "/machines/star-trac-official-pec-fly-rear-deltoid.jpg" },
+    { name: "Impact Deltoid Fly", category: "Pin", src: "/machines/star-trac-impact-deltoid-fly.jpg" },
   ],
   "리어 델트 머신|Star Trac": [
     { name: "Inspiration Pec Fly/Rear Deltoid (IP-S2305)", category: "Pin", src: "/machines/star-trac-official-pec-fly-rear-deltoid.jpg" },
+    { name: "Impact Deltoid Fly", category: "Pin", src: "/machines/star-trac-impact-deltoid-fly.jpg" },
   ],
   "숄더 프레스|Star Trac": [
     { name: "Inspiration Shoulder Press (IP-S4305)", category: "Pin", src: "/machines/star-trac-official-shoulder-press.jpg" },
+    { name: "Impact Shoulder Press", category: "Pin", src: "/machines/star-trac-impact-shoulder-press.jpg" },
   ],
   "레터럴 레이즈|Star Trac": [
     { name: "Inspiration Deltoid Raise (IP-S4306)", category: "Pin", src: "/machines/star-trac-official-deltoid-raise.jpg" },
+    { name: "Impact Deltoid Raise", category: "Pin", src: "/machines/star-trac-impact-deltoid-raise.jpg" },
   ],
   "바이셉 컬|Star Trac": [
     { name: "Inspiration Biceps Curl (IP-S5307)", category: "Pin", src: "/machines/star-trac-official-biceps-curl.jpg" },
     { name: "Inspiration Bilateral Arm Curl (IP-S5309)", category: "Pin", src: "/machines/star-trac-official-bilateral-arm-curl.jpg" },
+    { name: "Impact Biceps Curl", category: "Pin", src: "/machines/star-trac-impact-biceps-curl.jpg" },
   ],
   "트라이셉스 딥 머신|Star Trac": [
     { name: "Inspiration Triceps Press (IP-S5308)", category: "Pin", src: "/machines/star-trac-official-triceps-press.jpg" },
+    { name: "Impact Dip Machine", category: "Pin", src: "/machines/star-trac-impact-dip-machine.jpg" },
   ],
   "트라이셉스 익스텐션|Star Trac": [
     { name: "Inspiration Triceps Extension (IP-S5310)", category: "Pin", src: "/machines/star-trac-official-triceps-extension.jpg" },
+    { name: "Impact Triceps Extension", category: "Pin", src: "/machines/star-trac-impact-triceps-extension.jpg" },
   ],
   "어브도미널 크런치 머신|Star Trac": [
     { name: "Inspiration Abdominal Machine (IP-S6331)", category: "Pin", src: "/machines/star-trac-official-abdominal.jpg" },
+    { name: "Impact Abdominal", category: "Pin", src: "/machines/star-trac-impact-abdominal.jpg" },
   ],
   "백 익스텐션 머신|Star Trac": [
     { name: "Inspiration Back Extension (IP-S3343)", category: "Pin", src: "/machines/star-trac-official-back-extension.jpg" },
+    { name: "Impact Low Back", category: "Pin", src: "/machines/star-trac-impact-low-back.jpg" },
   ],
   "케이블 크로스오버|Star Trac": [
     { name: "Inspiration Dual Adjustable Pulley (IP-D9302)", category: "Pin", src: "/machines/star-trac-official-dual-adjustable-pulley.jpg" },
   ],
   "시티드 카프 레이즈|Star Trac": [
-    { name: "45° Calf Press", category: "Pin", src: "/machines/star-trac-45-calf-press.jpg" },
+    { name: "45° Calf Press", category: "Pin", src: "/machines/star-trac-impact-45-degree-calf-raise.jpg" },
   ],
   "스미스 머신 벤치 프레스|Nautilus": [
     { name: "Plate-Loaded Smith Machine (NP-L8500)", category: "Plate", src: "/machines/nautilus-core-plate-loaded-smith-machine.jpg" },
@@ -1837,5 +1857,14 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "스쿼트 머신|Nautilus": [
     { name: "Leverage Premier Belt Squat", category: "Plate", src: "/machines/nautilus-core-belt-squat.jpg" },
+  ],
+  "스탠딩 카프 레이즈|Star Trac": [
+    { name: "Impact Standing Calf", category: "Pin", src: "/machines/star-trac-impact-standing-calf.jpg" },
+  ],
+  "인클라인 프레스|Star Trac": [
+    { name: "Impact Incline Press", category: "Pin", src: "/machines/star-trac-impact-incline-press.jpg" },
+  ],
+  "어시스티드 풀업/딥|Star Trac": [
+    { name: "Impact Chin Dip Assist", category: "Pin", src: "/machines/star-trac-impact-chin-dip-assist.jpg" },
   ],
 };

@@ -72,7 +72,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "인클라인 프레스",
-      brands: ["Hammer Strength", "Life Fitness", "Technogym", "Cybex", "Gym80", "Prime", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Newtech", "Paramount"],
+      brands: ["Hammer Strength", "Life Fitness", "Technogym", "Cybex", "Gym80", "Prime", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Star Trac", "Newtech", "Paramount"],
       steps: [
         "시트에 등을 붙이고 손잡이가 윗가슴 높이에 오게 합니다.",
         "대각선 위쪽으로 팔을 밀어 올립니다.",
@@ -173,7 +173,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "어시스티드 풀업/딥",
-      brands: ["Hammer Strength", "Life Fitness", "Technogym", "Cybex", "Gym80", "Prime", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Newtech"],
+      brands: ["Hammer Strength", "Life Fitness", "Technogym", "Cybex", "Gym80", "Prime", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Star Trac", "Newtech"],
       steps: [
         "무릎 패드에 무릎을 올리고 필요한 보조 무게를 설정한 뒤 손잡이를 잡습니다.",
         "가슴을 펴고 팔꿈치를 아래로 당기며 턱이 손잡이 높이에 오도록 몸을 끌어올립니다.",
@@ -303,7 +303,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "스탠딩 카프 레이즈",
-      brands: ["Hammer Strength", "Cybex", "Gym80", "Nautilus", "Matrix", "Hoist", "Panatta", "Newtech"],
+      brands: ["Hammer Strength", "Cybex", "Gym80", "Nautilus", "Matrix", "Hoist", "Panatta", "Star Trac", "Newtech"],
       steps: [
         "어깨 패드 아래에 서서 발 앞쪽을 발판에 올리고 뒤꿈치는 내려둡니다.",
         "뒤꿈치를 최대한 높이 들어 올리며 종아리를 수축합니다.",

@@ -511,6 +511,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "숄더 프레스|Precor": [
     { name: "Resolute Converging Shoulder Press (RSL0515)", category: "Pin", src: "/machines/shoulder-precor-rsl0515.jpg" },
+    { name: "Vitality Shoulder Press (VSL012BP)", category: "Pin", src: "/machines/shoulder-precor-vsl012bp.jpg" },
   ],
   "레터럴 레이즈|Precor": [
     { name: "Resolute Lateral Raise (RSL0504)", category: "Pin", src: "/machines/shoulder-precor-rsl0504.jpg" },

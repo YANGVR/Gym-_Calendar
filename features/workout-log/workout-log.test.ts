@@ -5,6 +5,7 @@ import {
   compareSet,
   totalVolumeKg,
   datesWithRecords,
+  dayVolumeKg,
   insertWarmupSet,
   setNumbers,
   workingSets,
@@ -212,5 +213,16 @@ describe("워밍업 세트", () => {
 
     expect(workingSets(log[0])).toEqual([working]);
     expect(totalVolumeKg(log[0].sets)).toBe(500);
+  });
+});
+
+describe("하루 총 운동량", () => {
+  it("그날 모든 운동의 본 세트를 더하고 워밍업과 다른 날은 뺀다", () => {
+    const first = saveSets([], target, [{ weightKg: 20, reps: 15, warmup: true }, { weightKg: 50, reps: 10 }]);
+    const second = saveSets(first, { ...target, brand: "Cybex" }, [{ weightKg: 40, reps: 5 }]);
+    const log = saveSets(second, { ...target, date: "2026-10-26" }, [{ weightKg: 100, reps: 1 }]);
+
+    expect(dayVolumeKg(log, target.date)).toBe(700);
+    expect(dayVolumeKg(log, "2026-10-01")).toBe(0);
   });
 });

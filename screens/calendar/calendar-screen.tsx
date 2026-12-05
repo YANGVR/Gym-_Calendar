@@ -15,6 +15,7 @@ import { formatWeight, fromDisplayWeight, useUnitOf, type WeightUnit } from "@/f
 import {
   addSet,
   datesWithRecords,
+  dayVolumeKg,
   isRecorded,
   removeSet,
   removeWorkout,
@@ -30,6 +31,9 @@ import { useToday } from "@/lib/use-today";
 import { cn } from "@/lib/utils";
 
 const WEEKDAYS = [...("일월화수목금토")];
+
+// 하루 합계는 단위가 다른 운동을 함께 더하므로 저장 단위인 kg로 보여 준다.
+const formatTotal = (kg: number) => `${Math.round(kg).toLocaleString()}kg`;
 
 // 날짜 아래 부위 이름에만 쓰는 둥근 글꼴. 굵기가 하나뿐이라 따로 굵게 하지 않는다.
 const partFont = Jua({ weight: "400", subsets: ["latin"] });
@@ -98,6 +102,7 @@ export function CalendarScreen() {
                   hasRecord={recordedDates.has(iso)}
                   // 그날 기록이 있는 부위를 가슴, 등, 어깨, 하체, 팔, 복근 순서로 한 번씩만 보여 준다.
                   parts={PARTS.filter((part) => workoutsOn(log, iso).some((workout) => workout.part === part))}
+                  totalKg={dayVolumeKg(log, iso)}
                   onSelect={() => {
                     setSelected(iso);
                     setEditing(null);
@@ -133,6 +138,7 @@ function DayCell({
   isSelected,
   hasRecord,
   parts,
+  totalKg,
   onSelect,
 }: {
   iso: string;
@@ -140,6 +146,7 @@ function DayCell({
   isSelected: boolean;
   hasRecord: boolean;
   parts: string[];
+  totalKg: number;
   onSelect: () => void;
 }) {
   const dayNumber = Number(iso.slice(8));
@@ -147,7 +154,7 @@ function DayCell({
     <Button
       variant={isSelected ? "default" : "ghost"}
       aria-pressed={isSelected}
-      aria-label={`${Number(iso.slice(5, 7))}월 ${dayNumber}일${hasRecord ? `, 기록 있음: ${parts.join(", ")}` : ""}`}
+      aria-label={`${Number(iso.slice(5, 7))}월 ${dayNumber}일${hasRecord ? `, 기록 있음: ${parts.join(", ")}` : ""}${totalKg > 0 ? `, 총 ${formatTotal(totalKg)}` : ""}`}
       className={cn(
         "h-auto min-h-14 flex-col justify-start gap-0.5 self-stretch px-0 py-1 font-medium tabular-nums",
         isToday && !isSelected && "ring-1 ring-foreground",
@@ -168,6 +175,13 @@ function DayCell({
           {part}
         </span>
       ))}
+      {/* 폰의 좁은 칸에서도 다섯 자리 합계가 잘리지 않게 단위를 아랫줄에 둔다. */}
+      {totalKg > 0 && (
+        <span aria-hidden="true" className="flex flex-col text-[0.625rem] font-semibold leading-tight tracking-tight">
+          <span>{Math.round(totalKg).toLocaleString()}</span>
+          <span className="font-medium opacity-70">kg</span>
+        </span>
+      )}
     </Button>
   );
 }
@@ -196,11 +210,15 @@ function DayRecords({
   }
 
   const workouts = workoutsOn(log, date);
+  const totalKg = dayVolumeKg(log, date);
   return (
     <section className="flex flex-col gap-3" aria-label="선택한 날의 기록">
-      <h3 className="text-sm font-semibold">
-        {formatDateLabel(date)}
-        {date === today && " · 오늘"}
+      <h3 className="flex items-baseline justify-between gap-2 text-sm font-semibold">
+        <span>
+          {formatDateLabel(date)}
+          {date === today && " · 오늘"}
+        </span>
+        {totalKg > 0 && <span className="tabular-nums">총 {formatTotal(totalKg)}</span>}
       </h3>
       {workouts.length === 0 ? (
         <Empty className="border">

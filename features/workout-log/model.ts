@@ -169,6 +169,11 @@ export function totalVolumeKg(sets: WorkoutSet[]): number {
   return Math.round(total * 100) / 100;
 }
 
+/** 그날 한 모든 운동의 총 운동량(본 세트의 무게 × 횟수)을 더한 값. */
+export function dayVolumeKg(log: Workout[], date: string): number {
+  return totalVolumeKg(workoutsOn(log, date).flatMap((workout) => workout.sets));
+}
+
 /** 값이 하나라도 기록된 운동만, 그날의 목록으로 돌려준다. */
 export function workoutsOn(log: Workout[], date: string): Workout[] {
   return log.filter((workout) => workout.date === date && recordedSets(workout).length > 0);

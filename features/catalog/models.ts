@@ -29,6 +29,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Insignia Series Dual Axis Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness-insignia-dual-axis.jpg" },
     { name: "Axiom Series Lat Pulldown/Low Row", category: "Pin", src: "/machines/lat-pulldown-life-fitness-axiom-lat-pulldown-low-row.jpg" },
     { name: "Circuit Series Lat Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness-circuit.jpg" },
+    { name: "Signature Series MJ8 Dual Pulley Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness-signature-mj8.jpg" },
   ],
   "렛풀다운|Technogym": [
     { name: "Selection 900 Lat Machine", category: "Pin", src: "/machines/lat-pulldown-technogym.jpg" },
@@ -130,6 +131,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   "시티드 로우|Life Fitness": [
     { name: "Insignia Series Row", category: "Pin", src: "/machines/seated-row-life-fitness.jpg" },
     { name: "Axiom Series Lat Pulldown/Low Row", category: "Pin", src: "/machines/lat-pulldown-life-fitness-axiom-lat-pulldown-low-row.jpg" },
+    { name: "Signature Series MJ8 Dual Pulley Row", category: "Pin", src: "/machines/seated-row-life-fitness-signature-mj8.jpg" },
   ],
   "시티드 로우|Nautilus": [
     { name: "Impact Low Row", category: "Pin", src: "/machines/seated-row-nautilus.png" },

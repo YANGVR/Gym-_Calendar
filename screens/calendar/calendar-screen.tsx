@@ -18,6 +18,8 @@ import {
   isRecorded,
   removeSet,
   removeWorkout,
+  setLabel,
+  setNumbers,
   setSetValue,
   useWorkoutLog,
   workoutsOn,
@@ -250,7 +252,8 @@ function WorkoutCard({
   onChangeSet: (index: number, patch: { weightKg?: number | null; reps?: number | null }) => void;
   onRemoveSet: (index: number) => void;
 }) {
-  const rows = workout.sets.map((set, index) => ({ set, index }));
+  const numbers = setNumbers(workout.sets);
+  const rows = workout.sets.map((set, index) => ({ set, index, label: setLabel(numbers[index]) }));
   // 고치는 중에는 값을 지워 다시 입력하는 줄도 남겨 둔다.
   const sets = editing ? rows : rows.filter(({ set }) => isRecorded(set));
 
@@ -281,11 +284,11 @@ function WorkoutCard({
 
         {editing ? (
           <ul className="flex flex-col gap-2">
-            {sets.map(({ set, index }) => (
-              <li key={index} className="grid grid-cols-[2.5rem_1fr_1fr_3.5rem] items-center gap-2">
-                <span className="text-sm font-bold text-muted-foreground">{index + 1}세트</span>
+            {sets.map(({ set, index, label }) => (
+              <li key={index} className="grid grid-cols-[4rem_1fr_1fr_3.5rem] items-center gap-2">
+                <span className="whitespace-nowrap text-sm font-bold text-muted-foreground">{label}</span>
                 <NumberField
-                  label={`${index + 1}세트 무게`}
+                  label={`${label} 무게`}
                   value={set.weightKg}
                   suffix={unit}
                   inputMode="decimal"
@@ -298,7 +301,7 @@ function WorkoutCard({
                   onCommit={(value) => onChangeSet(index, { weightKg: value })}
                 />
                 <NumberField
-                  label={`${index + 1}세트 횟수`}
+                  label={`${label} 횟수`}
                   value={set.reps}
                   suffix="회"
                   inputMode="numeric"
@@ -313,7 +316,7 @@ function WorkoutCard({
                 <ConfirmButton
                   variant="outline"
                   className="h-10 w-full text-destructive"
-                  aria-label={`${index + 1}세트 삭제`}
+                  aria-label={`${label} 삭제`}
                   confirmLabel="삭제"
                   onConfirm={() => onRemoveSet(index)}
                 >
@@ -324,9 +327,9 @@ function WorkoutCard({
           </ul>
         ) : (
           <ul className="flex flex-col gap-1.5 tabular-nums">
-            {sets.map(({ set, index }) => (
+            {sets.map(({ set, index, label }) => (
               <li key={index} className="flex gap-2">
-                <span className="w-10 font-bold text-muted-foreground">{index + 1}세트</span>
+                <span className="w-16 whitespace-nowrap font-bold text-muted-foreground">{label}</span>
                 <span className="font-semibold">
                   {isRecorded(set) && `${formatWeight(set.weightKg, unit)}${unit} × ${set.reps}회`}
                 </span>

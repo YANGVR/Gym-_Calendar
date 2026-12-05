@@ -10,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { imageOf, isEquipment } from "@/features/catalog";
 import { fetchFriendLists } from "@/features/friends";
 import { formatWeight, useUnitOf } from "@/features/weight-unit";
-import { datesWithRecords, fetchWorkoutsOf, recordedSets, workoutsOn, type Workout } from "@/features/workout-log";
+import { datesWithRecords, fetchWorkoutsOf, recordedSets, setLabel, setNumbers, workoutsOn, type Workout } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
 
 type State = { status: "loading" } | { status: "error" } | { status: "ready"; username: string; log: Workout[] };
@@ -92,9 +92,11 @@ export function FriendLogScreen() {
                       {workout.model ? `${workout.brand} ${workout.model}` : workout.brand} · {workout.part}
                     </p>
                     <ul className="mt-1.5 flex flex-col gap-0.5 text-sm tabular-nums">
-                      {recordedSets(workout).map((set, index) => (
+                      {recordedSets(workout).map((set, index, sets) => (
                         <li key={index} className="flex gap-2">
-                          <span className="w-10 text-muted-foreground">{index + 1}세트</span>
+                          <span className="w-16 whitespace-nowrap text-muted-foreground">
+                            {setLabel(setNumbers(sets)[index])}
+                          </span>
                           <span>
                             {formatWeight(set.weightKg, unitOf(workout))}
                             {unitOf(workout)} × {set.reps}회

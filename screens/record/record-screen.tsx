@@ -56,15 +56,19 @@ import {
   appendSet,
   compareSet,
   findWorkout,
+  insertWarmupSet,
   isRecorded,
   previousSession,
   recordedSets,
   removeWorkout,
   saveSets,
   sessionsOf,
+  setLabel,
+  setNumbers,
   totalVolumeKg,
   useWorkoutLog,
   withoutBlankSets,
+  workingSets,
   workoutsOn,
   type WorkoutSet,
 } from "@/features/workout-log";
@@ -497,7 +501,10 @@ function WorkoutPanel({
   const target = { ...selected, date };
   const workout = findWorkout(log, target);
   const previous = previousSession(log, selected, date);
-  const previousSets = previous ? recordedSets(previous) : [];
+  const previousSets = previous ? workingSets(previous) : [];
+  const previousWarmups = previous
+    ? recordedSets(previous).filter((set) => set.warmup)
+    : [];
   // 입력 중인 세트는 이 화면에만 두고, 저장 버튼을 눌러야 기록에 반영한다.
   const [rows, setRows] = useState<WorkoutSet[]>(
     workout && workout.sets.length > 0
@@ -513,6 +520,7 @@ function WorkoutPanel({
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
+  const numbers = setNumbers(rows);
   const video = hasVideo(selected.exercise, selected.brand);
   // 같은 머신으로 하는 다른 동작(안쪽·바깥쪽, 스미스 머신의 각 동작)을 이 화면에서 바꿔 고른다.
   const variants = isEquipment(selected.brand)
@@ -706,13 +714,29 @@ function WorkoutPanel({
           : "첫 기록이에요. 비교할 지난 기록이 아직 없어요."}
       </p>
 
+      <Button
+        variant="outline"
+        size="sm"
+        className="self-start"
+        onClick={() => setRows((current) => insertWarmupSet(current))}
+      >
+        <PlusIcon data-icon="inline-start" />
+        Warm-up
+      </Button>
+
       <ul className="flex flex-col gap-3">
         {rows.map((set, index) => (
           <SetRow
             key={index}
-            index={index}
+            label={setLabel(numbers[index])}
             set={set}
-            previousSet={previousSets[index]}
+            previousSet={
+              numbers[index] === null
+                ? previousWarmups[
+                    numbers.slice(0, index).filter((n) => n === null).length
+                  ]
+                : previousSets[numbers[index] - 1]
+            }
             unit={unit}
             baseKg={baseKg}
             onToggleUnit={() => setUnit(unit === "kg" ? "lb" : "kg")}
@@ -818,7 +842,7 @@ function TotalVolume({
 }
 
 function SetRow({
-  index,
+  label,
   set,
   previousSet,
   unit,
@@ -827,7 +851,7 @@ function SetRow({
   onChange,
   onRemove,
 }: {
-  index: number;
+  label: string;
   set: WorkoutSet;
   previousSet: { weightKg: number; reps: number } | undefined;
   unit: WeightUnit;
@@ -836,16 +860,17 @@ function SetRow({
   onChange: (patch: Partial<WorkoutSet>) => void;
   onRemove: () => void;
 }) {
-  const diff = isRecorded(set) ? compareSet(set, previousSet) : null;
+  const diff =
+    !set.warmup && isRecorded(set) ? compareSet(set, previousSet) : null;
   const blank = set.weightKg === null && set.reps === null;
 
   return (
-    <li className="grid grid-cols-[2.5rem_1fr_1fr_3.5rem] items-center gap-x-2 gap-y-1">
-      <span className="text-sm font-bold text-muted-foreground">
-        {index + 1}세트
+    <li className="grid grid-cols-[4rem_1fr_1fr_3.5rem] items-center gap-x-2 gap-y-1">
+      <span className="whitespace-nowrap text-sm font-bold text-muted-foreground">
+        {label}
       </span>
       <NumberField
-        label={`${index + 1}세트 무게`}
+        label={`${label} 무게`}
         value={set.weightKg}
         suffix={
           <InputGroupButton
@@ -871,7 +896,7 @@ function SetRow({
         onCommit={(value) => onChange({ weightKg: value })}
       />
       <NumberField
-        label={`${index + 1}세트 횟수`}
+        label={`${label} 횟수`}
         value={set.reps}
         suffix="회"
         inputMode="numeric"
@@ -889,7 +914,7 @@ function SetRow({
       <ConfirmButton
         variant="outline"
         className="h-10 w-full text-destructive"
-        aria-label={`${index + 1}세트 삭제`}
+        aria-label={`${label} 삭제`}
         confirmLabel="삭제"
         immediate={blank}
         onConfirm={onRemove}
@@ -920,7 +945,7 @@ function SetRow({
             )}
           </>
         ) : (
-          <span>지난 기록 없음</span>
+          !set.warmup && <span>지난 기록 없음</span>
         )}
       </p>
     </li>

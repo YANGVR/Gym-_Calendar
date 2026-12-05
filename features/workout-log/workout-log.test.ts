@@ -5,6 +5,9 @@ import {
   compareSet,
   totalVolumeKg,
   datesWithRecords,
+  insertWarmupSet,
+  setNumbers,
+  workingSets,
   previousSession,
   removeSet,
   removeWorkout,
@@ -189,5 +192,25 @@ describe("총 운동량", () => {
       ]),
     ).toBe(920);
     expect(totalVolumeKg([])).toBe(0);
+  });
+});
+
+describe("워밍업 세트", () => {
+  const warmup = { weightKg: 20, reps: 15, warmup: true };
+  const working = { weightKg: 50, reps: 10 };
+
+  it("마지막 워밍업 뒤, 1세트 앞에 빈 줄로 들어간다", () => {
+    expect(insertWarmupSet([warmup, working])).toEqual([warmup, { weightKg: null, reps: null, warmup: true }, working]);
+  });
+
+  it("세트 번호는 본 세트만 1부터 센다", () => {
+    expect(setNumbers([warmup, working, working])).toEqual([null, 1, 2]);
+  });
+
+  it("본 세트 비교와 총 운동량에서 빠진다", () => {
+    const log = saveSets([], target, [warmup, working]);
+
+    expect(workingSets(log[0])).toEqual([working]);
+    expect(totalVolumeKg(log[0].sets)).toBe(500);
   });
 });

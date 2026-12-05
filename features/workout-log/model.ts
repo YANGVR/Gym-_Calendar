@@ -1,4 +1,9 @@
-export type WorkoutSet = { weightKg: number | null; reps: number | null };
+export type WorkoutSet = {
+  weightKg: number | null;
+  reps: number | null;
+  /** 1세트 앞에 하는 워밍업 세트. 세트 번호, 비교, 총 운동량, 차트에서 빠진다. */
+  warmup?: boolean;
+};
 
 export type Workout = {
   id: string;
@@ -17,7 +22,7 @@ export type WorkoutKey = { date: string; exercise: string; brand: string; model:
 export type MachineKey = { exercise: string; brand: string; model: string };
 export type WorkoutTarget = WorkoutKey & { part: string };
 
-export type RecordedSet = { weightKg: number; reps: number };
+export type RecordedSet = WorkoutSet & { weightKg: number; reps: number };
 
 export function isRecorded(set: WorkoutSet): set is RecordedSet {
   return set.weightKg !== null && set.reps !== null;
@@ -25,6 +30,21 @@ export function isRecorded(set: WorkoutSet): set is RecordedSet {
 
 export function recordedSets(workout: Workout): RecordedSet[] {
   return workout.sets.filter(isRecorded);
+}
+
+/** 워밍업을 뺀 본 세트 중 값이 모두 입력된 것. 비교와 차트는 이것만 본다. */
+export function workingSets(workout: Workout): RecordedSet[] {
+  return recordedSets(workout).filter((set) => !set.warmup);
+}
+
+/** 목록 순서대로의 세트 번호. 워밍업은 번호가 없고(null), 본 세트만 1부터 센다. */
+export function setNumbers(sets: WorkoutSet[]): (number | null)[] {
+  let count = 0;
+  return sets.map((set) => (set.warmup ? null : ++count));
+}
+
+export function setLabel(number: number | null): string {
+  return number === null ? "Warm-up" : `${number}세트`;
 }
 
 const BLANK: WorkoutSet = { weightKg: null, reps: null };
@@ -85,6 +105,13 @@ export function appendSet(sets: WorkoutSet[]): WorkoutSet[] {
   return [...base, { ...BLANK }];
 }
 
+/** 빈 워밍업 줄을 마지막 워밍업 바로 뒤, 곧 1세트 앞에 끼워 넣는다. */
+export function insertWarmupSet(sets: WorkoutSet[]): WorkoutSet[] {
+  const base = sets.length === 0 ? [{ ...BLANK }] : sets;
+  const at = base.findLastIndex((set) => set.warmup) + 1;
+  return [...base.slice(0, at), { ...BLANK, warmup: true }, ...base.slice(at)];
+}
+
 /** 빈 줄을 맨 아래에 붙인다. */
 export function addSet(log: Workout[], target: WorkoutTarget): Workout[] {
   return upsert(log, target, appendSet);
@@ -123,7 +150,7 @@ export function previousSession(
         workout.brand === key.brand &&
         workout.model === key.model &&
         workout.date < beforeDate &&
-        recordedSets(workout).length > 0
+        workingSets(workout).length > 0
     )
     .sort((a, b) => a.date.localeCompare(b.date))
     .at(-1);
@@ -136,9 +163,9 @@ export function compareSet(current: RecordedSet, previous: RecordedSet | undefin
   return { volumeDiffKg: Math.round(diff * 100) / 100 };
 }
 
-/** 모든 세트의 운동량(무게 × 횟수)을 더한 값. 무게와 횟수가 모두 있는 세트만 센다. */
+/** 본 세트의 운동량(무게 × 횟수)을 더한 값. 무게와 횟수가 모두 있는 세트만 세고 워밍업은 뺀다. */
 export function totalVolumeKg(sets: WorkoutSet[]): number {
-  const total = sets.filter(isRecorded).reduce((sum, set) => sum + set.weightKg * set.reps, 0);
+  const total = sets.filter(isRecorded).filter((set) => !set.warmup).reduce((sum, set) => sum + set.weightKg * set.reps, 0);
   return Math.round(total * 100) / 100;
 }
 
@@ -159,7 +186,7 @@ export function sessionsOf(log: Workout[], key: MachineKey): Workout[] {
         workout.exercise === key.exercise &&
         workout.brand === key.brand &&
         workout.model === key.model &&
-        recordedSets(workout).length > 0
+        workingSets(workout).length > 0
     )
     .sort((a, b) => a.date.localeCompare(b.date));
 }

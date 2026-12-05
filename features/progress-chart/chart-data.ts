@@ -5,7 +5,7 @@ export const CHART_SESSION_COUNT = 5;
 /** 차트가 필요로 하는 운동일의 모양. 기록 모듈의 Workout이 그대로 들어맞는다. */
 export type ChartSession = {
   date: string;
-  sets: { weightKg: number | null; reps: number | null }[];
+  sets: { weightKg: number | null; reps: number | null; warmup?: boolean }[];
 };
 const AXIS_STEP = 100;
 
@@ -19,11 +19,11 @@ export type ChartData = {
   ticks: number[];
 };
 
-/** 운동일마다 값이 모두 채워진 세트의 운동량(무게 × 횟수). */
+/** 운동일마다 워밍업이 아니고 값이 모두 채워진 세트의 운동량(무게 × 횟수). */
 function sessionVolumes(sessions: ChartSession[], unit: WeightUnit): number[][] {
   return sessions.map((session) =>
     session.sets.flatMap((set) =>
-      set.weightKg === null || set.reps === null ? [] : [toDisplayVolume(set.weightKg * set.reps, unit)]
+      set.warmup || set.weightKg === null || set.reps === null ? [] : [toDisplayVolume(set.weightKg * set.reps, unit)]
     )
   );
 }

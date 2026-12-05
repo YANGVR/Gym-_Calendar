@@ -23,6 +23,15 @@ describe("차트 데이터", () => {
     ]);
   });
 
+  it("워밍업 세트는 선과 합계에 넣지 않는다", () => {
+    const sessions = [
+      { date: "2026-10-29", sets: [{ weightKg: 20, reps: 15, warmup: true }, { weightKg: 50, reps: 10 }] },
+    ];
+
+    expect(buildChartData(sessions, "kg").lines).toEqual([{ setNumber: 1, points: [500] }]);
+    expect(buildTotalChartData(sessions, "kg").lines[0].points).toEqual([500]);
+  });
+
   it("최근 5번 운동일만 보여준다", () => {
     const sessions = [10, 12, 15, 19, 22, 26].map((day) => session(`2026-10-${day}`, [[50, 10]]));
 

@@ -9,7 +9,7 @@ import { PARTS } from "@/features/catalog";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { buildChartData, buildTotalChartData, ProgressChart, setColor } from "@/features/progress-chart";
 import { formatWeight, toDisplayVolume, useUnitOf } from "@/features/weight-unit";
-import { recordedSets, sessionsOf, useWorkoutLog } from "@/features/workout-log";
+import { recordedSets, sessionsOf, setLabel, setNumbers, useWorkoutLog, workingSets } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
 import { useHydrated } from "@/lib/persisted-store";
 
@@ -30,7 +30,7 @@ export function ChartScreen() {
   const combos = [
     ...new Map(
       log
-        .filter((workout) => recordedSets(workout).length > 0)
+        .filter((workout) => workingSets(workout).length > 0)
         .map((workout) => [
           comboKey(workout),
           { part: workout.part, exercise: workout.exercise, brand: workout.brand, model: workout.model },
@@ -66,7 +66,8 @@ export function ChartScreen() {
   const selectedIndex = Math.min(chosenIndex ?? recent.length - 1, recent.length - 1);
   const session = recent[selectedIndex];
   const sets = recordedSets(session);
-  const total = sets.reduce((sum, set) => sum + toDisplayVolume(set.weightKg * set.reps, unit), 0);
+  const numbers = setNumbers(sets);
+  const total = workingSets(session).reduce((sum, set) => sum + toDisplayVolume(set.weightKg * set.reps, unit), 0);
 
   return (
     <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-7">
@@ -153,8 +154,12 @@ export function ChartScreen() {
           <ul className="flex flex-col gap-1.5 tabular-nums">
             {sets.map((set, index) => (
               <li key={index} className="flex items-center gap-2">
-                <span className="size-2.5 rounded-sm" style={{ background: setColor(index + 1) }} />
-                <span>{index + 1}세트</span>
+                {/* 워밍업은 차트에 선이 없어 색 칸을 비워 둔다. */}
+                <span
+                  className="size-2.5 rounded-sm"
+                  style={{ background: numbers[index] === null ? undefined : setColor(numbers[index]) }}
+                />
+                <span>{setLabel(numbers[index])}</span>
                 <span className="ml-auto text-muted-foreground">
                   {formatWeight(set.weightKg, unit)}
                   {unit} × {set.reps}회

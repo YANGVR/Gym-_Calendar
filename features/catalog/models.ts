@@ -163,7 +163,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Prestige VRS Overhead Press", category: "Pin", src: "/machines/shoulder-press-cybex.png" },
   ],
   "숄더 프레스|Hammer Strength": [
-    { name: "MTS Iso-Lateral Shoulder Press", category: "Plate", src: "/machines/shoulder-press-hammer-strength.jpg" },
+    { name: "MTS Iso-Lateral Shoulder Press", category: "Pin", src: "/machines/shoulder-press-hammer-strength.jpg" },
   ],
   "숄더 프레스|Life Fitness": [
     { name: "Insignia Series Shoulder Press", category: "Pin", src: "/machines/shoulder-press-life-fitness.png" },

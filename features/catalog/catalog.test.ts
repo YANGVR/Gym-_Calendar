@@ -62,6 +62,7 @@ describe("머신 목록", () => {
       "Star Trac",
       "Newtech",
       "Paramount",
+      "Lexco",
     ]);
   });
 

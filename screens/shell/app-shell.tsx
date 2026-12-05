@@ -83,7 +83,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             <ChevronLeftIcon />
           </Button>
           <h1 className="flex items-center gap-2 font-heading text-xl font-bold tracking-tight">
-            {onRecord && <Image src="/mascot-dumbbell.png" alt="" width={407} height={299} className="h-12 w-auto" priority />}
+            {onRecord && (
+              // 마스코트를 누르면 고른 운동과 날짜를 비운 기록 첫 화면으로 간다.
+              <Link
+                href="/"
+                aria-label="기록 첫 화면으로"
+                className="shrink-0 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <Image src="/mascot-dumbbell.png" alt="" width={407} height={299} className="h-12 w-auto" priority />
+              </Link>
+            )}
             {current.title}
           </h1>
         </div>

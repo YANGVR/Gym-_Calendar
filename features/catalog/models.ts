@@ -1840,6 +1840,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "어브도미널 크런치 머신|Star Trac": [
     { name: "Inspiration Abdominal Machine (IP-S6331)", category: "Pin", src: "/machines/star-trac-official-abdominal.jpg" },
+    { name: "Impact Incline Press", category: "Pin", src: "/machines/star-trac-impact-incline-press.jpg" },
     { name: "Impact Abdominal", category: "Pin", src: "/machines/star-trac-impact-abdominal.jpg" },
   ],
   "백 익스텐션 머신|Star Trac": [

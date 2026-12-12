@@ -55,7 +55,9 @@ import {
 import {
   appendSet,
   compareSet,
+  clearDraft,
   findWorkout,
+  getDraft,
   insertWarmupSet,
   isRecorded,
   previousSession,
@@ -63,6 +65,7 @@ import {
   removeWorkout,
   saveSets,
   sessionsOf,
+  setDraft,
   setLabel,
   setNumbers,
   totalVolumeKg,
@@ -505,15 +508,23 @@ function WorkoutPanel({
   const previousWarmups = previous
     ? recordedSets(previous).filter((set) => set.warmup)
     : [];
-  // 입력 중인 세트는 이 화면에만 두고, 저장 버튼을 눌러야 기록에 반영한다.
+  // 입력 중인 세트는 저장 버튼을 눌러야 기록에 반영한다. 다른 화면에 갔다 와도 이어 쓰도록 임시로 보관해 둔다.
   const [rows, setRows] = useState<WorkoutSet[]>(
-    workout && workout.sets.length > 0
-      ? workout.sets
-      : [{ weightKg: null, reps: null }],
+    () =>
+      getDraft(target) ??
+      (workout && workout.sets.length > 0
+        ? workout.sets
+        : [{ weightKg: null, reps: null }]),
   );
   const dirty =
     JSON.stringify(withoutBlankSets(rows)) !==
     JSON.stringify(workout?.sets ?? []);
+  const { date: draftDate, exercise: draftExercise, brand: draftBrand, model: draftModel } = target;
+  useEffect(() => {
+    const key = { date: draftDate, exercise: draftExercise, brand: draftBrand, model: draftModel };
+    if (dirty) setDraft(key, rows);
+    else clearDraft(key);
+  }, [dirty, rows, draftDate, draftExercise, draftBrand, draftModel]);
   useEffect(() => {
     if (!dirty) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();

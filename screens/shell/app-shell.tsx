@@ -13,7 +13,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { DateBar } from "@/components/date-bar";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -57,6 +57,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     .map(([part, count]) => `${part}${count}`)
     .join("+");
   const current = TABS.find((tab) => isActive(tab.href, pathname)) ?? TABS[0];
+
+  // 다른 화면에 갔다가 기록 탭을 누르면 첫 화면이 아니라 보던 운동과 날짜로 돌아간다.
+  const recordNow = onRecord ? (params.size > 0 ? `/?${params.toString()}` : "/") : null;
+  const [lastRecord, setLastRecord] = useState("/");
+  if (recordNow && recordNow !== lastRecord) setLastRecord(recordNow);
 
   // 좁은 화면에서 운동을 고른 뒤 세트를 입력하는 중이면, 한 단계 앞인 운동 고르기로 돌아간다.
   // 그 밖에는 브라우저의 뒤로 가기와 같고, 이전 화면이 없으면 기록 화면으로 간다.
@@ -133,7 +138,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {TABS.map((tab) => (
           <Link
             key={tab.href}
-            href={tab.href}
+            href={tab.href === "/" ? lastRecord : tab.href}
             aria-current={isActive(tab.href, pathname) ? "page" : undefined}
             className={cn(
               buttonVariants({ variant: isActive(tab.href, pathname) ? "secondary" : "ghost", size: "lg" }),

@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 
 import { createClient } from "@/lib/supabase/client";
 
+import { clearAllDrafts } from "./drafts";
 import type { Workout } from "./model";
 import { diffWorkouts, fromRow, toRow, WORKOUT_COLUMNS, type WorkoutRow } from "./sync";
 
@@ -117,6 +118,7 @@ export async function fetchWorkoutsOf(userId: string): Promise<Workout[]> {
 
 /** 로그아웃하거나 계정이 바뀔 때 메모리의 기록을 비운다. 서버의 기록은 그대로다. */
 export function resetWorkouts() {
+  clearAllDrafts();
   clearTimeout(timer);
   confirmed = [];
   state = initial;

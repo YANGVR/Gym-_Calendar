@@ -1,4 +1,5 @@
 export * from "./model";
+export { clearDraft, getDraft, setDraft } from "./drafts";
 export {
   fetchWorkoutsOf,
   flushWorkouts,

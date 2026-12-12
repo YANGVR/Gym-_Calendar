@@ -164,10 +164,7 @@ describe("머신 목록", () => {
   it("프리웨이트는 부위마다 Dumbbell, Barbell, Cable, Bodyweight 운동 목록이 있고 운동 방법이 2~3줄 있다", () => {
     expect(EQUIPMENT).toEqual(["Dumbbell", "Barbell", "Cable", "Bodyweight"]);
     for (const part of PARTS) {
-      // 운동이 있는 장비만 나온다. 어깨에는 맨몸 운동이 없다.
-      expect(equipmentOf(part)).toEqual(
-        part === "어깨" ? ["Dumbbell", "Barbell", "Cable"] : ["Dumbbell", "Barbell", "Cable", "Bodyweight"]
-      );
+      expect(equipmentOf(part)).toEqual(["Dumbbell", "Barbell", "Cable", "Bodyweight"]);
       for (const equipment of equipmentOf(part)) {
         const names = freeWeightExercises(part, equipment);
         expect(names.length).toBeGreaterThanOrEqual(1);
@@ -203,8 +200,8 @@ describe("머신 목록", () => {
     expect(total).toBeGreaterThanOrEqual(90);
   });
 
-  it("Cable은 부위마다 2~3개 운동이 있고, 그 조합의 부위를 찾는다", () => {
-    expect(freeWeightExercises("가슴", "Cable")).toEqual(["크로스오버", "플랫 플라이", "인클라인 플라이"]);
+  it("Cable 운동 목록과 그 조합의 부위를 찾는다", () => {
+    expect(freeWeightExercises("가슴", "Cable")).toEqual(["크로스오버", "플랫 플라이", "인클라인 플라이", "시티드 플라이"]);
     expect(freeWeightExercises("하체", "Cable")).toEqual(["킥백", "힙 어덕션"]);
     expect(partOfCombo("크로스오버", "Cable")).toBe("가슴");
     // 같은 이름이라도 장비가 다르면 따로 취급한다.

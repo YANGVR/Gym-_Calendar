@@ -34,6 +34,10 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
         name: "디클라인 플라이",
         steps: ["벤치를 아래로 기울이고 누워 덤벨을 가슴 위로 듭니다.", "팔꿈치를 살짝 굽힌 채 팔을 옆으로 벌려 내립니다.", "아랫가슴 힘으로 덤벨을 모아 올립니다."],
       },
+      {
+        name: "헥스 프레스",
+        steps: ["벤치에 누워 두 덤벨을 서로 붙인 채 가슴 위에서 잡습니다.", "덤벨을 붙인 상태를 유지하며 위로 밀어 올립니다.", "가슴이 늘어나는 깊이까지 천천히 내립니다."],
+      },
     ],
     Barbell: [
       {
@@ -74,6 +78,10 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
         name: "인클라인 플라이",
         steps: ["벤치를 30~45도로 올리고 양손으로 케이블 손잡이를 잡습니다.", "팔꿈치를 살짝 굽힌 채 팔을 위로 모읍니다.", "천천히 벌려 내립니다."],
       },
+      {
+        name: "시티드 플라이",
+        steps: ["벤치에 앉아 양쪽 케이블 손잡이를 가슴 높이에서 잡습니다.", "팔꿈치를 살짝 굽힌 채 팔을 앞으로 모읍니다.", "가슴이 늘어나는 느낌이 들 때까지 천천히 벌려 돌아옵니다."],
+      },
     ],
     Bodyweight: [
       {
@@ -88,6 +96,10 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
         name: "체스트 딥",
         steps: ["평행봉을 잡고 팔을 펴 몸을 들어 올린 뒤 상체를 앞으로 기울입니다.", "팔꿈치를 굽혀 가슴이 늘어나도록 내려갑니다.", "가슴 힘으로 몸을 밀어 올립니다."],
       },
+      {
+        name: "핑거팁 푸시업",
+        steps: ["손가락 끝으로 바닥을 짚고 몸을 일직선으로 만듭니다.", "가슴이 바닥에 가까워질 때까지 천천히 내립니다.", "손가락으로 바닥을 밀며 올라옵니다."],
+      },
     ],
   },
   등: {
@@ -99,6 +111,10 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
       {
         name: "덤벨 풀오버",
         steps: ["벤치에 어깨를 대고 누워 덤벨 하나를 두 손으로 잡습니다.", "팔을 편 채 덤벨을 머리 뒤로 내립니다.", "가슴과 등 힘으로 덤벨을 가슴 위로 되돌립니다."],
+      },
+      {
+        name: "인클라인 체스트 서포티드 로우",
+        steps: ["벤치를 비스듬히 세우고 가슴을 대고 엎드려 덤벨을 잡습니다.", "팔꿈치를 뒤로 당겨 날개뼈를 모으며 덤벨을 올립니다.", "등 힘을 풀지 않고 천천히 내립니다."],
       },
     ],
     Barbell: [
@@ -250,8 +266,24 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
         name: "하이 케이블 리어 델트 플라이",
         steps: ["양쪽 높은 풀리에서 손잡이를 반대 손으로 교차해 잡고 가운데 서서, 팔을 머리 높이 앞쪽으로 뻗습니다.", "팔꿈치를 살짝 굽힌 채 양팔을 옆으로 크게 벌려 머리에서 어깨 높이의 일자가 되게 당깁니다.", "후면 어깨를 조인 채 잠깐 멈추고 천천히 돌아옵니다."],
       },
+      {
+        name: "케이블 리버스 플라이",
+        steps: ["양쪽 풀리를 어깨 높이에 맞추고 가운데 서서, 손잡이를 반대 손으로 교차해 잡고 팔을 앞으로 뻗습니다.", "팔꿈치를 살짝 굽힌 채 양팔을 옆으로 벌리며 날개뼈를 모아 뒤로 당깁니다.", "후면 어깨를 조인 채 잠깐 멈추고 천천히 돌아옵니다."],
+      },
+      {
+        name: "케이블 외회전",
+        steps: ["케이블 높이를 팔꿈치 높이로 맞추고 옆으로 서서 손잡이를 잡습니다.", "팔꿈치를 옆구리에 붙이고 팔뚝을 몸 앞에서 바깥쪽으로 돌립니다.", "어깨 속 근육의 힘으로 천천히 돌아옵니다."],
+      },
     ],
     Bodyweight: [
+      {
+        name: "턱 플란체",
+        steps: ["바닥에 손을 짚고 무릎을 굽혀 팔꿈치 쪽에 붙입니다.", "몸무게를 앞으로 실으며 발을 바닥에서 띄웁니다.", "등을 둥글게 만 채 자세를 유지하고 천천히 내려옵니다."],
+      },
+      {
+        name: "오버헤드 클랩",
+        steps: ["어깨너비로 서서 팔을 옆으로 벌립니다.", "팔을 곧게 뻗은 채 머리 위로 모아 손뼉을 칩니다.", "천천히 팔을 옆으로 벌려 돌아옵니다."],
+      },
     ],
   },
   하체: {
@@ -279,6 +311,22 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
       {
         name: "시티드 원레그 카프 레이즈",
         steps: ["벤치에 앉아 한 무릎 위에 덤벨을 얹고 앞꿈치로 바닥을 짚습니다.", "발뒤꿈치를 끝까지 들어 올립니다.", "천천히 내려 종아리를 늘립니다."],
+      },
+      {
+        name: "프론트 스쿼트",
+        steps: ["덤벨을 양손으로 어깨 앞에 세워 잡고 어깨너비로 섭니다.", "가슴을 편 채 허벅지가 바닥과 나란해질 때까지 앉습니다.", "발바닥으로 바닥을 밀며 일어섭니다."],
+      },
+      {
+        name: "힙 쓰러스트",
+        steps: ["등 윗부분을 벤치에 기대고 덤벨을 골반 위에 올립니다.", "엉덩이 힘으로 골반을 위로 들어 몸통을 일직선으로 만듭니다.", "엉덩이를 조인 채 잠깐 멈추고 천천히 내립니다."],
+      },
+      {
+        name: "루마니안 데드리프트",
+        steps: ["덤벨을 허벅지 앞에서 잡고 무릎을 살짝 굽혀 섭니다.", "등을 편 채 엉덩이를 뒤로 빼며 덤벨을 정강이 높이까지 내립니다.", "엉덩이를 앞으로 밀며 일어섭니다."],
+      },
+      {
+        name: "불가리안 스플릿 스쿼트",
+        steps: ["한쪽 발등을 뒤의 벤치에 올리고 양손에 덤벨을 듭니다.", "상체를 세운 채 앞무릎을 굽혀 천천히 앉습니다.", "앞발로 바닥을 밀며 올라옵니다."],
       },
     ],
     Barbell: [
@@ -354,6 +402,10 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
         name: "동키 카프 레이즈",
         steps: ["발끝을 단 위에 올리고 상체를 숙여 몸을 받칩니다.", "발뒤꿈치를 끝까지 들어 올립니다.", "천천히 내려 종아리를 늘립니다."],
       },
+      {
+        name: "싱글 레그 소프트 랜딩 홀드",
+        steps: ["한 발로 서서 무릎을 살짝 굽힙니다.", "반대 다리를 뒤로 들어 균형을 잡고 부드럽게 착지하는 자세를 만듭니다.", "그 자세를 몇 초 버틴 뒤 다리를 바꿉니다."],
+      },
     ],
   },
   팔: {
@@ -401,6 +453,10 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
       {
         name: "라잉 트라이셉스 익스텐션",
         steps: ["벤치에 누워 덤벨을 얼굴 위에서 듭니다.", "윗팔을 고정한 채 팔꿈치를 굽혀 덤벨을 머리 옆으로 내립니다.", "삼두 힘으로 팔을 펴 올립니다."],
+      },
+      {
+        name: "리스트 컬",
+        steps: ["벤치에 앉아 손바닥이 위로 향하게 덤벨을 잡고 팔뚝을 허벅지에 올립니다.", "손목만 움직여 덤벨을 위로 말아 올립니다.", "천천히 손목을 풀어 내립니다."],
       },
     ],
     Barbell: [
@@ -544,6 +600,10 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
         name: "사이드 벤드",
         steps: ["덤벨 하나를 한 손에 들고 바르게 섭니다.", "허리를 옆으로 굽혀 덤벨 쪽 몸통을 내립니다.", "옆구리 힘으로 일어나고 반대편도 반복합니다."],
       },
+      {
+        name: "웨이티드 크런치",
+        steps: ["바닥에 누워 무릎을 세우고 덤벨을 가슴 앞에서 잡습니다.", "복근을 말아 어깨를 바닥에서 들어 올립니다.", "천천히 몸을 내립니다."],
+      },
     ],
     Barbell: [
       {
@@ -555,6 +615,10 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
       {
         name: "시티드 앱 크런치",
         steps: ["케이블 로프를 머리 옆에서 잡고 무릎을 꿇거나 앉습니다.", "복근을 말아 상체를 아래로 숙입니다.", "천천히 상체를 펴며 돌아옵니다."],
+      },
+      {
+        name: "팔로프 프레스",
+        steps: ["케이블 높이를 가슴에 맞추고 옆으로 서서 손잡이를 가슴 앞에서 잡습니다.", "몸이 돌아가지 않게 버티며 팔을 앞으로 곧게 밉니다.", "천천히 가슴 앞으로 돌아옵니다."],
       },
     ],
     Bodyweight: [
@@ -594,6 +658,30 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
         name: "어브도미널 드로우 인",
         steps: ["바닥에 누워 무릎을 세우고 힘을 뺍니다.", "숨을 내쉬며 배꼽을 척추 쪽으로 당깁니다.", "그대로 버틴 뒤 천천히 풉니다."],
       },
+      {
+        name: "디클라인 벤치 레그 레이즈",
+        steps: ["디클라인 벤치에 누워 머리 뒤쪽 손잡이를 잡습니다.", "아랫배 힘으로 무릎을 굽혀 다리를 가슴 쪽으로 당깁니다.", "천천히 다리를 펴며 내립니다."],
+      },
+      {
+        name: "토르소 트위스트",
+        steps: ["어깨너비보다 넓게 서서 팔을 앞으로 뻗습니다.", "골반은 고정하고 상체를 한쪽으로 돌립니다.", "천천히 중앙으로 돌아와 반대쪽으로 돌립니다."],
+      },
+      {
+        name: "엘보 싯업",
+        steps: ["바닥에 누워 무릎을 세우고 손을 머리 옆에 둡니다.", "복근을 말아 상체를 일으키며 팔꿈치를 무릎 쪽으로 가져옵니다.", "천천히 누우며 돌아옵니다."],
+      },
+      {
+        name: "캡틴 체어 니 레이즈",
+        steps: ["캡틴 체어에 팔꿈치를 올리고 등을 기대어 몸을 지탱합니다.", "아랫배 힘으로 무릎을 가슴 쪽으로 끌어올립니다.", "몸이 흔들리지 않게 천천히 내립니다."],
+      },
+      {
+        name: "캡틴 체어 오블리크 니 레이즈",
+        steps: ["캡틴 체어에 팔꿈치를 올리고 등을 기대어 몸을 지탱합니다.", "옆구리 힘으로 무릎을 한쪽 가슴 방향으로 끌어올립니다.", "천천히 내린 뒤 반대쪽으로 반복합니다."],
+      },
+      {
+        name: "러시안 트위스트",
+        steps: ["바닥에 앉아 무릎을 굽히고 상체를 뒤로 살짝 기울입니다.", "복근을 조인 채 상체를 한쪽으로 돌립니다.", "중앙을 지나 반대쪽으로 돌립니다."],
+      },
     ],
   },
 };
@@ -630,8 +718,8 @@ export function freeWeightSteps(exercise: string, equipment: Equipment): string[
 }
 
 /**
- * 프리웨이트 운동 그림(장비|운동). Everkinetic이 그린 일러스트(CC BY-SA 4.0,
- * github.com/everkinetic/data)를 public/free-weight에 내려받아 썼다. 앱 안에 출처를 표시해야 한다.
+ * 프리웨이트 운동 그림(장비|운동). Everkinetic 선화(CC BY-SA 4.0, github.com/everkinetic/data)와
+ * wger.de의 근육 표시 일러스트(CC BY-SA)를 public/free-weight에 내려받아 썼다. 앱 안에 출처를 표시해야 한다.
  */
 const FREE_WEIGHT_IMAGES: Record<string, string> = {
   "Dumbbell|벤치 프레스": "/free-weight/dumbbell-bench-press.png",
@@ -766,6 +854,28 @@ const FREE_WEIGHT_IMAGES: Record<string, string> = {
   "Cable|로프 오버헤드 트라이셉스 익스텐션": "/free-weight/cable-rope-overhead-triceps-extension-steps.png",
   "Cable|케이블 페이스 풀": "/free-weight/cable-face-pull-steps.png",
   "Cable|하이 케이블 리어 델트 플라이": "/free-weight/cable-high-rear-delt-fly-end.png",
+  "Cable|케이블 리버스 플라이": "/free-weight/cable-reverse-fly.png",
+  "Dumbbell|헥스 프레스": "/free-weight/dumbbell-hex-press.png",
+  "Cable|시티드 플라이": "/free-weight/cable-seated-fly.png",
+  "Bodyweight|핑거팁 푸시업": "/free-weight/bodyweight-finger-push-up.png",
+  "Dumbbell|인클라인 체스트 서포티드 로우": "/free-weight/dumbbell-chest-supported-row.png",
+  "Cable|케이블 외회전": "/free-weight/cable-external-rotation.png",
+  "Bodyweight|턱 플란체": "/free-weight/bodyweight-tuck-planche.png",
+  "Bodyweight|오버헤드 클랩": "/free-weight/bodyweight-overhead-clap.png",
+  "Dumbbell|프론트 스쿼트": "/free-weight/dumbbell-front-squat.png",
+  "Dumbbell|힙 쓰러스트": "/free-weight/dumbbell-hip-thrust.png",
+  "Dumbbell|루마니안 데드리프트": "/free-weight/dumbbell-romanian-deadlift.png",
+  "Dumbbell|불가리안 스플릿 스쿼트": "/free-weight/dumbbell-bulgarian-split-squat.png",
+  "Bodyweight|싱글 레그 소프트 랜딩 홀드": "/free-weight/bodyweight-single-leg-soft-landing-hold.png",
+  "Dumbbell|리스트 컬": "/free-weight/dumbbell-wrist-curl.png",
+  "Dumbbell|웨이티드 크런치": "/free-weight/dumbbell-weighted-crunch.png",
+  "Cable|팔로프 프레스": "/free-weight/cable-pallof-press.png",
+  "Bodyweight|디클라인 벤치 레그 레이즈": "/free-weight/bodyweight-decline-bench-leg-raise.png",
+  "Bodyweight|토르소 트위스트": "/free-weight/bodyweight-torso-twist.png",
+  "Bodyweight|엘보 싯업": "/free-weight/bodyweight-elbow-sit-up.png",
+  "Bodyweight|캡틴 체어 니 레이즈": "/free-weight/bodyweight-captains-chair-knee-raise.png",
+  "Bodyweight|캡틴 체어 오블리크 니 레이즈": "/free-weight/bodyweight-captains-chair-oblique-knee-raise.png",
+  "Bodyweight|러시안 트위스트": "/free-weight/bodyweight-russian-twist.png",
 };
 
 /** 프리웨이트 운동 사진 주소. 없으면 undefined. */

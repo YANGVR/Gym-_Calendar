@@ -664,7 +664,7 @@ function WorkoutPanel({
             />
             {isEquipment(selected.brand) && (
               <p className="text-xs text-muted-foreground">
-                운동 그림: Everkinetic (
+                운동 그림: Everkinetic, wger (
                 <a
                   href="https://creativecommons.org/licenses/by-sa/4.0/"
                   target="_blank"

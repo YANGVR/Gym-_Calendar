@@ -133,9 +133,9 @@ describe("머신 목록", () => {
     expect(categoriesOf("렛풀다운")).toEqual(["Pin", "Plate"]);
     expect(brandsIn("렛풀다운", "Pin")).toEqual(expect.arrayContaining(["Life Fitness", "Cybex", "Gym80", "Matrix", "Precor"]));
     expect(brandsIn("렛풀다운", "Plate")).toEqual(
-      expect.arrayContaining(["Hammer Strength", "Technogym", "Gym80", "Prime", "Nautilus", "Atlantis", "Hoist"])
+      expect.arrayContaining(["Hammer Strength", "Life Fitness", "Technogym", "Gym80", "Prime", "Nautilus", "Atlantis", "Hoist"])
     );
-    expect(brandsIn("렛풀다운", "Plate")).not.toContain("Life Fitness");
+    expect(brandsIn("렛풀다운", "Plate")).not.toContain("Cybex");
     // Gym80은 Pure Kraft는 Plate, Sygnum은 Pin이라 한 브랜드가 두 카테고리에 나온다.
     expect(modelsIn("렛풀다운", "Gym80", "Plate").map((m) => m.name)).toEqual(["Pure Kraft Lat Pulldown Dual"]);
     expect(modelsIn("렛풀다운", "Gym80", "Pin").length).toBeGreaterThan(1);

@@ -22,6 +22,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Plate-Loaded Iso-Lateral Front Lat Pulldown", category: "Plate", src: "/machines/lat-pulldown-hammer-strength-plate-front.jpg" },
     { name: "Plate-Loaded Iso-Lateral Wide Pulldown", category: "Plate", src: "/machines/lat-pulldown-hammer-strength-plate-wide.jpg" },
     { name: "MTS Iso-Lateral Front Pulldown", category: "Pin", src: "/machines/lat-pulldown-hammer-strength-mts.jpg" },
+    { name: "Pulldown Row", category: "Pin", src: "/machines/hammer-strength-pulldown-row.jpg" },
   ],
   "렛풀다운|Life Fitness": [
     { name: "Insignia Series Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness.jpg" },
@@ -30,6 +31,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Axiom Series Lat Pulldown/Low Row", category: "Pin", src: "/machines/lat-pulldown-life-fitness-axiom-lat-pulldown-low-row.jpg" },
     { name: "Circuit Series Lat Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness-circuit.jpg" },
     { name: "Signature Series MJ8 Dual Pulley Pulldown", category: "Pin", src: "/machines/lat-pulldown-life-fitness-signature-mj8.jpg" },
+    { name: "Plate Loaded Pulldown", category: "Plate", src: "/machines/life-fitness-plate-loaded-pulldown.jpg" },
   ],
   "렛풀다운|Technogym": [
     { name: "Selection 900 Lat Machine", category: "Pin", src: "/machines/lat-pulldown-technogym.jpg" },
@@ -80,6 +82,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Plate-Loaded Iso-Lateral Wide Chest", category: "Plate", src: "/machines/chest-press-hammer-strength-wide.jpg" },
     { name: "Plate-Loaded Iso-Lateral Bench Press", category: "Plate", src: "/machines/chest-press-hammer-strength-bench.jpg" },
     { name: "Plate-Loaded Iso-Lateral Horizontal Bench Press", category: "Plate", src: "/machines/chest-press-hammer-strength-horizontal-bench.jpg" },
+    { name: "Plate-Loaded Iso-Lateral Chest/Back", category: "Plate", src: "/machines/hammer-strength-iso-lateral-chest-back.jpg" },
   ],
   "체스트 프레스|Life Fitness": [
     { name: "Insignia Series Chest Press", category: "Pin", src: "/machines/chest-press-life-fitness.jpg" },
@@ -107,6 +110,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "인클라인 프레스|Hammer Strength": [
     { name: "Iso-Lateral Incline Press", category: "Plate", src: "/machines/incline-press-hammer-strength.jpg" },
+    { name: "Plate-Loaded Iso-Lateral Super Incline Press", category: "Plate", src: "/machines/hammer-strength-iso-lateral-super-incline-press.jpg" },
   ],
   "펙덱 플라이|Life Fitness": [
     { name: "Insignia Series Pectoral Fly / Rear Deltoid", category: "Pin", src: "/machines/pec-deck-life-fitness.jpg" },
@@ -127,11 +131,16 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "시티드 로우|Hammer Strength": [
     { name: "Select Seated Row", category: "Pin", src: "/machines/seated-row-hammer-strength.jpg" },
+    { name: "Plate-Loaded Iso-Lateral D.Y. Row", category: "Plate", src: "/machines/hammer-strength-iso-lateral-dy-row.jpg" },
+    { name: "Plate-Loaded Iso-Lateral Chest/Back", category: "Plate", src: "/machines/hammer-strength-iso-lateral-chest-back.jpg" },
+    { name: "Plate-Loaded Iso-Lateral Row", category: "Plate", src: "/machines/hammer-strength-iso-lateral-row.jpg" },
+    { name: "Pulldown Row", category: "Pin", src: "/machines/hammer-strength-pulldown-row.jpg" },
   ],
   "시티드 로우|Life Fitness": [
     { name: "Insignia Series Row", category: "Pin", src: "/machines/seated-row-life-fitness.jpg" },
     { name: "Axiom Series Lat Pulldown/Low Row", category: "Pin", src: "/machines/lat-pulldown-life-fitness-axiom-lat-pulldown-low-row.jpg" },
     { name: "Signature Series MJ8 Dual Pulley Row", category: "Pin", src: "/machines/seated-row-life-fitness-signature-mj8.jpg" },
+    { name: "Plate Loaded Row", category: "Plate", src: "/machines/life-fitness-plate-loaded-row.jpg" },
   ],
   "시티드 로우|Nautilus": [
     { name: "Impact Low Row", category: "Pin", src: "/machines/seated-row-nautilus.png" },
@@ -149,6 +158,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "T바 로우|Hammer Strength": [
     { name: "Plate-Loaded T-Bar Row", category: "Plate", src: "/machines/t-bar-row-hammer-strength.jpg" },
+    { name: "Plate-Loaded Iso-Lateral T-Bar Row (IL-TBR)", category: "Plate", src: "/machines/hammer-strength-iso-lateral-t-bar-row.jpg" },
   ],
   "레터럴 레이즈|Gym80": [
     { name: "Pure Kraft Shoulder Lateral Raise Dual", category: "Plate", src: "/machines/lateral-raise-gym80.jpeg" },
@@ -181,6 +191,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "레그 컬|Life Fitness": [
     { name: "Insignia Series Seated Leg Curl", category: "Pin", src: "/machines/leg-curl-life-fitness.jpg" },
+    { name: "Plate Loaded Kneeling Leg Curl", category: "Plate", src: "/machines/life-fitness-plate-loaded-kneeling-leg-curl.jpg" },
   ],
   "레그 컬|Prime": [
     { name: "Evolution Seated Leg Curl", category: "Pin", src: "/machines/leg-curl-prime.jpg" },
@@ -193,6 +204,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "레그 익스텐션|Life Fitness": [
     { name: "Insignia Series Leg Extension", category: "Pin", src: "/machines/leg-extension-life-fitness.jpg" },
+    { name: "Plate Loaded Leg Extension", category: "Plate", src: "/machines/life-fitness-plate-loaded-leg-extension.jpg" },
   ],
   "레그 익스텐션|Nautilus": [
     { name: "Instinct Leg Extension", category: "Pin", src: "/machines/leg-extension-nautilus.png" },
@@ -208,9 +220,11 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "레그 프레스|Hammer Strength": [
     { name: "Plate-Loaded Linear Leg Press", category: "Plate", src: "/machines/leg-press-hammer-strength.jpg" },
+    { name: "Plate-Loaded Super Squat Press", category: "Plate", src: "/machines/hammer-strength-super-squat-press.jpg" },
   ],
   "레그 프레스|Life Fitness": [
     { name: "Insignia Series Leg Press", category: "Pin", src: "/machines/leg-press-life-fitness.jpg" },
+    { name: "Plate Loaded Linear Leg Press", category: "Plate", src: "/machines/life-fitness-plate-loaded-linear-leg-press.jpg" },
   ],
   "레그 프레스|Prime": [
     { name: "Plate-Loaded Leg Press", category: "Plate", src: "/machines/leg-press-prime.jpg" },
@@ -264,6 +278,8 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "케이블 크로스오버|Life Fitness": [
     { name: "Adjustable Cable Crossover", category: "Pin", src: "/machines/chest-lf-adjustable-cable-crossover.jpg" },
+    { name: "Dual Adjustable Pulley", category: "Pin", src: "/machines/life-fitness-dual-adjustable-pulley.jpg" },
+    { name: "Dual Adjustable Pulley with Stabilization", category: "Pin", src: "/machines/life-fitness-dual-adjustable-pulley-stabilization.jpg" },
   ],
   "케이블 크로스오버|Matrix": [
     { name: "Aura Adjustable Cable Crossover (G3-MS20)", category: "Pin", src: "/machines/chest-matrix-aura-cable-crossover.jpg" },
@@ -428,6 +444,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "어브도미널 크런치 머신|Hammer Strength": [
     { name: "Hammer Strength Select Abdominal Crunch", category: "Pin", src: "/machines/core-hammer-strength-select-abdominal-crunch.jpg" },
+    { name: "Plate-Loaded Abdominal Oblique Crunch", category: "Plate", src: "/machines/hammer-strength-abdominal-oblique-crunch.jpg" },
   ],
   "어브도미널 크런치 머신|Life Fitness": [
     { name: "Insignia Series Abdominal", category: "Pin", src: "/machines/core-life-fitness-insignia-abdominal.jpg" },
@@ -639,6 +656,8 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Hammer Strength Select Seated Leg Curl", category: "Pin", src: "/machines/x-hammer-strength-hs-select-seated-leg-curl-64b011.jpg" },
     { name: "Hammer Strength Select Leg Curl", category: "Pin", src: "/machines/x-hammer-strength-hs-select-lying-leg-curl-b7da95.jpg" },
     { name: "Hammer Strength Plate Loaded Iso-Lateral Kneeling Leg Curl", category: "Plate", src: "/machines/x-hammer-strength-hs-pl-kneeling-leg-curl-dcf176.jpg" },
+    { name: "Plate-Loaded Iso-Lateral Leg Curl", category: "Plate", src: "/machines/hammer-strength-iso-lateral-leg-curl.jpg" },
+    { name: "Plate-Loaded Assisted Nordic Ham", category: "Plate", src: "/machines/hammer-strength-assisted-nordic-ham.jpg" },
   ],
   "핵 스쿼트|Hammer Strength": [
     { name: "Hammer Strength Plate Loaded Hack Squat", category: "Plate", src: "/machines/x-hammer-strength-hs-pl-hack-squat-c97292.jpg" },
@@ -657,6 +676,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "글루트 머신|Hammer Strength": [
     { name: "Hammer Strength Select Hip and Glute", category: "Pin", src: "/machines/x-hammer-strength-hs-select-hip-and-glute-9b4e24.jpg" },
+    { name: "Plate-Loaded Glute Ham Reverse Hyper", category: "Plate", src: "/machines/hammer-strength-glute-ham-reverse-hyper.jpg" },
   ],
   "힙 쓰러스트 머신|Hammer Strength": [
     { name: "Hammer Strength Plate Loaded Glute Drive", category: "Plate", src: "/machines/x-hammer-strength-hs-pl-glute-drive-fb4524.jpg" },
@@ -1820,6 +1840,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   "숄더 프레스|Star Trac": [
     { name: "Inspiration Shoulder Press (IP-S4305)", category: "Pin", src: "/machines/star-trac-official-shoulder-press.jpg" },
     { name: "Impact Shoulder Press", category: "Pin", src: "/machines/star-trac-impact-shoulder-press.jpg" },
+    { name: "Impact Incline Press", category: "Pin", src: "/machines/star-trac-impact-incline-press.jpg" },
   ],
   "레터럴 레이즈|Star Trac": [
     { name: "Inspiration Deltoid Raise (IP-S4306)", category: "Pin", src: "/machines/star-trac-official-deltoid-raise.jpg" },
@@ -1840,7 +1861,6 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "어브도미널 크런치 머신|Star Trac": [
     { name: "Inspiration Abdominal Machine (IP-S6331)", category: "Pin", src: "/machines/star-trac-official-abdominal.jpg" },
-    { name: "Impact Incline Press", category: "Pin", src: "/machines/star-trac-impact-incline-press.jpg" },
     { name: "Impact Abdominal", category: "Pin", src: "/machines/star-trac-impact-abdominal.jpg" },
   ],
   "백 익스텐션 머신|Star Trac": [
@@ -2057,5 +2077,14 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "시티드 카프 레이즈|Lexco": [
     { name: "Seated Calf (LF-221)", category: "Plate", src: "/machines/lexco-lf-221.jpg" },
+  ],
+  "스쿼트 머신|Hammer Strength": [
+    { name: "Plate-Loaded Belt Squat Machine", category: "Plate", src: "/machines/hammer-strength-belt-squat.jpg" },
+    { name: "Plate-Loaded Squat / High Pull", category: "Plate", src: "/machines/hammer-strength-squat-high-pull.jpg" },
+    { name: "Plate-Loaded Pendulum-X Squat", category: "Plate", src: "/machines/hammer-strength-pendulum-x-squat.jpg" },
+    { name: "Plate-Loaded Reverse V-Squat (PL-RVSQ)", category: "Plate", src: "/machines/hammer-strength-reverse-v-squat.jpg" },
+  ],
+  "케이블 크로스오버|Hammer Strength": [
+    { name: "Dual Adjustable Pulley", category: "Pin", src: "/machines/hammer-strength-dual-adjustable-pulley.jpg" },
   ],
 };

@@ -110,7 +110,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "케이블 크로스오버",
-      brands: ["Life Fitness", "Technogym", "Cybex", "Gym80", "Prime", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Star Trac", "Newtech", "Paramount", "Lexco"],
+      brands: ["Hammer Strength", "Life Fitness", "Technogym", "Cybex", "Gym80", "Prime", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Star Trac", "Newtech", "Paramount", "Lexco"],
       steps: [
         "양쪽 도르래를 어깨 높이 이상으로 맞추고 손잡이를 잡은 채 한 발을 앞으로 내딛어 상체를 살짝 숙입니다.",
         "팔꿈치를 약간 굽힌 상태로 양팔을 아래 앞쪽으로 모아 가슴 앞에서 두 손을 맞댑니다.",
@@ -278,7 +278,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "스쿼트 머신",
-      brands: ["Nautilus", "Precor", "Newtech", "Lexco"],
+      brands: ["Hammer Strength", "Nautilus", "Precor", "Newtech", "Lexco"],
       steps: [
         "어깨 패드 높이를 맞추고 어깨를 패드 아래에 넣은 뒤 발을 발판에 어깨너비로 둡니다.",
         "핸들을 잡고 안전 장치를 푼 뒤, 무릎을 천천히 굽혀 허벅지가 평행이 될 때까지 내려갑니다.",

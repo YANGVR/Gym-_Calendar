@@ -1,13 +1,22 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { replace } = vi.hoisted(() => ({ replace: vi.fn() }));
+const { replace, stored } = vi.hoisted(() => ({
+  replace: vi.fn(),
+  stored: { log: [] as unknown[] },
+}));
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
   useRouter: () => ({ replace, push: vi.fn() }),
 }));
 vi.mock("@/lib/supabase/client", () => ({ createClient: () => ({}) }));
+vi.mock("@/features/workout-log", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/features/workout-log")>()),
+  useWorkoutLog: () => [stored.log, vi.fn()],
+}));
+
+import { equipmentOf, freeWeightExercises } from "@/features/catalog";
 
 import { RecordScreen } from "./record-screen";
 
@@ -110,6 +119,68 @@ describe("운동 고르기: 머신 모델", () => {
 
     const url = new URL(replace.mock.calls[0][0], "http://localhost");
     expect(url.searchParams.get("model")).toBe("Selection 900 Low Row");
+  });
+});
+
+describe("운동 고르기: 자주 한 순서", () => {
+  const workout = (id: string, brand: string, model: string) => ({
+    id,
+    date: `2026-01-0${id}`,
+    part: "가슴",
+    exercise: "체스트 프레스",
+    brand,
+    model,
+    sets: [{ weightKg: 40, reps: 10 }],
+  });
+  beforeEach(() => {
+    stored.log = [
+      workout("1", "Cybex", "Eagle NX Chest Press"),
+      workout("2", "Hammer Strength", "MTS Iso-Lateral Chest Press"),
+      workout("3", "Hammer Strength", "MTS Iso-Lateral Chest Press"),
+    ];
+    return () => {
+      stored.log = [];
+    };
+  });
+
+  it("기록이 많은 브랜드와 머신 모델이 앞에 온다", () => {
+    render(<RecordScreen />);
+    fireEvent.click(screen.getByRole("button", { name: "체스트 프레스" }));
+
+    const brands = screen
+      .getAllByRole("button", { name: /머신 \d+종/ })
+      .map((button) => button.textContent);
+    expect(brands[0]).toContain("Hammer Strength");
+
+    fireEvent.click(screen.getByRole("button", { name: /Hammer Strength/ }));
+    const models = buttonNames(screen.getByRole("group", { name: "머신 모델" }));
+    expect(models[0]).toContain("MTS Iso-Lateral Chest Press");
+  });
+
+  it("기록이 많은 종목 버튼이 앞에 오고 처음부터 골라져 있다", () => {
+    stored.log = [
+      { ...workout("1", "Cybex", "Eagle NX Fly"), exercise: "펙덱 플라이" },
+    ];
+    render(<RecordScreen />);
+
+    const exercises = screen.getByRole("group", { name: "종목" });
+    expect(buttonNames(exercises)[0]).toBe("펙덱 플라이");
+    expect(
+      within(exercises).getByRole("button", { name: "펙덱 플라이" }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("프리웨이트도 기록이 많은 운동이 앞에 온다", () => {
+    const equipment = equipmentOf("가슴")[0];
+    const last = freeWeightExercises("가슴", equipment).at(-1)!;
+    stored.log = [{ ...workout("1", equipment, ""), exercise: last }];
+
+    render(<RecordScreen />);
+    fireEvent.click(screen.getByRole("button", { name: "Free Weight" }));
+
+    expect(
+      cardNames(screen.getByRole("group", { name: "프리웨이트 종목" }))[0],
+    ).toBe(last);
   });
 });
 

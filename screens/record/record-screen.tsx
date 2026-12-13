@@ -149,7 +149,7 @@ function ExercisePicker({
   const [exercise, setExercise] = useState(() =>
     selected && !selectedEquipment
       ? pickerExerciseOf(selected.exercise)
-      : pickerExercisesOf(part)[0],
+      : exercisesByUse(log, part)[0],
   );
   const [category, setCategory] = useState<MachineCategory>(() => {
     const model =
@@ -200,7 +200,7 @@ function ExercisePicker({
             value={[part]}
             onValueChange={(value) => {
               if (!value[0]) return;
-              const first = pickerExercisesOf(value[0])[0];
+              const first = exercisesByUse(log, value[0])[0];
               setPart(value[0]);
               setExercise(first);
               setCategory(categoriesOf(first)[0]);
@@ -247,14 +247,17 @@ function ExercisePicker({
                 aria-label="프리웨이트 종목"
                 className="grid grid-cols-2 gap-2"
               >
-                {freeWeightExercises(part, equipment).map((name) => {
+                {mostRecorded(
+                  freeWeightExercises(part, equipment),
+                  (name) =>
+                    sessionsOf(log, {
+                      exercise: name,
+                      brand: equipment,
+                      model: "",
+                    }).length,
+                ).map(({ item: name, count }) => {
                   const on =
                     selected?.exercise === name && selected.brand === equipment;
-                  const count = sessionsOf(log, {
-                    exercise: name,
-                    brand: equipment,
-                    model: "",
-                  }).length;
                   return (
                     <button
                       key={name}
@@ -308,7 +311,7 @@ function ExercisePicker({
                   setOpenBrand(null);
                 }}
               >
-                {pickerExercisesOf(part).map((name) => (
+                {exercisesByUse(log, part).map((name) => (
                   <ToggleGroupItem key={name} value={name}>
                     {pickerLabel(name)}
                   </ToggleGroupItem>
@@ -343,13 +346,14 @@ function ExercisePicker({
                 머신 브랜드
               </h2>
               <div className="grid grid-cols-2 gap-2">
-                {brandsIn(exercise, category).map((brand) => {
-                  const models = modelsIn(exercise, brand, category);
-                  const count = models.reduce(
+                {mostRecorded(brandsIn(exercise, category), (brand) =>
+                  modelsIn(exercise, brand, category).reduce(
                     (sum, model) =>
                       sum + countSessions(log, exercise, brand, model.name),
                     0,
-                  );
+                  ),
+                ).map(({ item: brand, count }) => {
+                  const models = modelsIn(exercise, brand, category);
                   return (
                     <button
                       key={brand}
@@ -393,18 +397,16 @@ function ExercisePicker({
                     aria-label="머신 모델"
                     className="grid grid-cols-2 gap-2"
                   >
-                    {modelsIn(exercise, openBrand, category).map((model) => {
+                    {mostRecorded(
+                      modelsIn(exercise, openBrand, category),
+                      (model) =>
+                        countSessions(log, exercise, openBrand, model.name),
+                    ).map(({ item: model, count }) => {
                       const on =
                         selected !== null &&
                         pickerExerciseOf(selected.exercise) === exercise &&
                         selected.brand === openBrand &&
                         selected.model === model.name;
-                      const count = countSessions(
-                        log,
-                        exercise,
-                        openBrand,
-                        model.name,
-                      );
                       return (
                         <button
                           key={model.name}
@@ -446,6 +448,30 @@ function ExercisePicker({
       </CardContent>
     </Card>
   );
+}
+
+/** 기록이 많은 순서. 횟수가 같으면 원래 순서를 지킨다. */
+function mostRecorded<T>(items: T[], countOf: (item: T) => number) {
+  return items
+    .map((item) => ({ item, count: countOf(item) }))
+    .sort((a, b) => b.count - a.count);
+}
+
+/** 부위의 머신 종목을 기록이 많은 순서로 돌려준다. */
+function exercisesByUse(
+  log: ReturnType<typeof useWorkoutLog>[0],
+  part: string,
+) {
+  return mostRecorded(
+    pickerExercisesOf(part),
+    (name) =>
+      log.filter(
+        (workout) =>
+          !isEquipment(workout.brand) &&
+          pickerExerciseOf(workout.exercise) === name &&
+          workingSets(workout).length > 0,
+      ).length,
+  ).map(({ item }) => item);
 }
 
 /** 이 머신으로 기록한 운동일 수. 스미스 머신은 부위의 모든 동작을 합친다. */

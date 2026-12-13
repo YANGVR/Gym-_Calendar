@@ -2087,4 +2087,1109 @@ export const MODELS: Record<string, MachineModel[]> = {
   "케이블 크로스오버|Hammer Strength": [
     { name: "Dual Adjustable Pulley", category: "Pin", src: "/machines/hammer-strength-dual-adjustable-pulley.jpg" },
   ],
+  "백 익스텐션 머신|Body-Solid": [
+    { name: "Pro Select CAM Ab Back Machine (GCAB-STK)", category: "Pin", src: "/machines/body-solid-gcab-stk.jpg" },
+    { name: "Series 2 Ab and Back (S2ABBX)", category: "Pin", src: "/machines/body-solid-s2abbx.jpg" },
+    { name: "CAM Ab and Back (GCAB360B)", category: "Plate", src: "/machines/body-solid-gcab360b.jpg" },
+  ],
+  "어브도미널 크런치 머신|Body-Solid": [
+    { name: "Pro Select CAM Ab Back Machine (GCAB-STK)", category: "Pin", src: "/machines/body-solid-gcab-stk.jpg" },
+    { name: "Series 2 Ab and Back (S2ABBX)", category: "Pin", src: "/machines/body-solid-s2abbx.jpg" },
+    { name: "CAM Ab and Back (GCAB360B)", category: "Plate", src: "/machines/body-solid-gcab360b.jpg" },
+  ],
+  "바이셉 컬|Body-Solid": [
+    { name: "Pro Select CAM Biceps Triceps (GCBT-STK)", category: "Pin", src: "/machines/body-solid-gcbt-stk.jpg" },
+    { name: "Series 2 Arm Curl (S2ACX)", category: "Pin", src: "/machines/body-solid-s2acx.jpg" },
+    { name: "CAM Biceps Triceps (GCBT380B)", category: "Plate", src: "/machines/body-solid-gcbt380b.jpg" },
+  ],
+  "트라이셉스 익스텐션|Body-Solid": [
+    { name: "Pro Select CAM Biceps Triceps (GCBT-STK)", category: "Pin", src: "/machines/body-solid-gcbt-stk.jpg" },
+    { name: "CAM Biceps Triceps (GCBT380B)", category: "Plate", src: "/machines/body-solid-gcbt380b.jpg" },
+  ],
+  "레그 익스텐션|Body-Solid": [
+    { name: "Pro Select CAM Leg Extension Curl (GCEC-STK)", category: "Pin", src: "/machines/body-solid-gcec-stk.jpg" },
+    { name: "Series 2 Leg Curl and Extension (S2LECX)", category: "Pin", src: "/machines/body-solid-s2lecx.jpg" },
+    { name: "CAM Leg Extension Curl (GCEC340B)", category: "Plate", src: "/machines/body-solid-gcec340b.jpg" },
+    { name: "Leg Extension Curl Machine (GLCE365B)", category: "Plate", src: "/machines/body-solid-glce365b.jpg" },
+    { name: "Leverage Leg Extension (LVLE)", category: "Plate", src: "/machines/body-solid-lvle.jpg" },
+  ],
+  "레그 컬|Body-Solid": [
+    { name: "Pro Select CAM Leg Extension Curl (GCEC-STK)", category: "Pin", src: "/machines/body-solid-gcec-stk.jpg" },
+    { name: "Series 2 Leg Curl and Extension (S2LECX)", category: "Pin", src: "/machines/body-solid-s2lecx.jpg" },
+    { name: "CAM Leg Extension Curl (GCEC340B)", category: "Plate", src: "/machines/body-solid-gcec340b.jpg" },
+    { name: "Leg Extension Curl Machine (GLCE365B)", category: "Plate", src: "/machines/body-solid-glce365b.jpg" },
+    { name: "Leverage Leg Curl (LVLC)", category: "Plate", src: "/machines/body-solid-lvlc.jpg" },
+  ],
+  "힙 어브덕션|Body-Solid": [
+    { name: "Pro Select Inner Outer Thigh (GIOT-STK)", category: "Pin", src: "/machines/body-solid-giot-stk.jpg" },
+    { name: "Series 2 Inner and Outer Thigh (S2IOTX)", category: "Pin", src: "/machines/body-solid-s2iotx.jpg" },
+  ],
+  "힙 어덕션|Body-Solid": [
+    { name: "Pro Select Inner Outer Thigh (GIOT-STK)", category: "Pin", src: "/machines/body-solid-giot-stk.jpg" },
+    { name: "Series 2 Inner and Outer Thigh (S2IOTX)", category: "Pin", src: "/machines/body-solid-s2iotx.jpg" },
+  ],
+  "레그 프레스|Body-Solid": [
+    { name: "Pro Select Leg Press (GLP-STK)", category: "Pin", src: "/machines/body-solid-glp-stk.jpg" },
+    { name: "Series 2 Leg Press and Calf (S2LPCX)", category: "Pin", src: "/machines/body-solid-s2lpcx.jpg" },
+    { name: "Linear Bearing Commercial Leg Press (SGLP500)", category: "Plate", src: "/machines/body-solid-sglp500.jpg" },
+  ],
+  "어시스티드 풀업/딥|Body-Solid": [
+    { name: "Pro Select Weight Assist Chin-Up Dip (FCD-STK)", category: "Pin", src: "/machines/body-solid-fcd-stk.jpg" },
+    { name: "Series 2 Weight Assist Vertical Knee Raise (S2ACDX)", category: "Pin", src: "/machines/body-solid-s2acdx.jpg" },
+  ],
+  "렛풀다운|Body-Solid": [
+    { name: "Lat Machine (GLM85B)", category: "Pin", src: "/machines/body-solid-glm85b.jpg" },
+    { name: "Series 2 Lat and Mid-Row (S2LATX)", category: "Pin", src: "/machines/body-solid-s2latx.jpg" },
+    { name: "Pro ClubLine Lat Mid Row (SLM300B)", category: "Pin", src: "/machines/body-solid-slm300b.jpg" },
+    { name: "Leverage Lat Pulldown (LVLA)", category: "Plate", src: "/machines/body-solid-lvla.jpg" },
+  ],
+  "펙덱 플라이|Body-Solid": [
+    { name: "Pec Fly (GPM65B)", category: "Pin", src: "/machines/body-solid-gpm65b.jpg" },
+    { name: "Series 2 Pec Fly (S2PECX)", category: "Pin", src: "/machines/body-solid-s2pecx.jpg" },
+  ],
+  "체스트 프레스|Body-Solid": [
+    { name: "Series 2 Chest Press (S2CPX)", category: "Pin", src: "/machines/body-solid-s2cpx.jpg" },
+    { name: "Series 2 Multi-Press (S2MPX)", category: "Pin", src: "/machines/body-solid-s2mpx.jpg" },
+    { name: "Leverage Bench Press (LVBPB)", category: "Plate", src: "/machines/body-solid-lvbpb.jpg" },
+  ],
+  "케이블 크로스오버|Body-Solid": [
+    { name: "Series 2 Functional Trainer (S2FTX)", category: "Pin", src: "/machines/body-solid-s2ftx.jpg" },
+    { name: "Pro ClubLine Cable Crossover (SCC1200B)", category: "Pin", src: "/machines/body-solid-scc1200b.jpg" },
+  ],
+  "시티드 로우|Body-Solid": [
+    { name: "Series 2 Lat and Mid-Row (S2LATX)", category: "Pin", src: "/machines/body-solid-s2latx.jpg" },
+    { name: "Pro ClubLine Lat Mid Row (SLM300B)", category: "Pin", src: "/machines/body-solid-slm300b.jpg" },
+    { name: "Seated Row (GSRM40B)", category: "Plate", src: "/machines/body-solid-gsrm40b.jpg" },
+    { name: "Leverage Seated Row (LVSR)", category: "Plate", src: "/machines/body-solid-lvsr.jpg" },
+  ],
+  "숄더 프레스|Body-Solid": [
+    { name: "Series 2 Shoulder Press (S2SP)", category: "Pin", src: "/machines/body-solid-s2sp.jpg" },
+    { name: "Leverage Shoulder Press (LVSP)", category: "Plate", src: "/machines/body-solid-lvsp.jpg" },
+  ],
+  "핵 스쿼트|Body-Solid": [
+    { name: "Leg Press Hack Squat (GLPH1100B)", category: "Plate", src: "/machines/body-solid-glph1100b.jpg" },
+  ],
+  "스쿼트 머신|Body-Solid": [
+    { name: "Leverage Squat Machine (GSCL360B)", category: "Plate", src: "/machines/body-solid-gscl360b.jpg" },
+    { name: "Leverage Squat (SLS500B)", category: "Plate", src: "/machines/body-solid-sls500b.jpg" },
+  ],
+  "시티드 카프 레이즈|Body-Solid": [
+    { name: "Seated Calf Raise (GSCR349B)", category: "Plate", src: "/machines/body-solid-gscr349b.jpg" },
+  ],
+  "인클라인 프레스|Body-Solid": [
+    { name: "Leverage Incline Press (LVIPB)", category: "Plate", src: "/machines/body-solid-lvipb.jpg" },
+  ],
+  "T바 로우|Body-Solid": [
+    { name: "T-Bar Row Machine (STBR500B)", category: "Plate", src: "/machines/body-solid-stbr500b.jpg" },
+  ],
+  "글루트 머신|Arsenal Strength": [
+    { name: "M1 Selectorized Glute Isolator", category: "Pin", src: "/machines/arsenal-m1-selectorized-glute-isolator.jpg" },
+    { name: "Reloaded Posterior Chain Developer", category: "Plate", src: "/machines/arsenal-reloaded-posterior-chain-developer.jpg" },
+  ],
+  "바이셉 컬|Arsenal Strength": [
+    { name: "ForgeX Seated ISO Bicep Curl", category: "Plate", src: "/machines/arsenal-forgex-seated-iso-bicep-curl.jpg" },
+    { name: "M1 Selectorized Bicep Curl", category: "Pin", src: "/machines/arsenal-m1-selectorized-bicep-curl.jpg" },
+  ],
+  "시티드 로우|Arsenal Strength": [
+    { name: "Reloaded Lever Row", category: "Plate", src: "/machines/arsenal-reloaded-lever-row.jpg" },
+    { name: "ForgeX Seated Row", category: "Plate", src: "/machines/arsenal-forgex-seated-row.jpg" },
+    { name: "Reloaded ISO Multi Row", category: "Plate", src: "/machines/arsenal-reloaded-iso-multi-row.jpg" },
+    { name: "Reloaded Vertical Row", category: "Plate", src: "/machines/arsenal-reloaded-vertical-row.jpg" },
+    { name: "ForgeX Diverging Row", category: "Plate", src: "/machines/arsenal-forgex-diverging-row.jpg" },
+  ],
+  "스탠딩 카프 레이즈|Arsenal Strength": [
+    { name: "M1 Selectorized Standing Calf Raise", category: "Pin", src: "/machines/arsenal-m1-selectorized-standing-calf-raise.jpg" },
+    { name: "M1 Selectorized Donkey Calf Raise", category: "Pin", src: "/machines/arsenal-m1-selectorized-donkey-calf-raise.jpg" },
+  ],
+  "트라이셉스 익스텐션|Arsenal Strength": [
+    { name: "ForgeX Seated Tricep Extension", category: "Plate", src: "/machines/arsenal-forgex-seated-tricep-extension.jpg" },
+    { name: "M1 Selectorized Overhead Tricep Extension", category: "Pin", src: "/machines/arsenal-m1-selectorized-overhead-tricep-extension.jpg" },
+  ],
+  "숄더 프레스|Arsenal Strength": [
+    { name: "Reloaded ISO Conv Shoulder Press", category: "Plate", src: "/machines/arsenal-reloaded-iso-conv-shoulder-press.jpg" },
+    { name: "Reloaded Viking Press", category: "Plate", src: "/machines/arsenal-reloaded-viking-press.jpg" },
+    { name: "ForgeX Shoulder Press", category: "Plate", src: "/machines/arsenal-forgex-shoulder-press.jpg" },
+  ],
+  "핵 스쿼트|Arsenal Strength": [
+    { name: "Reloaded Linear Hack Squat", category: "Plate", src: "/machines/arsenal-reloaded-linear-hack-squat.jpg" },
+    { name: "Reloaded Hip Hack Press", category: "Plate", src: "/machines/arsenal-reloaded-hip-hack-press.jpg" },
+  ],
+  "케이블 크로스오버|Arsenal Strength": [
+    { name: "M1 Selectorized Functional Trainer", category: "Pin", src: "/machines/arsenal-m1-selectorized-functional-trainer.jpg" },
+  ],
+  "스쿼트 머신|Arsenal Strength": [
+    { name: "Reloaded Pendulum Squat", category: "Plate", src: "/machines/arsenal-reloaded-pendulum-squat.jpg" },
+    { name: "Reloaded Power Squat", category: "Plate", src: "/machines/arsenal-reloaded-power-squat.jpg" },
+    { name: "Reloaded Belt Squat", category: "Plate", src: "/machines/arsenal-reloaded-belt-squat.jpg" },
+  ],
+  "레그 익스텐션|Arsenal Strength": [
+    { name: "ForgeX Leg Extension", category: "Plate", src: "/machines/arsenal-forgex-leg-extension.jpg" },
+    { name: "M1 Selectorized Seated Leg Extension Machine", category: "Pin", src: "/machines/arsenal-m1-selectorized-seated-leg-extension-machine.jpg" },
+    { name: "Reloaded Leg Extension/ Seated Leg Curl", category: "Plate", src: "/machines/arsenal-reloaded-leg-extension-seated-leg-curl.jpg" },
+  ],
+  "레그 프레스|Arsenal Strength": [
+    { name: "Reloaded Vertical Leg Press", category: "Plate", src: "/machines/arsenal-reloaded-vertical-leg-press.jpg" },
+    { name: "ForgeX Pivot Leg Press", category: "Plate", src: "/machines/arsenal-forgex-pivot-leg-press.jpg" },
+    { name: "Reloaded Linear Leg Press", category: "Plate", src: "/machines/arsenal-reloaded-linear-leg-press.jpg" },
+    { name: "Reloaded Bilateral Leg Press", category: "Plate", src: "/machines/arsenal-reloaded-bilateral-leg-press.jpg" },
+    { name: "Reloaded Horizontal Leg Press", category: "Plate", src: "/machines/arsenal-reloaded-horizontal-leg-press.jpg" },
+  ],
+  "레그 컬|Arsenal Strength": [
+    { name: "M1 Selectorized Standing Leg Curl", category: "Pin", src: "/machines/arsenal-m1-selectorized-standing-leg-curl.jpg" },
+    { name: "M1 Selectorized Lying Leg Curl", category: "Pin", src: "/machines/arsenal-m1-selectorized-lying-leg-curl.jpg" },
+    { name: "Reloaded Leg Extension/ Seated Leg Curl", category: "Plate", src: "/machines/arsenal-reloaded-leg-extension-seated-leg-curl.jpg" },
+    { name: "ForgeX Lying Leg Curl", category: "Plate", src: "/machines/arsenal-forgex-lying-leg-curl.jpg" },
+  ],
+  "시티드 카프 레이즈|Arsenal Strength": [
+    { name: "Reloaded Seated Calf Raise", category: "Plate", src: "/machines/arsenal-reloaded-seated-calf-raise.jpg" },
+  ],
+  "렛풀다운|Arsenal Strength": [
+    { name: "Reloaded Multi Grip Pulldown/High Row", category: "Plate", src: "/machines/arsenal-reloaded-multi-grip-pulldown-high-row.jpg" },
+    { name: "M1 Selectorized Lat Pulldown", category: "Pin", src: "/machines/arsenal-m1-selectorized-lat-pulldown.jpg" },
+    { name: "Reloaded ISO Lat Pulldown", category: "Plate", src: "/machines/arsenal-reloaded-iso-lat-pulldown.jpg" },
+  ],
+  "하이 로우|Arsenal Strength": [
+    { name: "Reloaded Multi Grip Pulldown/High Row", category: "Plate", src: "/machines/arsenal-reloaded-multi-grip-pulldown-high-row.jpg" },
+    { name: "ForgeX Scorpion High Row", category: "Plate", src: "/machines/arsenal-forgex-scorpion-high-row.jpg" },
+  ],
+  "인클라인 프레스|Arsenal Strength": [
+    { name: "Reloaded ISO Incline Press", category: "Plate", src: "/machines/arsenal-reloaded-iso-incline-press.jpg" },
+  ],
+  "레터럴 레이즈|Arsenal Strength": [
+    { name: "M1 Selectorized Standing Lateral Raise", category: "Pin", src: "/machines/arsenal-m1-selectorized-standing-lateral-raise.jpg" },
+  ],
+  "펙덱 플라이|Arsenal Strength": [
+    { name: "M1 Selectorized Pec Fly/Rear Delt", category: "Pin", src: "/machines/arsenal-m1-selectorized-pec-fly-rear-delt.jpg" },
+    { name: "Reloaded Incline Fly", category: "Plate", src: "/machines/arsenal-reloaded-incline-fly.jpg" },
+  ],
+  "리어 델트 머신|Arsenal Strength": [
+    { name: "M1 Selectorized Pec Fly/Rear Delt", category: "Pin", src: "/machines/arsenal-m1-selectorized-pec-fly-rear-delt.jpg" },
+  ],
+  "체스트 프레스|Arsenal Strength": [
+    { name: "Reloaded Vertical Chest Press", category: "Plate", src: "/machines/arsenal-reloaded-vertical-chest-press.jpg" },
+    { name: "ForgeX Wide Chest Press", category: "Plate", src: "/machines/arsenal-forgex-wide-chest-press.jpg" },
+    { name: "ForgeX Converging Chest Press", category: "Plate", src: "/machines/arsenal-forgex-converging-chest-press.jpg" },
+    { name: "Reloaded ISO Flat Press", category: "Plate", src: "/machines/arsenal-reloaded-iso-flat-press.jpg" },
+  ],
+  "트라이셉스 딥 머신|Arsenal Strength": [
+    { name: "Reloaded Tricep Kickback/Dip", category: "Plate", src: "/machines/arsenal-reloaded-tricep-kickback-dip.jpg" },
+  ],
+  "힙 쓰러스트 머신|Arsenal Strength": [
+    { name: "Reloaded Glute Bridge", category: "Plate", src: "/machines/arsenal-reloaded-glute-bridge.jpg" },
+  ],
+  "T바 로우|Arsenal Strength": [
+    { name: "Reloaded T Bar Row", category: "Plate", src: "/machines/arsenal-reloaded-t-bar-row.jpg" },
+  ],
+  "힙 어브덕션|Arsenal Strength": [
+    { name: "M1 Selectorized Inner/Outer Thigh", category: "Pin", src: "/machines/arsenal-m1-selectorized-inner-outer-thigh.jpg" },
+  ],
+  "힙 어덕션|Arsenal Strength": [
+    { name: "M1 Selectorized Inner/Outer Thigh", category: "Pin", src: "/machines/arsenal-m1-selectorized-inner-outer-thigh.jpg" },
+  ],
+  "체스트 프레스|True Fitness": [
+    { name: "PLS-0100 Chest Press", category: "Plate", src: "/machines/true-pls-0100-chest-press.jpg" },
+    { name: "FUSE-0900 Chest Press", category: "Pin", src: "/machines/true-fuse-0900-chest-press.jpg" },
+    { name: "SPL-0900 Chest Press", category: "Pin", src: "/machines/true-spl-0900-chest-press.jpg" },
+  ],
+  "숄더 프레스|True Fitness": [
+    { name: "PLS-0200 Shoulder Press", category: "Plate", src: "/machines/true-pls-0200-shoulder-press.jpg" },
+    { name: "FUSE-0700 Shoulder Press", category: "Pin", src: "/machines/true-fuse-0700-shoulder-press.jpg" },
+    { name: "SPL-0700 Seated Shoulder Press", category: "Pin", src: "/machines/true-spl-0700-seated-shoulder-press.jpg" },
+  ],
+  "렛풀다운|True Fitness": [
+    { name: "PLS-0300 Lat Pulldown", category: "Plate", src: "/machines/true-pls-0300-lat-pulldown.jpg" },
+    { name: "FS-53 Lat Pulldown Seated Row Machine", category: "Pin", src: "/machines/true-fs-53-lat-pulldown-seated-row-machine.jpg" },
+    { name: "SD-1002 Lat/Row Machine", category: "Pin", src: "/machines/true-sd-1002-lat-row-machine.jpg" },
+    { name: "FUSE-1100 Lat Pulldown Exercise Machine", category: "Pin", src: "/machines/true-fuse-1100-lat-pulldown-exercise-machine.jpg" },
+    { name: "SPL-1100 Lat Pulldown", category: "Pin", src: "/machines/true-spl-1100-lat-pulldown.jpg" },
+  ],
+  "시티드 로우|True Fitness": [
+    { name: "PLS-0400 Seated Row", category: "Plate", src: "/machines/true-pls-0400-seated-row.jpg" },
+    { name: "FS-53 Lat Pulldown Seated Row Machine", category: "Pin", src: "/machines/true-fs-53-lat-pulldown-seated-row-machine.jpg" },
+    { name: "SD-1002 Lat/Row Machine", category: "Pin", src: "/machines/true-sd-1002-lat-row-machine.jpg" },
+    { name: "XFW-5500 Lever Row", category: "Plate", src: "/machines/true-xfw-5500-lever-row.jpg" },
+    { name: "FUSE-1200 Seated Row", category: "Pin", src: "/machines/true-fuse-1200-seated-row.jpg" },
+    { name: "SPL-1200 Seated Row", category: "Pin", src: "/machines/true-spl-1200-seated-row.jpg" },
+  ],
+  "어브도미널 크런치 머신|True Fitness": [
+    { name: "PLS-0500 Knee Raise/Ab Crunch", category: "Plate", src: "/machines/true-pls-0500-knee-raise-ab-crunch.jpg" },
+    { name: "FS-57 Low Back/Abdominal", category: "Pin", src: "/machines/true-fs-57-low-back-abdominal.jpg" },
+    { name: "SD-1004 Ab Crunch/Back Strength Machine", category: "Pin", src: "/machines/true-sd-1004-ab-crunch-back-strength-machine.jpg" },
+    { name: "FUSE-1400 Abdominal", category: "Pin", src: "/machines/true-fuse-1400-abdominal.jpg" },
+    { name: "SPL-1400 Abdominal Crunch", category: "Pin", src: "/machines/true-spl-1400-abdominal-crunch.jpg" },
+  ],
+  "바이셉 컬|True Fitness": [
+    { name: "PLS-0600 Biceps Curl", category: "Plate", src: "/machines/true-pls-0600-biceps-curl.jpg" },
+    { name: "FS-56 Biceps/Triceps", category: "Pin", src: "/machines/true-fs-56-biceps-triceps.jpg" },
+    { name: "SD-1001 Biceps/Triceps", category: "Pin", src: "/machines/true-sd-1001-biceps-triceps.jpg" },
+    { name: "FUSE-0600 Biceps Curl", category: "Pin", src: "/machines/true-fuse-0600-biceps-curl.jpg" },
+    { name: "SPL-0600 Seated Bicep Curl", category: "Pin", src: "/machines/true-spl-0600-seated-bicep-curl.jpg" },
+  ],
+  "스쿼트 머신|True Fitness": [
+    { name: "PLS-0800 Squat Press", category: "Plate", src: "/machines/true-pls-0800-squat-press.jpg" },
+    { name: "PLS-1400 Pendulum Squat", category: "Plate", src: "/machines/true-pls-1400-pendulum-squat.jpg" },
+  ],
+  "트라이셉스 익스텐션|True Fitness": [
+    { name: "PLS-0900 Triceps Extension", category: "Plate", src: "/machines/true-pls-0900-triceps-extension.jpg" },
+    { name: "FS-56 Biceps/Triceps", category: "Pin", src: "/machines/true-fs-56-biceps-triceps.jpg" },
+    { name: "SD-1001 Biceps/Triceps", category: "Pin", src: "/machines/true-sd-1001-biceps-triceps.jpg" },
+    { name: "FUSE-1500 Tricep Pushdown", category: "Pin", src: "/machines/true-fuse-1500-tricep-pushdown.jpg" },
+    { name: "SPL-0500 Tricep Pushdown", category: "Pin", src: "/machines/true-spl-0500-tricep-pushdown.jpg" },
+  ],
+  "핵 스쿼트|True Fitness": [
+    { name: "PLS-1000 Hack Squat", category: "Plate", src: "/machines/true-pls-1000-hack-squat.jpg" },
+  ],
+  "인클라인 프레스|True Fitness": [
+    { name: "PLS-1100 Incline Chest Press", category: "Plate", src: "/machines/true-pls-1100-incline-chest-press.jpg" },
+  ],
+  "레그 익스텐션|True Fitness": [
+    { name: "PLS-1200 Leg Extension", category: "Plate", src: "/machines/true-pls-1200-leg-extension.jpg" },
+    { name: "FS-50 Leg Extension/Leg Curl", category: "Pin", src: "/machines/true-fs-50-leg-extension-leg-curl.jpg" },
+    { name: "FS-60 Leg Extension", category: "Pin", src: "/machines/true-fs-60-leg-extension.jpg" },
+    { name: "SD-1000 Leg Extension/Leg Curl", category: "Pin", src: "/machines/true-sd-1000-leg-extension-leg-curl.jpg" },
+    { name: "FUSE-0100 Leg Extension", category: "Pin", src: "/machines/true-fuse-0100-leg-extension.jpg" },
+    { name: "SPL-0100 Seated Leg Extension", category: "Pin", src: "/machines/true-spl-0100-seated-leg-extension.jpg" },
+  ],
+  "레그 컬|True Fitness": [
+    { name: "PLS-1300 Standing Leg Curl", category: "Plate", src: "/machines/true-pls-1300-standing-leg-curl.jpg" },
+    { name: "FS-50 Leg Extension/Leg Curl", category: "Pin", src: "/machines/true-fs-50-leg-extension-leg-curl.jpg" },
+    { name: "FS-61 Seated Leg Curl", category: "Pin", src: "/machines/true-fs-61-seated-leg-curl.jpg" },
+    { name: "SD-1000 Leg Extension/Leg Curl", category: "Pin", src: "/machines/true-sd-1000-leg-extension-leg-curl.jpg" },
+    { name: "FUSE-0200 Seated Leg Curl", category: "Pin", src: "/machines/true-fuse-0200-seated-leg-curl.jpg" },
+    { name: "FUSE-1800 Horizontal Leg Curl Machine", category: "Pin", src: "/machines/true-fuse-1800-horizontal-leg-curl-machine.jpg" },
+    { name: "SPL-0200 Seated Leg Curl", category: "Pin", src: "/machines/true-spl-0200-seated-leg-curl.jpg" },
+    { name: "SPL-1800 Horizontal Leg Curl", category: "Pin", src: "/machines/true-spl-1800-horizontal-leg-curl.jpg" },
+  ],
+  "힙 쓰러스트 머신|True Fitness": [
+    { name: "PLS-0700 Hip Thrust", category: "Plate", src: "/machines/true-pls-0700-hip-thrust.jpg" },
+    { name: "SPL-2000 Hip Thruster", category: "Pin", src: "/machines/true-spl-2000-hip-thruster.jpg" },
+  ],
+  "글루트 머신|True Fitness": [
+    { name: "PLS-1700 Glute Press", category: "Plate", src: "/machines/true-pls-1700-glute-press.jpg" },
+    { name: "SPL-1700 Glute Press", category: "Pin", src: "/machines/true-spl-1700-glute-press.jpg" },
+  ],
+  "케이블 크로스오버|True Fitness": [
+    { name: "SM-1000 Functional Trainer", category: "Pin", src: "/machines/true-sm-1000-functional-trainer.jpg" },
+    { name: "XFT-100 Functional Trainer", category: "Pin", src: "/machines/true-xft-100-functional-trainer.jpg" },
+    { name: "FS-70 Functional Trainer", category: "Pin", src: "/machines/true-fs-70-functional-trainer.jpg" },
+    { name: "FS-100 Fitness Line Functional Trainer", category: "Pin", src: "/machines/true-fs-100-fitness-line-functional-trainer.jpg" },
+    { name: "FT-900 Functional Trainer", category: "Pin", src: "/machines/true-ft-900-functional-trainer.jpg" },
+  ],
+  "레그 프레스|True Fitness": [
+    { name: "FS-51 Leg/Calf Press", category: "Pin", src: "/machines/true-fs-51-leg-calf-press.jpg" },
+    { name: "SD-1003 Leg/Calf Press", category: "Pin", src: "/machines/true-sd-1003-leg-calf-press.jpg" },
+    { name: "XFW-7800 Leg Press", category: "Plate", src: "/machines/true-xfw-7800-leg-press.jpg" },
+    { name: "FUSE-0300 Leg Press", category: "Pin", src: "/machines/true-fuse-0300-leg-press.jpg" },
+    { name: "SPL-0300 Seated Leg Press", category: "Pin", src: "/machines/true-spl-0300-seated-leg-press.jpg" },
+  ],
+  "힙 어브덕션|True Fitness": [
+    { name: "FS-52 Inner/Outer Thigh", category: "Pin", src: "/machines/true-fs-52-inner-outer-thigh.jpg" },
+    { name: "FUSE-0400 Inner/Outer Thigh", category: "Pin", src: "/machines/true-fuse-0400-inner-outer-thigh.jpg" },
+    { name: "SPL-0400 Inner and Outer Thigh", category: "Pin", src: "/machines/true-spl-0400-inner-and-outer-thigh.jpg" },
+  ],
+  "힙 어덕션|True Fitness": [
+    { name: "FS-52 Inner/Outer Thigh", category: "Pin", src: "/machines/true-fs-52-inner-outer-thigh.jpg" },
+    { name: "FUSE-0400 Inner/Outer Thigh", category: "Pin", src: "/machines/true-fuse-0400-inner-outer-thigh.jpg" },
+  ],
+  "펙덱 플라이|True Fitness": [
+    { name: "FS-55 Pec Fly Rear Delt", category: "Pin", src: "/machines/true-fs-55-pec-fly-rear-delt.jpg" },
+    { name: "FUSE-1000 Pec Fly/Rear Delt", category: "Pin", src: "/machines/true-fuse-1000-pec-fly-rear-delt.jpg" },
+    { name: "SPL-1000 Pec Fly/Rear Delt", category: "Pin", src: "/machines/true-spl-1000-pec-fly-rear-delt.jpg" },
+  ],
+  "리어 델트 머신|True Fitness": [
+    { name: "FS-55 Pec Fly Rear Delt", category: "Pin", src: "/machines/true-fs-55-pec-fly-rear-delt.jpg" },
+    { name: "FUSE-1000 Pec Fly/Rear Delt", category: "Pin", src: "/machines/true-fuse-1000-pec-fly-rear-delt.jpg" },
+    { name: "SPL-1000 Pec Fly/Rear Delt", category: "Pin", src: "/machines/true-spl-1000-pec-fly-rear-delt.jpg" },
+  ],
+  "백 익스텐션 머신|True Fitness": [
+    { name: "FS-57 Low Back/Abdominal", category: "Pin", src: "/machines/true-fs-57-low-back-abdominal.jpg" },
+    { name: "SD-1004 Ab Crunch/Back Strength Machine", category: "Pin", src: "/machines/true-sd-1004-ab-crunch-back-strength-machine.jpg" },
+    { name: "FUSE-1300 Lower Back Extension Machine", category: "Pin", src: "/machines/true-fuse-1300-lower-back-extension-machine.jpg" },
+    { name: "SPL-1300 Low Back Extension", category: "Pin", src: "/machines/true-spl-1300-low-back-extension.jpg" },
+  ],
+  "프리처 컬 머신|True Fitness": [
+    { name: "XFW-5000 Preacher Curl", category: "Plate", src: "/machines/true-xfw-5000-preacher-curl.jpg" },
+  ],
+  "시티드 카프 레이즈|True Fitness": [
+    { name: "XFW-5700 Seated Calf", category: "Plate", src: "/machines/true-xfw-5700-seated-calf.jpg" },
+    { name: "SPL-1600 Rotary Calf", category: "Pin", src: "/machines/true-spl-1600-rotary-calf.jpg" },
+  ],
+  "레터럴 레이즈|True Fitness": [
+    { name: "FUSE-0800 Deltoid Raise", category: "Pin", src: "/machines/true-fuse-0800-deltoid-raise.jpg" },
+    { name: "SPL-0800 Deltoid Raise", category: "Pin", src: "/machines/true-spl-0800-deltoid-raise.jpg" },
+  ],
+  "토르소 로테이션 머신|True Fitness": [
+    { name: "FUSE-1700 Rotary Torso Machine", category: "Pin", src: "/machines/true-fuse-1700-rotary-torso-machine.jpg" },
+    { name: "SPL-1500 Rotary Torso", category: "Pin", src: "/machines/true-spl-1500-rotary-torso.jpg" },
+  ],
+  "어시스티드 풀업/딥|True Fitness": [
+    { name: "FUSE-4000 Weight-Assisted Chin Dip Machine", category: "Pin", src: "/machines/true-fuse-4000-weight-assisted-chin-dip-machine.jpg" },
+  ],
+  "글루트 머신|Booty Builder": [
+    { name: "Selectorized Multi-Angle Glute Press", category: "Pin", src: "/machines/booty-selectorized-multi-angle-glute-press.jpg" },
+    { name: "Selectorized Kick Back", category: "Pin", src: "/machines/booty-selectorized-kick-back.jpg" },
+  ],
+  "핵 스쿼트|Booty Builder": [
+    { name: "Selectorized Multi Leg Press/Hack Squat", category: "Pin", src: "/machines/booty-selectorized-multi-leg-press-hack-squat.jpg" },
+  ],
+  "힙 어덕션|Booty Builder": [
+    { name: "Standing Hip Adduction", category: "Plate", src: "/machines/booty-standing-hip-adduction.jpg" },
+    { name: "Selectorized Standing Hip Adduction", category: "Pin", src: "/machines/booty-selectorized-standing-hip-adduction.jpg" },
+  ],
+  "레그 프레스|Booty Builder": [
+    { name: "Selectorized Pendulum Hip Press", category: "Pin", src: "/machines/booty-selectorized-pendulum-hip-press.jpg" },
+  ],
+  "스쿼트 머신|Booty Builder": [
+    { name: "Selectorized Deadlift/Split Squat", category: "Pin", src: "/machines/booty-selectorized-deadlift-split-squat.jpg" },
+    { name: "Belt Squat", category: "Plate", src: "/machines/booty-belt-squat.jpg" },
+    { name: "V Squat", category: "Plate", src: "/machines/booty-v-squat.jpg" },
+  ],
+  "힙 어브덕션|Booty Builder": [
+    { name: "Selectorized 3D Multi-Abductor", category: "Pin", src: "/machines/booty-selectorized-3d-multi-abductor.jpg" },
+    { name: "Selectorized Standing Abductor", category: "Pin", src: "/machines/booty-selectorized-standing-abductor.jpg" },
+    { name: "Standing Abductor", category: "Plate", src: "/machines/booty-standing-abductor.jpg" },
+  ],
+  "힙 쓰러스트 머신|Booty Builder": [
+    { name: "Selectorized Standing Hip Thrust", category: "Pin", src: "/machines/booty-selectorized-standing-hip-thrust.jpg" },
+    { name: "Dual Hip Thrust", category: "Plate", src: "/machines/booty-dual-hip-thrust.jpg" },
+    { name: "Standing Hip Thrust", category: "Plate", src: "/machines/booty-standing-hip-thrust.jpg" },
+  ],
+  "백 익스텐션 머신|Booty Builder": [
+    { name: "Selectorized Back Extension", category: "Pin", src: "/machines/booty-selectorized-back-extension.jpg" },
+  ],
+  "레그 익스텐션|Rogers Athletic": [
+    { name: "Pendulum Performance Leg Extension", category: "Plate", src: "/machines/rogers-pendulum-performance-leg-extension.jpg" },
+    { name: "Leg Extension", category: "Plate", src: "/machines/rogers-leg-extension.jpg" },
+  ],
+  "글루트 머신|Rogers Athletic": [
+    { name: "Pendulum Performance Glute Ham", category: "Plate", src: "/machines/rogers-pendulum-performance-glute-ham.jpg" },
+    { name: "Reverse Glute-Ham", category: "Plate", src: "/machines/rogers-reverse-glute-ham.jpg" },
+  ],
+  "렛풀다운|Rogers Athletic": [
+    { name: "Pendulum Performance Lat Pull", category: "Plate", src: "/machines/rogers-pendulum-performance-lat-pull.jpg" },
+    { name: "Power Stack Lat-Row (Freestanding)", category: "Pin", src: "/machines/rogers-power-stack-lat-row-freestanding.jpg" },
+    { name: "Power Stack Lat-Row", category: "Pin", src: "/machines/rogers-power-stack-lat-row.jpg" },
+    { name: "Lat Pull Pro", category: "Plate", src: "/machines/rogers-lat-pull-pro.jpg" },
+  ],
+  "레그 프레스|Rogers Athletic": [
+    { name: "Hip Press XT", category: "Plate", src: "/machines/rogers-hip-press-xt.jpg" },
+    { name: "Pendulum Performance Hip Press", category: "Plate", src: "/machines/rogers-pendulum-performance-hip-press.jpg" },
+    { name: "Hip Press", category: "Plate", src: "/machines/rogers-hip-press.jpg" },
+  ],
+  "체스트 프레스|Rogers Athletic": [
+    { name: "Pendulum Performance Chest Press", category: "Plate", src: "/machines/rogers-pendulum-performance-chest-press.jpg" },
+    { name: "Vertical Chest Press", category: "Plate", src: "/machines/rogers-vertical-chest-press.jpg" },
+  ],
+  "시티드 로우|Rogers Athletic": [
+    { name: "Pendulum Performance 3-Way Row", category: "Plate", src: "/machines/rogers-pendulum-performance-3-way-row.jpg" },
+    { name: "3-Way Row", category: "Plate", src: "/machines/rogers-3-way-row.jpg" },
+  ],
+  "숄더 프레스|Rogers Athletic": [
+    { name: "Pendulum Performance Shoulder Press", category: "Plate", src: "/machines/rogers-pendulum-performance-shoulder-press.jpg" },
+    { name: "Shoulder Incline", category: "Plate", src: "/machines/rogers-shoulder-incline.jpg" },
+  ],
+  "스쿼트 머신|Rogers Athletic": [
+    { name: "Pendulum Performance Power Squat", category: "Plate", src: "/machines/rogers-pendulum-performance-power-squat.jpg" },
+    { name: "Seated Squat Pro", category: "Plate", src: "/machines/rogers-seated-squat-pro.jpg" },
+    { name: "Power Squat Pro XT", category: "Plate", src: "/machines/rogers-power-squat-pro-xt.jpg" },
+    { name: "Power Squat Pro", category: "Plate", src: "/machines/rogers-power-squat-pro.jpg" },
+  ],
+  "레그 컬|Rogers Athletic": [
+    { name: "Standing Leg Curl", category: "Plate", src: "/machines/rogers-standing-leg-curl.jpg" },
+    { name: "Prone Leg Curl", category: "Plate", src: "/machines/rogers-prone-leg-curl.jpg" },
+  ],
+  "시티드 로우|DHZ": [
+    { name: "Vertical Row U2034D", category: "Pin", src: "/machines/dhz-vertical-row-u2034d.jpg" },
+    { name: "Vertical Row E7034", category: "Pin", src: "/machines/dhz-vertical-row-e7034.jpg" },
+  ],
+  "트라이셉스 익스텐션|DHZ": [
+    { name: "Triceps Extension U2028D", category: "Pin", src: "/machines/dhz-triceps-extension-u2028d.jpg" },
+    { name: "Seated Tricep Flat U2027D", category: "Pin", src: "/machines/dhz-seated-tricep-flat-u2027d.jpg" },
+    { name: "Camber Curl&Triceps U2087D", category: "Pin", src: "/machines/dhz-camber-curl-triceps-u2087d.jpg" },
+  ],
+  "숄더 프레스|DHZ": [
+    { name: "Shoulder Press U2006D", category: "Pin", src: "/machines/dhz-shoulder-press-u2006d.jpg" },
+    { name: "Chest&Shoulder Press U2084D", category: "Pin", src: "/machines/dhz-chest-shoulder-press-u2084d.jpg" },
+    { name: "Shoulder Press E7006", category: "Pin", src: "/machines/dhz-shoulder-press-e7006.jpg" },
+    { name: "Shoulder Press Y935Z", category: "Plate", src: "/machines/dhz-shoulder-press-y935z.jpg" },
+  ],
+  "레그 컬|DHZ": [
+    { name: "Seated Leg Curl U2023D", category: "Pin", src: "/machines/dhz-seated-leg-curl-u2023d.jpg" },
+    { name: "Prone Leg Curl U2001D", category: "Pin", src: "/machines/dhz-prone-leg-curl-u2001d.jpg" },
+    { name: "Leg Extension&Leg Curl U2086D", category: "Pin", src: "/machines/dhz-leg-extension-leg-curl-u2086d.jpg" },
+    { name: "Seated Leg Curl E7023", category: "Pin", src: "/machines/dhz-seated-leg-curl-e7023.jpg" },
+    { name: "Prone Leg Curl E7001", category: "Pin", src: "/machines/dhz-prone-leg-curl-e7001.jpg" },
+    { name: "Standing Leg Curl Y955Z", category: "Plate", src: "/machines/dhz-standing-leg-curl-y955z.jpg" },
+  ],
+  "트라이셉스 딥 머신|DHZ": [
+    { name: "Seated Dip U2026D", category: "Pin", src: "/machines/dhz-seated-dip-u2026d.jpg" },
+    { name: "Seated Dip E7026", category: "Pin", src: "/machines/dhz-seated-dip-e7026.jpg" },
+    { name: "Seated Dip Y965Z", category: "Plate", src: "/machines/dhz-seated-dip-y965z.jpg" },
+  ],
+  "토르소 로테이션 머신|DHZ": [
+    { name: "Rotary Torso U2018D", category: "Pin", src: "/machines/dhz-rotary-torso-u2018d.jpg" },
+    { name: "Rotary Torso E7018", category: "Pin", src: "/machines/dhz-rotary-torso-e7018.jpg" },
+  ],
+  "펙덱 플라이|DHZ": [
+    { name: "Rear Delt&Pec Fly U2007D", category: "Pin", src: "/machines/dhz-rear-delt-pec-fly-u2007d.jpg" },
+    { name: "Butterfly Machine U2004D", category: "Pin", src: "/machines/dhz-butterfly-machine-u2004d.jpg" },
+    { name: "Rear Delt&Pec Fly E7007", category: "Pin", src: "/machines/dhz-rear-delt-pec-fly-e7007.jpg" },
+  ],
+  "리어 델트 머신|DHZ": [
+    { name: "Rear Delt&Pec Fly U2007D", category: "Pin", src: "/machines/dhz-rear-delt-pec-fly-u2007d.jpg" },
+    { name: "Rear Delt&Pec Fly E7007", category: "Pin", src: "/machines/dhz-rear-delt-pec-fly-e7007.jpg" },
+  ],
+  "렛풀다운|DHZ": [
+    { name: "Pulldown U2035D", category: "Pin", src: "/machines/dhz-pulldown-u2035d.jpg" },
+    { name: "Lat Pulldown U2012D", category: "Pin", src: "/machines/dhz-lat-pulldown-u2012d.jpg" },
+    { name: "Lat Pull Down&Pulley U2085D", category: "Pin", src: "/machines/dhz-lat-pull-down-pulley-u2085d.jpg" },
+    { name: "Pulldown E7035", category: "Pin", src: "/machines/dhz-pulldown-e7035.jpg" },
+    { name: "Lat Pulldown E7012", category: "Pin", src: "/machines/dhz-lat-pulldown-e7012.jpg" },
+    { name: "Pull Down Y920Z", category: "Plate", src: "/machines/dhz-pull-down-y920z.jpg" },
+  ],
+  "레그 프레스|DHZ": [
+    { name: "Leg Press U2003D", category: "Pin", src: "/machines/dhz-leg-press-u2003d.jpg" },
+    { name: "Leg Press E7003", category: "Pin", src: "/machines/dhz-leg-press-e7003.jpg" },
+    { name: "Angled Leg Press E7056", category: "Pin", src: "/machines/dhz-angled-leg-press-e7056.jpg" },
+    { name: "Leg Press Y950Z", category: "Plate", src: "/machines/dhz-leg-press-y950z.jpg" },
+  ],
+  "레그 익스텐션|DHZ": [
+    { name: "Leg Extension&Leg Curl U2086D", category: "Pin", src: "/machines/dhz-leg-extension-leg-curl-u2086d.jpg" },
+    { name: "Leg Extension U2002D", category: "Pin", src: "/machines/dhz-leg-extension-u2002d.jpg" },
+    { name: "Leg Extension E7002", category: "Pin", src: "/machines/dhz-leg-extension-e7002.jpg" },
+    { name: "Leg Extension Y960Z", category: "Plate", src: "/machines/dhz-leg-extension-y960z.jpg" },
+  ],
+  "레터럴 레이즈|DHZ": [
+    { name: "Lateral Raise U2005D", category: "Pin", src: "/machines/dhz-lateral-raise-u2005d.jpg" },
+    { name: "Lateral Raise E7005", category: "Pin", src: "/machines/dhz-lateral-raise-e7005.jpg" },
+  ],
+  "인클라인 프레스|DHZ": [
+    { name: "Incline Press U2013D", category: "Pin", src: "/machines/dhz-incline-press-u2013d.jpg" },
+    { name: "Incline Chest Press Y915Z", category: "Plate", src: "/machines/dhz-incline-chest-press-y915z.jpg" },
+  ],
+  "글루트 머신|DHZ": [
+    { name: "Glute Isolator U2024D", category: "Pin", src: "/machines/dhz-glute-isolator-u2024d.jpg" },
+    { name: "Glute Isolator E7024", category: "Pin", src: "/machines/dhz-glute-isolator-e7024.jpg" },
+    { name: "Rear Kick Y940Z", category: "Plate", src: "/machines/dhz-rear-kick-y940z.jpg" },
+  ],
+  "어시스티드 풀업/딥|DHZ": [
+    { name: "Dip Chin Assist U2009D", category: "Pin", src: "/machines/dhz-dip-chin-assist-u2009d.jpg" },
+    { name: "Dip Chin Assist E7009", category: "Pin", src: "/machines/dhz-dip-chin-assist-e7009.jpg" },
+  ],
+  "바이셉 컬|DHZ": [
+    { name: "Biceps Curl U2030D", category: "Pin", src: "/machines/dhz-biceps-curl-u2030d.jpg" },
+    { name: "Biceps Curl E7030", category: "Pin", src: "/machines/dhz-biceps-curl-e7030.jpg" },
+    { name: "Biceps Curl Y970Z", category: "Plate", src: "/machines/dhz-biceps-curl-y970z.jpg" },
+  ],
+  "백 익스텐션 머신|DHZ": [
+    { name: "Back Extension U2031D", category: "Pin", src: "/machines/dhz-back-extension-u2031d.jpg" },
+    { name: "Abdominal&Back Extension U2088D", category: "Pin", src: "/machines/dhz-abdominal-back-extension-u2088d.jpg" },
+    { name: "Back Extension E7031", category: "Pin", src: "/machines/dhz-back-extension-e7031.jpg" },
+  ],
+  "힙 어브덕션|DHZ": [
+    { name: "Abductor&Adductor U2021D", category: "Pin", src: "/machines/dhz-abductor-adductor-u2021d.jpg" },
+    { name: "Abductor E7021", category: "Pin", src: "/machines/dhz-abductor-e7021.jpg" },
+  ],
+  "힙 어덕션|DHZ": [
+    { name: "Abductor&Adductor U2021D", category: "Pin", src: "/machines/dhz-abductor-adductor-u2021d.jpg" },
+  ],
+  "어브도미널 크런치 머신|DHZ": [
+    { name: "Abdominal&Back Extension U2088D", category: "Pin", src: "/machines/dhz-abdominal-back-extension-u2088d.jpg" },
+    { name: "Abdominal Isolator U2073D", category: "Pin", src: "/machines/dhz-abdominal-isolator-u2073d.jpg" },
+    { name: "Abdominal Isolator E7073", category: "Pin", src: "/machines/dhz-abdominal-isolator-e7073.jpg" },
+  ],
+  "스탠딩 카프 레이즈|DHZ": [
+    { name: "Standing Calf E7010", category: "Pin", src: "/machines/dhz-standing-calf-e7010.jpg" },
+  ],
+  "스쿼트 머신|DHZ": [
+    { name: "Super Squat E7065", category: "Pin", src: "/machines/dhz-super-squat-e7065.jpg" },
+  ],
+  "시티드 카프 레이즈|DHZ": [
+    { name: "Seated Calf E7062", category: "Pin", src: "/machines/dhz-seated-calf-e7062.jpg" },
+  ],
+  "핵 스쿼트|DHZ": [
+    { name: "Hack Squat E7057", category: "Pin", src: "/machines/dhz-hack-squat-e7057.jpg" },
+  ],
+  "체스트 프레스|DHZ": [
+    { name: "Wide Chest Press Y910Z", category: "Plate", src: "/machines/dhz-wide-chest-press-y910z.jpg" },
+    { name: "Chest Press Y905Z", category: "Plate", src: "/machines/dhz-chest-press-y905z.jpg" },
+  ],
+  "로우 로우|DHZ": [
+    { name: "Low Row Y925Z", category: "Plate", src: "/machines/dhz-low-row-y925z.jpg" },
+  ],
+  "케이블 크로스오버|DHZ": [
+    { name: "Functional Trainer E7017", category: "Pin", src: "/machines/dhz-functional-trainer-e7017.jpg" },
+    { name: "Adjustable Cable Crossover E7016", category: "Pin", src: "/machines/dhz-adjustable-cable-crossover-e7016.jpg" },
+  ],
+  "숄더 프레스|Watson": [
+    { name: "PL Incline Shoulder Press", category: "Plate", src: "/machines/watson-pl-incline-shoulder-press.jpg" },
+    { name: "PL Free Motion Shoulder Press", category: "Plate", src: "/machines/watson-pl-free-motion-shoulder-press.jpg" },
+    { name: "PL Shoulder Press", category: "Plate", src: "/machines/watson-pl-shoulder-press.jpg" },
+    { name: "PL Viking Press", category: "Plate", src: "/machines/watson-pl-viking-press.jpg" },
+    { name: "PL Animal Viking Press", category: "Plate", src: "/machines/watson-pl-animal-viking-press.jpg" },
+    { name: "SS Shoulder Press", category: "Pin", src: "/machines/watson-ss-shoulder-press.jpg" },
+    { name: "DS Animal Shoulder Press", category: "Pin", src: "/machines/watson-ds-animal-shoulder-press.jpg" },
+  ],
+  "레그 프레스|Watson": [
+    { name: "PL 45° Leg Press", category: "Plate", src: "/machines/watson-pl-45-leg-press.jpg" },
+    { name: "PL Rear Pivot Leg Press", category: "Plate", src: "/machines/watson-pl-rear-pivot-leg-press.jpg" },
+    { name: "PL Vertical Leg Press", category: "Plate", src: "/machines/watson-pl-vertical-leg-press.jpg" },
+    { name: "SS Leg Press", category: "Pin", src: "/machines/watson-ss-leg-press.jpg" },
+    { name: "PL Animal Vertical Leg Press", category: "Plate", src: "/machines/watson-pl-animal-vertical-leg-press.jpg" },
+    { name: "PL Pivot Leg Press", category: "Plate", src: "/machines/watson-pl-pivot-leg-press.jpg" },
+    { name: "PL Animal Leg Press", category: "Plate", src: "/machines/watson-pl-animal-leg-press.jpg" },
+    { name: "PL Animal Horizontal Leg Press", category: "Plate", src: "/machines/watson-pl-animal-horizontal-leg-press.jpg" },
+  ],
+  "T바 로우|Watson": [
+    { name: "PL T-Bar Row", category: "Plate", src: "/machines/watson-pl-t-bar-row.jpg" },
+    { name: "PL Animal Chest Supported T-Bar Row", category: "Plate", src: "/machines/watson-pl-animal-chest-supported-t-bar-row.jpg" },
+  ],
+  "핵 스쿼트|Watson": [
+    { name: "PL 30 Degree Hack Squat", category: "Plate", src: "/machines/watson-pl-30-degree-hack-squat.jpg" },
+    { name: "PL Hack Squat", category: "Plate", src: "/machines/watson-pl-hack-squat.jpg" },
+    { name: "PL Animal Adjustable Hack Squat", category: "Plate", src: "/machines/watson-pl-animal-adjustable-hack-squat.jpg" },
+    { name: "PL Linear Hack Squat", category: "Plate", src: "/machines/watson-pl-linear-hack-squat.jpg" },
+    { name: "PL Animal Electric Adjustable Hack Squat", category: "Plate", src: "/machines/watson-pl-animal-electric-adjustable-hack-squat.jpg" },
+  ],
+  "체스트 프레스|Watson": [
+    { name: "PL Free Motion Chest Press", category: "Plate", src: "/machines/watson-pl-free-motion-chest-press.jpg" },
+    { name: "PL Standing Chest Press", category: "Plate", src: "/machines/watson-pl-standing-chest-press.jpg" },
+    { name: "PL Chest Press", category: "Plate", src: "/machines/watson-pl-chest-press.jpg" },
+    { name: "SS Chest Press", category: "Pin", src: "/machines/watson-ss-chest-press.jpg" },
+    { name: "PL Bench Press", category: "Plate", src: "/machines/watson-pl-bench-press.jpg" },
+    { name: "PL Animal Converging Standing Chest Press", category: "Plate", src: "/machines/watson-pl-animal-converging-standing-chest-press.jpg" },
+    { name: "DS Animal Chest Press", category: "Pin", src: "/machines/watson-ds-animal-chest-press.jpg" },
+  ],
+  "풀오버 머신|Watson": [
+    { name: "PL Independent Pullover", category: "Plate", src: "/machines/watson-pl-independent-pullover.jpg" },
+    { name: "SS Pullover", category: "Pin", src: "/machines/watson-ss-pullover.jpg" },
+  ],
+  "레그 컬|Watson": [
+    { name: "PL Standing Leg Curl", category: "Plate", src: "/machines/watson-pl-standing-leg-curl.jpg" },
+    { name: "SS Lying Leg Curl", category: "Pin", src: "/machines/watson-ss-lying-leg-curl.jpg" },
+    { name: "SS Seated Leg Curl", category: "Pin", src: "/machines/watson-ss-seated-leg-curl.jpg" },
+    { name: "SS Leg Extension / Lying Leg Curl", category: "Pin", src: "/machines/watson-ss-leg-extension-lying-leg-curl.jpg" },
+    { name: "SS Leg Extension / Seated Leg Curl", category: "Pin", src: "/machines/watson-ss-leg-extension-seated-leg-curl.jpg" },
+    { name: "SS Standing Leg Curl", category: "Pin", src: "/machines/watson-ss-standing-leg-curl.jpg" },
+  ],
+  "스쿼트 머신|Watson": [
+    { name: "PL Power Squat", category: "Plate", src: "/machines/watson-pl-power-squat.jpg" },
+    { name: "PL Hip Belt Squat", category: "Plate", src: "/machines/watson-pl-hip-belt-squat.jpg" },
+    { name: "PL Pendulum Squat", category: "Plate", src: "/machines/watson-pl-pendulum-squat.jpg" },
+    { name: "PL Tru Squat", category: "Plate", src: "/machines/watson-pl-tru-squat.jpg" },
+    { name: "PL Leverage Squat", category: "Plate", src: "/machines/watson-pl-leverage-squat.jpg" },
+  ],
+  "레터럴 레이즈|Watson": [
+    { name: "PL Standing Lateral Raise", category: "Plate", src: "/machines/watson-pl-standing-lateral-raise.jpg" },
+    { name: "SS Seated Incline Lateral Raise", category: "Pin", src: "/machines/watson-ss-seated-incline-lateral-raise.jpg" },
+    { name: "SS Standing Lateral Raise", category: "Pin", src: "/machines/watson-ss-standing-lateral-raise.jpg" },
+    { name: "SS Seated Lateral Raise", category: "Pin", src: "/machines/watson-ss-seated-lateral-raise.jpg" },
+  ],
+  "디클라인 프레스|Watson": [
+    { name: "PL Decline Chest Press", category: "Plate", src: "/machines/watson-pl-decline-chest-press.jpg" },
+    { name: "DS Animal Decline Chest Press", category: "Pin", src: "/machines/watson-ds-animal-decline-chest-press.jpg" },
+  ],
+  "시티드 카프 레이즈|Watson": [
+    { name: "PL Seated Calf Raise", category: "Plate", src: "/machines/watson-pl-seated-calf-raise.jpg" },
+    { name: "PL Seated Calf / Tibia Raise", category: "Plate", src: "/machines/watson-pl-seated-calf-tibia-raise.jpg" },
+  ],
+  "스탠딩 카프 레이즈|Watson": [
+    { name: "PL Donkey Calf Raise", category: "Plate", src: "/machines/watson-pl-donkey-calf-raise.jpg" },
+    { name: "SS Standing Calf Raise", category: "Pin", src: "/machines/watson-ss-standing-calf-raise.jpg" },
+  ],
+  "로우 로우|Watson": [
+    { name: "PL Low Row", category: "Plate", src: "/machines/watson-pl-low-row.jpg" },
+    { name: "DS Animal Mid to Low Row", category: "Pin", src: "/machines/watson-ds-animal-mid-to-low-row.jpg" },
+  ],
+  "트라이셉스 딥 머신|Watson": [
+    { name: "PL Seated Dip", category: "Plate", src: "/machines/watson-pl-seated-dip.jpg" },
+    { name: "SS Tricep Dip", category: "Pin", src: "/machines/watson-ss-tricep-dip.jpg" },
+  ],
+  "펙덱 플라이|Watson": [
+    { name: "PL Pec Fly", category: "Plate", src: "/machines/watson-pl-pec-fly.jpg" },
+    { name: "PL Arched Incline Pec Fly", category: "Plate", src: "/machines/watson-pl-arched-incline-pec-fly.jpg" },
+    { name: "SS Pec Fly / Rear Delt", category: "Pin", src: "/machines/watson-ss-pec-fly-rear-delt.jpg" },
+    { name: "SS Multi Pec / Delt", category: "Pin", src: "/machines/watson-ss-multi-pec-delt.jpg" },
+  ],
+  "숄더 슈러그 머신|Watson": [
+    { name: "PL Seated / Standing Shrug Machine", category: "Plate", src: "/machines/watson-pl-seated-standing-shrug-machine.jpg" },
+  ],
+  "바이셉 컬|Watson": [
+    { name: "SS Bicep Tricep Machine", category: "Pin", src: "/machines/watson-ss-bicep-tricep-machine.jpg" },
+    { name: "SS Bicep Curl", category: "Pin", src: "/machines/watson-ss-bicep-curl.jpg" },
+    { name: "PL Bicep Curl", category: "Plate", src: "/machines/watson-pl-bicep-curl.jpg" },
+  ],
+  "트라이셉스 익스텐션|Watson": [
+    { name: "SS Bicep Tricep Machine", category: "Pin", src: "/machines/watson-ss-bicep-tricep-machine.jpg" },
+    { name: "SS Tricep Extension", category: "Pin", src: "/machines/watson-ss-tricep-extension.jpg" },
+    { name: "SS Overhead Tricep Extension", category: "Pin", src: "/machines/watson-ss-overhead-tricep-extension.jpg" },
+  ],
+  "힙 어브덕션|Watson": [
+    { name: "SS Hip Abductor", category: "Pin", src: "/machines/watson-ss-hip-abductor.jpg" },
+    { name: "SS Dual Hip Adductor / Abductor", category: "Pin", src: "/machines/watson-ss-dual-hip-adductor-abductor.jpg" },
+    { name: "PL Hip Abductor", category: "Plate", src: "/machines/watson-pl-hip-abductor.jpg" },
+    { name: "SS Standing Hip Abductor", category: "Pin", src: "/machines/watson-ss-standing-hip-abductor.jpg" },
+  ],
+  "힙 어덕션|Watson": [
+    { name: "SS Hip Adductor", category: "Pin", src: "/machines/watson-ss-hip-adductor.jpg" },
+    { name: "SS Dual Hip Adductor / Abductor", category: "Pin", src: "/machines/watson-ss-dual-hip-adductor-abductor.jpg" },
+    { name: "PL Hip Adductor", category: "Plate", src: "/machines/watson-pl-hip-adductor.jpg" },
+  ],
+  "백 익스텐션 머신|Watson": [
+    { name: "SS Back Extension", category: "Pin", src: "/machines/watson-ss-back-extension.jpg" },
+  ],
+  "토르소 로테이션 머신|Watson": [
+    { name: "SS Torso Twist", category: "Pin", src: "/machines/watson-ss-torso-twist.jpg" },
+    { name: "PL Total Torso", category: "Plate", src: "/machines/watson-pl-total-torso.jpg" },
+  ],
+  "글루트 머신|Watson": [
+    { name: "SS Glute Machine", category: "Pin", src: "/machines/watson-ss-glute-machine.jpg" },
+    { name: "PL Glute Blaster", category: "Plate", src: "/machines/watson-pl-glute-blaster.jpg" },
+  ],
+  "렛풀다운|Watson": [
+    { name: "SS Dual Cable Lat Pulldown", category: "Pin", src: "/machines/watson-ss-dual-cable-lat-pulldown.jpg" },
+    { name: "DS Animal Lat Pulldown", category: "Pin", src: "/machines/watson-ds-animal-lat-pulldown.jpg" },
+    { name: "SS Lat Pulldown / Low Pulley Row", category: "Pin", src: "/machines/watson-ss-lat-pulldown-low-pulley-row.jpg" },
+    { name: "PL Front Pulldown", category: "Plate", src: "/machines/watson-pl-front-pulldown.jpg" },
+    { name: "SS Lat Pulldown", category: "Pin", src: "/machines/watson-ss-lat-pulldown.jpg" },
+    { name: "DS Animal Front Pulldown", category: "Pin", src: "/machines/watson-ds-animal-front-pulldown.jpg" },
+  ],
+  "케이블 크로스오버|Watson": [
+    { name: "DS Cable Crossover", category: "Pin", src: "/machines/watson-ds-cable-crossover.jpg" },
+    { name: "DS Dual Adjustable Pulley", category: "Pin", src: "/machines/watson-ds-dual-adjustable-pulley.jpg" },
+    { name: "DS Animal Functional Trainer", category: "Pin", src: "/machines/watson-ds-animal-functional-trainer.jpg" },
+  ],
+  "인클라인 프레스|Watson": [
+    { name: "PL Super Incline Chest Press", category: "Plate", src: "/machines/watson-pl-super-incline-chest-press.jpg" },
+  ],
+  "레그 익스텐션|Watson": [
+    { name: "PL Leg Extension", category: "Plate", src: "/machines/watson-pl-leg-extension.jpg" },
+    { name: "SS Leg Extension", category: "Pin", src: "/machines/watson-ss-leg-extension.jpg" },
+    { name: "SS Leg Extension / Lying Leg Curl", category: "Pin", src: "/machines/watson-ss-leg-extension-lying-leg-curl.jpg" },
+    { name: "SS Leg Extension / Seated Leg Curl", category: "Pin", src: "/machines/watson-ss-leg-extension-seated-leg-curl.jpg" },
+    { name: "DS Animal Leg Extension", category: "Pin", src: "/machines/watson-ds-animal-leg-extension.jpg" },
+  ],
+  "어브도미널 크런치 머신|Watson": [
+    { name: "SS Abdominal Crunch", category: "Pin", src: "/machines/watson-ss-abdominal-crunch.jpg" },
+  ],
+  "힙 쓰러스트 머신|Watson": [
+    { name: "PL Standing Hip Thrust", category: "Plate", src: "/machines/watson-pl-standing-hip-thrust.jpg" },
+  ],
+  "리어 델트 머신|Watson": [
+    { name: "SS Pec Fly / Rear Delt", category: "Pin", src: "/machines/watson-ss-pec-fly-rear-delt.jpg" },
+  ],
+  "시티드 로우|Watson": [
+    { name: "SS Seated Row", category: "Pin", src: "/machines/watson-ss-seated-row.jpg" },
+  ],
+  "어시스티드 풀업/딥|Watson": [
+    { name: "SS Assisted Chin / Dip", category: "Pin", src: "/machines/watson-ss-assisted-chin-dip.jpg" },
+  ],
+  "케이블 크로스오버|Keiser": [
+    { name: "A400 Functional Trainer", category: "Pin", src: "/machines/keiser-a400-functional-trainer.jpg" },
+    { name: "A300 Functional Trainer", category: "Pin", src: "/machines/keiser-a300-functional-trainer.jpg" },
+  ],
+  "시티드 카프 레이즈|Keiser": [
+    { name: "A400 Seated Calf", category: "Pin", src: "/machines/keiser-a400-seated-calf.jpg" },
+    { name: "A300 Seated Calf", category: "Pin", src: "/machines/keiser-a300-seated-calf.jpg" },
+  ],
+  "레그 프레스|Keiser": [
+    { name: "A400 Leg Press", category: "Pin", src: "/machines/keiser-a400-leg-press.jpg" },
+    { name: "A400 Leg Press Heavy", category: "Pin", src: "/machines/keiser-a400-leg-press-heavy.jpg" },
+    { name: "A300 Leg Press Heavy", category: "Pin", src: "/machines/keiser-a300-leg-press-heavy.jpg" },
+    { name: "A300 Leg Press", category: "Pin", src: "/machines/keiser-a300-leg-press.jpg" },
+  ],
+  "힙 어브덕션|Keiser": [
+    { name: "A400 Hip Abductor", category: "Pin", src: "/machines/keiser-a400-hip-abductor.jpg" },
+    { name: "A300 Hip Abductor", category: "Pin", src: "/machines/keiser-a300-hip-abductor.jpg" },
+  ],
+  "체스트 프레스|Keiser": [
+    { name: "A400 Chest Press Pro", category: "Pin", src: "/machines/keiser-a400-chest-press-pro.jpg" },
+    { name: "A400 Biaxial Chest Press", category: "Pin", src: "/machines/keiser-a400-biaxial-chest-press.jpg" },
+    { name: "A300 Chest Press Pro", category: "Pin", src: "/machines/keiser-a300-chest-press-pro.jpg" },
+    { name: "A300 Biaxial Chest Press", category: "Pin", src: "/machines/keiser-a300-biaxial-chest-press.jpg" },
+    { name: "A300 Seated Chest Press", category: "Pin", src: "/machines/keiser-a300-seated-chest-press.jpg" },
+  ],
+  "렛풀다운|Keiser": [
+    { name: "A400 Lat Pulldown", category: "Pin", src: "/machines/keiser-a400-lat-pulldown.jpg" },
+    { name: "A300 Lat Pulldown", category: "Pin", src: "/machines/keiser-a300-lat-pulldown.jpg" },
+  ],
+  "레그 익스텐션|Keiser": [
+    { name: "A400 Leg Extension Pro", category: "Pin", src: "/machines/keiser-a400-leg-extension-pro.jpg" },
+    { name: "A300 Leg Extension Pro", category: "Pin", src: "/machines/keiser-a300-leg-extension-pro.jpg" },
+    { name: "A300 Leg Extension", category: "Pin", src: "/machines/keiser-a300-leg-extension.jpg" },
+  ],
+  "레그 컬|Keiser": [
+    { name: "A400 Leg Curl Pro", category: "Pin", src: "/machines/keiser-a400-leg-curl-pro.jpg" },
+    { name: "A300 Leg Curl Pro", category: "Pin", src: "/machines/keiser-a300-leg-curl-pro.jpg" },
+    { name: "A300 Seated Leg Curl", category: "Pin", src: "/machines/keiser-a300-seated-leg-curl.jpg" },
+  ],
+  "힙 어덕션|Keiser": [
+    { name: "A400 Hip Adductor", category: "Pin", src: "/machines/keiser-a400-hip-adductor.jpg" },
+    { name: "A300 Hip Adductor", category: "Pin", src: "/machines/keiser-a300-hip-adductor.jpg" },
+  ],
+  "숄더 프레스|Keiser": [
+    { name: "A400 Military Press Pro", category: "Pin", src: "/machines/keiser-a400-military-press-pro.jpg" },
+    { name: "A300 Military Press", category: "Pin", src: "/machines/keiser-a300-military-press.jpg" },
+  ],
+  "트라이셉스 익스텐션|Keiser": [
+    { name: "A400 Triceps Pro", category: "Pin", src: "/machines/keiser-a400-triceps-pro.jpg" },
+    { name: "A300 Triceps", category: "Pin", src: "/machines/keiser-a300-triceps.jpg" },
+  ],
+  "스쿼트 머신|Keiser": [
+    { name: "A300 Tall Squat", category: "Pin", src: "/machines/keiser-a300-tall-squat.jpg" },
+    { name: "A300 Squat", category: "Pin", src: "/machines/keiser-a300-squat.jpg" },
+    { name: "A300 Squat Pro", category: "Pin", src: "/machines/keiser-a300-squat-pro.jpg" },
+    { name: "A300 Belt Squat", category: "Pin", src: "/machines/keiser-a300-belt-squat.jpg" },
+  ],
+  "펙덱 플라이|Keiser": [
+    { name: "A300 Seated Butterfly", category: "Pin", src: "/machines/keiser-a300-seated-butterfly.jpg" },
+  ],
+  "백 익스텐션 머신|Keiser": [
+    { name: "A300 Lower Back", category: "Pin", src: "/machines/keiser-a300-lower-back.jpg" },
+  ],
+  "어브도미널 크런치 머신|Keiser": [
+    { name: "A300 Abdominal", category: "Pin", src: "/machines/keiser-a300-abdominal.jpg" },
+  ],
+  "바이셉 컬|Keiser": [
+    { name: "A300 Arm Curl", category: "Pin", src: "/machines/keiser-a300-arm-curl.jpg" },
+  ],
+  "어브도미널 크런치 머신|Freemotion": [
+    { name: "EPIC Selectorized Abdominal Crunch", category: "Pin", src: "/machines/freemotion-epic-selectorized-abdominal-crunch.jpg" },
+    { name: "Cable Abdominal", category: "Pin", src: "/machines/freemotion-cable-abdominal.jpg" },
+    { name: "Cable Abdominal / Biceps", category: "Pin", src: "/machines/freemotion-cable-abdominal-biceps.jpg" },
+  ],
+  "백 익스텐션 머신|Freemotion": [
+    { name: "EPIC Selectorized Back Extension", category: "Pin", src: "/machines/freemotion-epic-selectorized-back-extension.jpg" },
+  ],
+  "바이셉 컬|Freemotion": [
+    { name: "EPIC Selectorized Biceps Curl", category: "Pin", src: "/machines/freemotion-epic-selectorized-biceps-curl.jpg" },
+    { name: "EPIC Plate-Loaded Biceps Curl", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-biceps-curl.jpg" },
+    { name: "Cable Abdominal / Biceps", category: "Pin", src: "/machines/freemotion-cable-abdominal-biceps.jpg" },
+    { name: "Cable Biceps", category: "Pin", src: "/machines/freemotion-cable-biceps.jpg" },
+  ],
+  "체스트 프레스|Freemotion": [
+    { name: "EPIC Selectorized Chest Press", category: "Pin", src: "/machines/freemotion-epic-selectorized-chest-press.jpg" },
+    { name: "EPIC Plate-Loaded Chest Press", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-chest-press.jpg" },
+  ],
+  "어시스티드 풀업/딥|Freemotion": [
+    { name: "EPIC Selectorized Dip-Chin Assist", category: "Pin", src: "/machines/freemotion-epic-selectorized-dip-chin-assist.jpg" },
+  ],
+  "글루트 머신|Freemotion": [
+    { name: "EPIC Selectorized Glute", category: "Pin", src: "/machines/freemotion-epic-selectorized-glute.jpg" },
+    { name: "EPIC Plate-Loaded Rear Kick", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-rear-kick.jpg" },
+    { name: "Cable Total Glute / Hamstring", category: "Pin", src: "/machines/freemotion-cable-total-glute-hamstring.jpg" },
+  ],
+  "힙 어브덕션|Freemotion": [
+    { name: "EPIC Selectorized Hip Adduction/Abduction", category: "Pin", src: "/machines/freemotion-epic-selectorized-hip-adduction-abduction.jpg" },
+  ],
+  "힙 어덕션|Freemotion": [
+    { name: "EPIC Selectorized Hip Adduction/Abduction", category: "Pin", src: "/machines/freemotion-epic-selectorized-hip-adduction-abduction.jpg" },
+  ],
+  "렛풀다운|Freemotion": [
+    { name: "EPIC Selectorized Lat Pulldown/High Row", category: "Pin", src: "/machines/freemotion-epic-selectorized-lat-pulldown-high-row.jpg" },
+    { name: "EPIC Plate-Loaded Lat Pull Down", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-lat-pull-down.jpg" },
+    { name: "Cable Lat Pulldown / High Row", category: "Pin", src: "/machines/freemotion-cable-lat-pulldown-high-row.jpg" },
+  ],
+  "하이 로우|Freemotion": [
+    { name: "EPIC Selectorized Lat Pulldown/High Row", category: "Pin", src: "/machines/freemotion-epic-selectorized-lat-pulldown-high-row.jpg" },
+    { name: "Cable Lat Pulldown / High Row", category: "Pin", src: "/machines/freemotion-cable-lat-pulldown-high-row.jpg" },
+  ],
+  "레터럴 레이즈|Freemotion": [
+    { name: "EPIC Selectorized Lateral Raise", category: "Pin", src: "/machines/freemotion-epic-selectorized-lateral-raise.jpg" },
+  ],
+  "레그 컬|Freemotion": [
+    { name: "EPIC Selectorized Leg Curl", category: "Pin", src: "/machines/freemotion-epic-selectorized-leg-curl.jpg" },
+    { name: "EPIC Selectorized Prone Leg Curl", category: "Pin", src: "/machines/freemotion-epic-selectorized-prone-leg-curl.jpg" },
+  ],
+  "레그 익스텐션|Freemotion": [
+    { name: "EPIC Selectorized Leg Extension", category: "Pin", src: "/machines/freemotion-epic-selectorized-leg-extension.jpg" },
+  ],
+  "레그 프레스|Freemotion": [
+    { name: "EPIC Selectorized Leg Press", category: "Pin", src: "/machines/freemotion-epic-selectorized-leg-press.jpg" },
+    { name: "EPIC Plate-Loaded Leg Press", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-leg-press.jpg" },
+  ],
+  "펙덱 플라이|Freemotion": [
+    { name: "EPIC Selectorized Pec Fly/Rear Delt", category: "Pin", src: "/machines/freemotion-epic-selectorized-pec-fly-rear-delt.jpg" },
+  ],
+  "리어 델트 머신|Freemotion": [
+    { name: "EPIC Selectorized Pec Fly/Rear Delt", category: "Pin", src: "/machines/freemotion-epic-selectorized-pec-fly-rear-delt.jpg" },
+  ],
+  "시티드 로우|Freemotion": [
+    { name: "EPIC Selectorized Seated Row", category: "Pin", src: "/machines/freemotion-epic-selectorized-seated-row.jpg" },
+  ],
+  "숄더 프레스|Freemotion": [
+    { name: "EPIC Selectorized Shoulder Press", category: "Pin", src: "/machines/freemotion-epic-selectorized-shoulder-press.jpg" },
+    { name: "EPIC Plate-Loaded Shoulder Press", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-shoulder-press.jpg" },
+  ],
+  "토르소 로테이션 머신|Freemotion": [
+    { name: "EPIC Selectorized Torso Rotation", category: "Pin", src: "/machines/freemotion-epic-selectorized-torso-rotation.jpg" },
+  ],
+  "트라이셉스 익스텐션|Freemotion": [
+    { name: "EPIC Selectorized Triceps Extension", category: "Pin", src: "/machines/freemotion-epic-selectorized-triceps-extension.jpg" },
+    { name: "Cable Triceps", category: "Pin", src: "/machines/freemotion-cable-triceps.jpg" },
+  ],
+  "스쿼트 머신|Freemotion": [
+    { name: "EPIC Plate-Loaded Belt Squat", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-belt-squat.jpg" },
+    { name: "EPIC Plate-Loaded Squat", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-squat.jpg" },
+    { name: "Cable Squat", category: "Pin", src: "/machines/freemotion-cable-squat.jpg" },
+  ],
+  "힙 쓰러스트 머신|Freemotion": [
+    { name: "EPIC Plate-Loaded Hip Thrust", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-hip-thrust.jpg" },
+  ],
+  "인클라인 프레스|Freemotion": [
+    { name: "EPIC Plate-Loaded Incline Chest Press", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-incline-chest-press.jpg" },
+  ],
+  "로우 로우|Freemotion": [
+    { name: "EPIC Plate-Loaded Low Row", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-low-row.jpg" },
+  ],
+  "트라이셉스 딥 머신|Freemotion": [
+    { name: "EPIC Plate-Loaded Seated Dip", category: "Plate", src: "/machines/freemotion-epic-plate-loaded-seated-dip.jpg" },
+  ],
+  "케이블 크로스오버|Freemotion": [
+    { name: "Cable Column", category: "Pin", src: "/machines/freemotion-cable-column.jpg" },
+  ],
+  "숄더 프레스|Impulse": [
+    { name: "LCS101 Shoulder Press", category: "Pin", src: "/machines/impulse-lcs101-shoulder-press.jpg" },
+    { name: "ECP101 Shoulder Press", category: "Plate", src: "/machines/impulse-ecp101-shoulder-press.jpg" },
+    { name: "IFP1101 Seated Shoulder Press", category: "Plate", src: "/machines/impulse-ifp1101-seated-shoulder-press.jpg" },
+  ],
+  "체스트 프레스|Impulse": [
+    { name: "LCS201 Chest Press", category: "Pin", src: "/machines/impulse-lcs201-chest-press.jpg" },
+    { name: "SL9501 Chest Press", category: "Pin", src: "/machines/impulse-sl9501-chest-press.jpg" },
+    { name: "ECP201 Chest Press", category: "Plate", src: "/machines/impulse-ecp201-chest-press.jpg" },
+  ],
+  "레그 프레스|Impulse": [
+    { name: "LCS601 Leg Press & Hack Squat", category: "Pin", src: "/machines/impulse-lcs601-leg-press-hack-squat.jpg" },
+  ],
+  "핵 스쿼트|Impulse": [
+    { name: "LCS601 Leg Press & Hack Squat", category: "Pin", src: "/machines/impulse-lcs601-leg-press-hack-squat.jpg" },
+  ],
+  "힙 어브덕션|Impulse": [
+    { name: "LSC608 3d Abductor", category: "Pin", src: "/machines/impulse-lsc608-3d-abductor.jpg" },
+  ],
+  "힙 쓰러스트 머신|Impulse": [
+    { name: "LCS630 Kneel Hip Thrust", category: "Pin", src: "/machines/impulse-lcs630-kneel-hip-thrust.jpg" },
+  ],
+  "레그 익스텐션|Impulse": [
+    { name: "LCS705 Leg Extension & Curl", category: "Pin", src: "/machines/impulse-lcs705-leg-extension-curl.jpg" },
+    { name: "SL9505 Leg Extension", category: "Pin", src: "/machines/impulse-sl9505-leg-extension.jpg" },
+  ],
+  "레그 컬|Impulse": [
+    { name: "LCS705 Leg Extension & Curl", category: "Pin", src: "/machines/impulse-lcs705-leg-extension-curl.jpg" },
+    { name: "SL9506 Seated Leg Curl", category: "Pin", src: "/machines/impulse-sl9506-seated-leg-curl.jpg" },
+  ],
+  "렛풀다운|Impulse": [
+    { name: "SL9502 Diverging Lat Pulldown", category: "Pin", src: "/machines/impulse-sl9502-diverging-lat-pulldown.jpg" },
+    { name: "ECP301 Pulldown", category: "Plate", src: "/machines/impulse-ecp301-pulldown.jpg" },
+    { name: "ECP307 Multi Lat Pulldown", category: "Plate", src: "/machines/impulse-ecp307-multi-lat-pulldown.jpg" },
+  ],
+  "바이셉 컬|Impulse": [
+    { name: "SL9503 Arm Curl", category: "Pin", src: "/machines/impulse-sl9503-arm-curl.jpg" },
+  ],
+  "레터럴 레이즈|Impulse": [
+    { name: "ECP103 Standing Lateral Raise", category: "Plate", src: "/machines/impulse-ecp103-standing-lateral-raise.jpg" },
+    { name: "IFP1103 Standing Lateral Raise", category: "Plate", src: "/machines/impulse-ifp1103-standing-lateral-raise.jpg" },
+  ],
+  "디클라인 프레스|Impulse": [
+    { name: "ECP204 Horizontal & Decline Chest Press", category: "Plate", src: "/machines/impulse-ecp204-horizontal-decline-chest-press.jpg" },
+  ],
+  "펙덱 플라이|Impulse": [
+    { name: "ECP207 Horizontal & Decline Pec Fly", category: "Plate", src: "/machines/impulse-ecp207-horizontal-decline-pec-fly.jpg" },
+  ],
+  "시티드 로우|Impulse": [
+    { name: "ECP302 Seated Row", category: "Plate", src: "/machines/impulse-ecp302-seated-row.jpg" },
+  ],
+  "풀오버 머신|Impulse": [
+    { name: "ECP306 Pullover", category: "Plate", src: "/machines/impulse-ecp306-pullover.jpg" },
+  ],
+  "하이 로우|Impulse": [
+    { name: "ECP308 High Row", category: "Plate", src: "/machines/impulse-ecp308-high-row.jpg" },
+  ],
+  "펙덱 플라이|Drax": [
+    { name: "Vector Wide Pec Deck Fly", category: "Pin", src: "/machines/drax-vector-wide-pec-deck-fly.jpg" },
+    { name: "Vector Standing Multi Fly", category: "Pin", src: "/machines/drax-vector-standing-multi-fly.jpg" },
+    { name: "Pure Plate Pec Deck Fly", category: "Plate", src: "/machines/drax-pure-plate-pec-deck-fly.jpg" },
+    { name: "Pure Plate Pectoral Fly", category: "Plate", src: "/machines/drax-pure-plate-pectoral-fly.jpg" },
+    { name: "Welliv Pro Butterfly", category: "Pin", src: "/machines/drax-welliv-pro-butterfly.jpg" },
+  ],
+  "숄더 프레스|Drax": [
+    { name: "Vector Converging Shoulder Press", category: "Pin", src: "/machines/drax-vector-converging-shoulder-press.jpg" },
+    { name: "Pure Plate Viking Press", category: "Plate", src: "/machines/drax-pure-plate-viking-press.jpg" },
+    { name: "Pure plate Shoulder Press", category: "Plate", src: "/machines/drax-pure-plate-shoulder-press.jpg" },
+    { name: "Welliv Pro Shoulder press", category: "Pin", src: "/machines/drax-welliv-pro-shoulder-press.jpg" },
+  ],
+  "체스트 프레스|Drax": [
+    { name: "Vector Converging Chest Press", category: "Pin", src: "/machines/drax-vector-converging-chest-press.jpg" },
+    { name: "Pure Plate Super Horizontal Bench Press", category: "Plate", src: "/machines/drax-pure-plate-super-horizontal-bench-press.jpg" },
+    { name: "Pure Plate Chest press", category: "Plate", src: "/machines/drax-pure-plate-chest-press.jpg" },
+    { name: "Pure Plate Leverage Chest Press", category: "Plate", src: "/machines/drax-pure-plate-leverage-chest-press.jpg" },
+    { name: "Welliv Pro Chest press", category: "Pin", src: "/machines/drax-welliv-pro-chest-press.jpg" },
+  ],
+  "인클라인 프레스|Drax": [
+    { name: "Vector Converging Incline Chest Press", category: "Pin", src: "/machines/drax-vector-converging-incline-chest-press.jpg" },
+    { name: "Pure Plate Incline Chest Press", category: "Plate", src: "/machines/drax-pure-plate-incline-chest-press.jpg" },
+    { name: "Welliv Pro Incline Chest Press", category: "Pin", src: "/machines/drax-welliv-pro-incline-chest-press.jpg" },
+  ],
+  "힙 쓰러스트 머신|Drax": [
+    { name: "Vector Hip Thrust Machine", category: "Pin", src: "/machines/drax-vector-hip-thrust-machine.jpg" },
+    { name: "Pure Plate Standing Hip Thrust", category: "Plate", src: "/machines/drax-pure-plate-standing-hip-thrust.jpg" },
+    { name: "Pure plate Hip Thrust", category: "Plate", src: "/machines/drax-pure-plate-hip-thrust.jpg" },
+  ],
+  "레터럴 레이즈|Drax": [
+    { name: "Vector Standing Lateral Raise", category: "Pin", src: "/machines/drax-vector-standing-lateral-raise.jpg" },
+    { name: "Vector Seated Lateral Raise", category: "Pin", src: "/machines/drax-vector-seated-lateral-raise.jpg" },
+    { name: "Pure Plate Bent Over Lateral Raise", category: "Plate", src: "/machines/drax-pure-plate-bent-over-lateral-raise.jpg" },
+    { name: "Pure plate Lateral Raise", category: "Plate", src: "/machines/drax-pure-plate-lateral-raise.jpg" },
+  ],
+  "바이셉 컬|Drax": [
+    { name: "Vector ISO Biceps Curl", category: "Pin", src: "/machines/drax-vector-iso-biceps-curl.jpg" },
+    { name: "Welliv Pro Arm curl", category: "Pin", src: "/machines/drax-welliv-pro-arm-curl.jpg" },
+  ],
+  "트라이셉스 익스텐션|Drax": [
+    { name: "Vector ISO Triceps Extension", category: "Pin", src: "/machines/drax-vector-iso-triceps-extension.jpg" },
+  ],
+  "T바 로우|Drax": [
+    { name: "Pure Plate T-Bar Row", category: "Plate", src: "/machines/drax-pure-plate-t-bar-row.jpg" },
+  ],
+  "레그 컬|Drax": [
+    { name: "Pure Plate Kneeling Leg Curl", category: "Plate", src: "/machines/drax-pure-plate-kneeling-leg-curl.jpg" },
+    { name: "Welliv Pro Seated Leg curl", category: "Pin", src: "/machines/drax-welliv-pro-seated-leg-curl.jpg" },
+    { name: "Welliv Pro Lying Leg curl", category: "Pin", src: "/machines/drax-welliv-pro-lying-leg-curl.jpg" },
+  ],
+  "힙 어브덕션|Drax": [
+    { name: "Pure Plate Standing Abductor", category: "Plate", src: "/machines/drax-pure-plate-standing-abductor.jpg" },
+    { name: "Pure Plate Link Abductor", category: "Plate", src: "/machines/drax-pure-plate-link-abductor.jpg" },
+    { name: "Welliv Pro Hip Abduction", category: "Pin", src: "/machines/drax-welliv-pro-hip-abduction.jpg" },
+  ],
+  "하이 로우|Drax": [
+    { name: "Pure plate High Row", category: "Plate", src: "/machines/drax-pure-plate-high-row.jpg" },
+  ],
+  "로우 로우|Drax": [
+    { name: "Pure plate Low Row", category: "Plate", src: "/machines/drax-pure-plate-low-row.jpg" },
+  ],
+  "렛풀다운|Drax": [
+    { name: "Pure plate Rotary Pulldown", category: "Plate", src: "/machines/drax-pure-plate-rotary-pulldown.jpg" },
+    { name: "Welliv Pro Latpull down", category: "Pin", src: "/machines/drax-welliv-pro-latpull-down.jpg" },
+  ],
+  "핵 스쿼트|Drax": [
+    { name: "Pure plate Hack squat", category: "Plate", src: "/machines/drax-pure-plate-hack-squat.jpg" },
+    { name: "Pure Plate Hack Press", category: "Plate", src: "/machines/drax-pure-plate-hack-press.jpg" },
+  ],
+  "스쿼트 머신|Drax": [
+    { name: "Pure plate V-squat", category: "Plate", src: "/machines/drax-pure-plate-v-squat.jpg" },
+  ],
+  "레그 프레스|Drax": [
+    { name: "Pure plate Power leg press", category: "Plate", src: "/machines/drax-pure-plate-power-leg-press.jpg" },
+    { name: "Welliv Pro Seated leg press", category: "Pin", src: "/machines/drax-welliv-pro-seated-leg-press.jpg" },
+  ],
+  "트라이셉스 딥 머신|Drax": [
+    { name: "Welliv Pro Seated Dip", category: "Pin", src: "/machines/drax-welliv-pro-seated-dip.jpg" },
+  ],
+  "시티드 로우|Drax": [
+    { name: "Welliv Pro Seated row", category: "Pin", src: "/machines/drax-welliv-pro-seated-row.jpg" },
+  ],
+  "레그 익스텐션|Drax": [
+    { name: "Welliv Pro Leg extension", category: "Pin", src: "/machines/drax-welliv-pro-leg-extension.jpg" },
+  ],
+  "힙 어덕션|Drax": [
+    { name: "Welliv Pro Hip Adduction", category: "Pin", src: "/machines/drax-welliv-pro-hip-adduction.jpg" },
+  ],
+  "어브도미널 크런치 머신|Drax": [
+    { name: "Welliv Pro Abdominal crunch", category: "Pin", src: "/machines/drax-welliv-pro-abdominal-crunch.jpg" },
+  ],
+  "백 익스텐션 머신|Drax": [
+    { name: "Welliv Pro Back extension", category: "Pin", src: "/machines/drax-welliv-pro-back-extension.jpg" },
+  ],
+  "토르소 로테이션 머신|Drax": [
+    { name: "Welliv Pro Rotary torso", category: "Pin", src: "/machines/drax-welliv-pro-rotary-torso.jpg" },
+  ],
+  "렛풀다운|TKO": [
+    { name: "Lat Pulldown / Mid Row", category: "Pin", src: "/machines/tko-lat-pulldown-mid-row.jpg" },
+    { name: "Lat Pulldown / Vertical Row", category: "Pin", src: "/machines/tko-lat-pulldown-vertical-row.jpg" },
+  ],
+  "시티드 로우|TKO": [
+    { name: "Lat Pulldown / Mid Row", category: "Pin", src: "/machines/tko-lat-pulldown-mid-row.jpg" },
+    { name: "Lat Pulldown / Vertical Row", category: "Pin", src: "/machines/tko-lat-pulldown-vertical-row.jpg" },
+  ],
+  "체스트 프레스|TKO": [
+    { name: "Converging Chest Press", category: "Pin", src: "/machines/tko-converging-chest-press.jpg" },
+  ],
+  "레그 컬|TKO": [
+    { name: "Seated Leg Curl", category: "Pin", src: "/machines/tko-seated-leg-curl.jpg" },
+  ],
+  "레그 프레스|TKO": [
+    { name: "Leg Press", category: "Pin", src: "/machines/tko-leg-press.jpg" },
+  ],
+  "트라이셉스 익스텐션|TKO": [
+    { name: "Tricep Press Down", category: "Pin", src: "/machines/tko-tricep-press-down.jpg" },
+    { name: "Bicep Curl / Tricep Extension", category: "Pin", src: "/machines/tko-bicep-curl-tricep-extension.jpg" },
+  ],
+  "바이셉 컬|TKO": [
+    { name: "Bicep Curl", category: "Pin", src: "/machines/tko-bicep-curl.jpg" },
+    { name: "Bicep Curl / Tricep Extension", category: "Pin", src: "/machines/tko-bicep-curl-tricep-extension.jpg" },
+  ],
+  "어시스티드 풀업/딥|TKO": [
+    { name: "Weight Assisted Chin/Dip", category: "Pin", src: "/machines/tko-weight-assisted-chin-dip.jpg" },
+  ],
+  "스쿼트 머신|TKO": [
+    { name: "Squat Machine", category: "Plate", src: "/machines/tko-squat-machine.jpg" },
+    { name: "Squat Press", category: "Plate", src: "/machines/tko-squat-press.jpg" },
+  ],
+  "인클라인 프레스|Gymleco": [
+    { name: "020 Lateral Incline Bench Press", category: "Plate", src: "/machines/gymleco-020-lateral-incline-bench-press.jpg" },
+  ],
+  "펙덱 플라이|Gymleco": [
+    { name: "335 Rear Deltoid/Pec Deck", category: "Pin", src: "/machines/gymleco-335-rear-deltoid-pec-deck.jpg" },
+    { name: "326 Standing Pec Fly", category: "Pin", src: "/machines/gymleco-326-standing-pec-fly.jpg" },
+    { name: "323 Seated Pec Deck", category: "Pin", src: "/machines/gymleco-323-seated-pec-deck.jpg" },
+  ],
+  "리어 델트 머신|Gymleco": [
+    { name: "335 Rear Deltoid/Pec Deck", category: "Pin", src: "/machines/gymleco-335-rear-deltoid-pec-deck.jpg" },
+  ],
+  "숄더 프레스|Gymleco": [
+    { name: "030 Shoulder Press", category: "Plate", src: "/machines/gymleco-030-shoulder-press.jpg" },
+    { name: "038 Viking Press", category: "Plate", src: "/machines/gymleco-038-viking-press.jpg" },
+  ],
+  "레그 익스텐션|Gymleco": [
+    { name: "040 Leg Extension", category: "Plate", src: "/machines/gymleco-040-leg-extension.jpg" },
+  ],
+  "백 익스텐션 머신|Gymleco": [
+    { name: "365A Lumbar/Abdominal", category: "Pin", src: "/machines/gymleco-365a-lumbar-abdominal.jpg" },
+  ],
+  "어브도미널 크런치 머신|Gymleco": [
+    { name: "365A Lumbar/Abdominal", category: "Pin", src: "/machines/gymleco-365a-lumbar-abdominal.jpg" },
+  ],
+  "로우 로우|Gymleco": [
+    { name: "312 Iso Lateral Low Row", category: "Pin", src: "/machines/gymleco-312-iso-lateral-low-row.jpg" },
+  ],
+  "풀오버 머신|Gymleco": [
+    { name: "324 Pullover", category: "Pin", src: "/machines/gymleco-324-pullover.jpg" },
+  ],
+  "레그 프레스|Gymleco": [
+    { name: "243 Leg Press 45°", category: "Plate", src: "/machines/gymleco-243-leg-press-45.jpg" },
+  ],
+  "레그 컬|Gymleco": [
+    { name: "342 Lying Leg Curl", category: "Pin", src: "/machines/gymleco-342-lying-leg-curl.jpg" },
+  ],
+  "힙 어덕션|Atlantis": [
+    { name: "Adductor / Abductor Combo (C329)", category: "Pin", src: "/machines/atlantis-adductor-abductor-combo-c329.jpg" },
+  ],
+  "레터럴 레이즈|Atlantis": [
+    { name: "Standing Lateral Raise (E252)", category: "Pin", src: "/machines/atlantis-standing-lateral-raise-e252.jpg" },
+  ],
+  "스탠딩 카프 레이즈|Atlantis": [
+    { name: "Standing Calf Raise (M118)", category: "Pin", src: "/machines/atlantis-standing-calf-raise-m118.jpg" },
+  ],
+  "스쿼트 머신|Atlantis": [
+    { name: "Pendulum Squat Pro (PW212)", category: "Plate", src: "/machines/atlantis-pendulum-squat-pro-pw212.jpg" },
+  ],
+  "스쿼트 머신|Gym80": [
+    { name: "Pure Kraft Squat Machine (4038N)", category: "Plate", src: "/machines/gym80-pure-kraft-squat-machine-4038n.jpg" },
+  ],
+  "스탠딩 카프 레이즈|Precor": [
+    { name: "Standing Calf Raise (RSL0653)", category: "Pin", src: "/machines/precor-standing-calf-raise-rsl0653.jpg" },
+  ],
+  "스쿼트 머신|Prime": [
+    { name: "Plate Loaded Pendulum Squat (XP-139)", category: "Plate", src: "/machines/prime-plate-loaded-pendulum-squat-xp-139.jpg" },
+  ],
 };

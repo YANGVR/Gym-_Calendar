@@ -54,6 +54,19 @@ const BRAND_LOGOS: Partial<Record<Brand, string>> = {
   Newtech: "/brands/newtech.png",
   Lexco: "/brands/lexco.png",
   "Body-Solid": "/brands/body-solid.png",
+  "Arsenal Strength": "/brands/arsenal-strength.png",
+  "True Fitness": "/brands/true-fitness.png",
+  "Booty Builder": "/brands/booty-builder.png",
+  "Rogers Athletic": "/brands/rogers-athletic.png",
+  DHZ: "/brands/dhz.png",
+  Paramount: "/brands/paramount.png",
+  Watson: "/brands/watson.png",
+  Keiser: "/brands/keiser.png",
+  Freemotion: "/brands/freemotion.png",
+  Impulse: "/brands/impulse.png",
+  Drax: "/brands/drax.png",
+  TKO: "/brands/tko.png",
+  Gymleco: "/brands/gymleco.png",
 };
 
 export function brandLogo(brand: string): string | undefined {

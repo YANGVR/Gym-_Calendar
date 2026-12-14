@@ -92,6 +92,9 @@ export const MODELS: Record<string, MachineModel[]> = {
   "체스트 프레스|Technogym": [
     { name: "Selection Chest Press", category: "Pin", src: "/machines/chest-press-technogym.png" },
   ],
+  "디클라인 프레스|Paramount": [
+    { name: "FW-8700 Total Chest", category: "Plate", src: "/machines/paramount-fw-8700-total-chest.jpg" },
+  ],
   "디클라인 프레스|Hammer Strength": [
     { name: "Plate-Loaded Iso-Lateral Decline Press", category: "Plate", src: "/machines/decline-press-hammer-strength-plate.jpg" },
     { name: "MTS Iso-Lateral Decline Press", category: "Pin", src: "/machines/decline-press-hammer-strength-mts.jpg" },
@@ -263,6 +266,9 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "T바 로우|Prime": [
     { name: "Plate-Loaded T-Bar Row", category: "Plate" },
+  ],
+  "스미스 머신 벤치 프레스|Star Trac": [
+    { name: "Smith Machine", category: "Plate", src: "/machines/star-trac-smith-machine.jpg" },
   ],
   "스미스 머신 벤치 프레스|Hammer Strength": [
     { name: "Hammer Strength Smith Machine", category: "Plate", src: "/machines/chest-hammer-strength-smith-machine.jpg" },
@@ -1759,9 +1765,11 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "체스트 프레스|Paramount": [
     { name: "FS-54 Multi-Press", category: "Pin", src: "/machines/paramount-fs-54-multi-press.jpg" },
+    { name: "FW-8700 Total Chest", category: "Plate", src: "/machines/paramount-fw-8700-total-chest.jpg" },
   ],
   "인클라인 프레스|Paramount": [
     { name: "FS-54 Multi-Press", category: "Pin", src: "/machines/paramount-fs-54-multi-press.jpg" },
+    { name: "FW-8700 Total Chest", category: "Plate", src: "/machines/paramount-fw-8700-total-chest.jpg" },
   ],
   "숄더 프레스|Paramount": [
     { name: "FS-54 Multi-Press", category: "Pin", src: "/machines/paramount-fs-54-multi-press.jpg" },

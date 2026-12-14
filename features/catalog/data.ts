@@ -110,7 +110,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "디클라인 프레스",
-      brands: ["Hammer Strength", "Life Fitness", "Gym80", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Newtech", "Lexco", "Watson", "Impulse"],
+      brands: ["Hammer Strength", "Life Fitness", "Gym80", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Newtech", "Paramount", "Lexco", "Watson", "Impulse"],
       steps: [
         "시트에 등을 붙이고 손잡이가 아랫가슴 높이에 오게 합니다.",
         "대각선 아래쪽으로 팔을 밀어냅니다.",
@@ -128,7 +128,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "스미스 머신 벤치 프레스",
-      brands: ["Hammer Strength", "Life Fitness", "Cybex", "Gym80", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Newtech", "Paramount", "Lexco"],
+      brands: ["Hammer Strength", "Life Fitness", "Cybex", "Gym80", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Star Trac", "Newtech", "Paramount", "Lexco"],
       steps: [
         "벤치를 바 아래에 놓고 눈이 바 바로 아래 오도록 누운 뒤 어깨너비보다 넓게 바를 잡고 바를 돌려 랙에서 풉니다.",
         "어깨를 뒤로 모아 가슴을 편 채 바를 가슴 중간 위로 곧게 밀어 올립니다.",

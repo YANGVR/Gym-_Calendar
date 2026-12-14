@@ -19,7 +19,6 @@ import {
 } from "@/components/ui/dialog";
 import { InputGroupButton } from "@/components/ui/input-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { useBaseWeight } from "@/features/base-weight";
 import {
   KINDS,
   PARTS,
@@ -38,7 +37,6 @@ import {
   pickerExercisesOf,
   pickerExerciseOf,
   pickerLabel,
-  machineExerciseOf,
   smithVariants,
   sideVariants,
   type Equipment,
@@ -84,6 +82,8 @@ import {
   recordHref,
   type RecordSelection,
 } from "../record-link";
+
+import { useMachineBase } from "../use-machine-base";
 
 export function RecordScreen() {
   const today = useToday();
@@ -511,10 +511,8 @@ function WorkoutPanel({
 }) {
   const [log, updateLog] = useWorkoutLog();
   const [unit, setUnit] = useWeightUnit(selected);
-  const [baseKg, setBaseKg] = useBaseWeight({
-    ...selected,
-    exercise: machineExerciseOf(selected.exercise),
-  });
+  const { baseOf, isEntered, setBase } = useMachineBase();
+  const baseKg = baseOf(selected);
   const isPlate =
     !isEquipment(selected.brand) &&
     modelsOf(selected.exercise, selected.brand).find(
@@ -737,9 +735,12 @@ function WorkoutPanel({
                   ? null
                   : fromDisplayWeight(value, unit);
               }}
-              onCommit={setBaseKg}
+              onCommit={(kg) => setBase(selected, kg)}
             />
           </div>
+          {baseKg !== null && !isEntered(selected) && (
+            <span className="text-xs text-muted-foreground">공개 제원값</span>
+          )}
         </div>
       )}
 
@@ -793,8 +794,8 @@ function WorkoutPanel({
       </ul>
 
       <TotalVolume
-        currentKg={totalVolumeKg(rows)}
-        previousKg={previous ? totalVolumeKg(previous.sets) : null}
+        currentKg={totalVolumeKg(rows, baseKg ?? 0)}
+        previousKg={previous ? totalVolumeKg(previous.sets, baseKg ?? 0) : null}
         unit={unit}
       />
 
@@ -898,7 +899,7 @@ function SetRow({
   onRemove: () => void;
 }) {
   const diff =
-    !set.warmup && isRecorded(set) ? compareSet(set, previousSet) : null;
+    !set.warmup && isRecorded(set) ? compareSet(set, previousSet, baseKg ?? 0) : null;
   const blank = set.weightKg === null && set.reps === null;
 
   return (

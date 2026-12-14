@@ -13,12 +13,15 @@ import { recordedSets, sessionsOf, setLabel, setNumbers, useWorkoutLog, workingS
 import { formatDateLabel } from "@/lib/date";
 import { useHydrated } from "@/lib/persisted-store";
 
+import { useMachineBase } from "../use-machine-base";
+
 const comboKey = (c: { exercise: string; brand: string; model: string }) => `${c.exercise}|${c.brand}|${c.model}`;
 
 export function ChartScreen() {
   const hydrated = useHydrated();
   const [log] = useWorkoutLog();
   const unitOf = useUnitOf();
+  const { baseOf } = useMachineBase();
   const [pickedPart, setPickedPart] = useState<string | null>(null);
   const [pickedBrand, setPickedBrand] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
@@ -60,14 +63,15 @@ export function ChartScreen() {
   const exercises = inPart.filter((c) => c.brand === brand);
   const combo = exercises.find((c) => comboKey(c) === picked) ?? exercises[0];
   const unit = unitOf(combo);
-  const sessions = sessionsOf(log, combo);
+  const baseKg = baseOf(combo) ?? 0;
+  const sessions = sessionsOf(log, combo).map((workout) => ({ ...workout, baseKg }));
   const data = view === "total" ? buildTotalChartData(sessions, unit) : buildChartData(sessions, unit);
   const recent = sessions.slice(-data.dates.length);
   const selectedIndex = Math.min(chosenIndex ?? recent.length - 1, recent.length - 1);
   const session = recent[selectedIndex];
   const sets = recordedSets(session);
   const numbers = setNumbers(sets);
-  const total = workingSets(session).reduce((sum, set) => sum + toDisplayVolume(set.weightKg * set.reps, unit), 0);
+  const total = workingSets(session).reduce((sum, set) => sum + toDisplayVolume((baseKg + set.weightKg) * set.reps, unit), 0);
 
   return (
     <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-7">

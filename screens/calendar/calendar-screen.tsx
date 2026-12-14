@@ -30,6 +30,8 @@ import { formatDateLabel, monthCells, parseISODate } from "@/lib/date";
 import { useToday } from "@/lib/use-today";
 import { cn } from "@/lib/utils";
 
+import { useMachineBase } from "../use-machine-base";
+
 const WEEKDAYS = [...("일월화수목금토")];
 
 // 하루 합계는 단위가 다른 운동을 함께 더하므로 저장 단위인 kg로 보여 준다.
@@ -51,6 +53,7 @@ const PART_BACKGROUND: Record<string, string> = {
 export function CalendarScreen() {
   const today = useToday();
   const [log] = useWorkoutLog();
+  const { baseOf } = useMachineBase();
   const [month, setMonth] = useState<{ year: number; month: number } | null>(null);
   const [selected, setSelected] = useState<string | null | undefined>(undefined);
   const [editing, setEditing] = useState<string | null>(null);
@@ -102,7 +105,7 @@ export function CalendarScreen() {
                   hasRecord={recordedDates.has(iso)}
                   // 그날 기록이 있는 부위를 가슴, 등, 어깨, 하체, 팔, 복근 순서로 한 번씩만 보여 준다.
                   parts={PARTS.filter((part) => workoutsOn(log, iso).some((workout) => workout.part === part))}
-                  totalKg={dayVolumeKg(log, iso)}
+                  totalKg={dayVolumeKg(log, iso, baseOf)}
                   onSelect={() => {
                     setSelected(iso);
                     setEditing(null);
@@ -198,6 +201,7 @@ function DayRecords({
   const today = useToday();
   const [log, updateLog] = useWorkoutLog();
   const unitOf = useUnitOf();
+  const { baseOf } = useMachineBase();
 
   if (!date) {
     return (
@@ -210,7 +214,7 @@ function DayRecords({
   }
 
   const workouts = workoutsOn(log, date);
-  const totalKg = dayVolumeKg(log, date);
+  const totalKg = dayVolumeKg(log, date, baseOf);
   return (
     <section className="flex flex-col gap-3" aria-label="선택한 날의 기록">
       <h3 className="flex items-baseline justify-between gap-2 text-sm font-semibold">

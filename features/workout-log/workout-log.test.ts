@@ -226,3 +226,12 @@ describe("하루 총 운동량", () => {
     expect(dayVolumeKg(log, "2026-10-01")).toBe(0);
   });
 });
+
+it("머신 기본 무게를 총 운동량과 세트 비교에 더한다", () => {
+  const sets = [
+    { weightKg: 40, reps: 10 },
+    { weightKg: 40, reps: 10, warmup: true },
+  ];
+  expect(totalVolumeKg(sets, 10)).toBe(500);
+  expect(compareSet({ weightKg: 40, reps: 10 }, { weightKg: 40, reps: 8 }, 10)).toEqual({ volumeDiffKg: 100 });
+});

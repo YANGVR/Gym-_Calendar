@@ -5,6 +5,8 @@ export const CHART_SESSION_COUNT = 5;
 /** 차트가 필요로 하는 운동일의 모양. 기록 모듈의 Workout이 그대로 들어맞는다. */
 export type ChartSession = {
   date: string;
+  /** 머신 기본 무게(kg). 세트 무게에 더해 운동량을 계산한다. */
+  baseKg?: number;
   sets: { weightKg: number | null; reps: number | null; warmup?: boolean }[];
 };
 const AXIS_STEP = 100;
@@ -23,7 +25,7 @@ export type ChartData = {
 function sessionVolumes(sessions: ChartSession[], unit: WeightUnit): number[][] {
   return sessions.map((session) =>
     session.sets.flatMap((set) =>
-      set.warmup || set.weightKg === null || set.reps === null ? [] : [toDisplayVolume(set.weightKg * set.reps, unit)]
+      set.warmup || set.weightKg === null || set.reps === null ? [] : [toDisplayVolume(((session.baseKg ?? 0) + set.weightKg) * set.reps, unit)]
     )
   );
 }

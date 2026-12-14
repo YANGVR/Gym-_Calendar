@@ -157,21 +157,22 @@ export function previousSession(
 }
 
 /** 지난번 같은 번호의 세트와 운동량(무게 × 횟수)의 차이. 비교할 세트가 없으면 null. */
-export function compareSet(current: RecordedSet, previous: RecordedSet | undefined) {
+export function compareSet(current: RecordedSet, previous: RecordedSet | undefined, baseKg = 0) {
   if (!previous) return null;
-  const diff = current.weightKg * current.reps - previous.weightKg * previous.reps;
+  const diff = (baseKg + current.weightKg) * current.reps - (baseKg + previous.weightKg) * previous.reps;
   return { volumeDiffKg: Math.round(diff * 100) / 100 };
 }
 
-/** 본 세트의 운동량(무게 × 횟수)을 더한 값. 무게와 횟수가 모두 있는 세트만 세고 워밍업은 뺀다. */
-export function totalVolumeKg(sets: WorkoutSet[]): number {
-  const total = sets.filter(isRecorded).filter((set) => !set.warmup).reduce((sum, set) => sum + set.weightKg * set.reps, 0);
+/** 본 세트의 운동량((머신 기본 무게 + 무게) × 횟수)을 더한 값. 무게와 횟수가 모두 있는 세트만 세고 워밍업은 뺀다. */
+export function totalVolumeKg(sets: WorkoutSet[], baseKg = 0): number {
+  const total = sets.filter(isRecorded).filter((set) => !set.warmup).reduce((sum, set) => sum + (baseKg + set.weightKg) * set.reps, 0);
   return Math.round(total * 100) / 100;
 }
 
 /** 그날 한 모든 운동의 총 운동량(본 세트의 무게 × 횟수)을 더한 값. */
-export function dayVolumeKg(log: Workout[], date: string): number {
-  return totalVolumeKg(workoutsOn(log, date).flatMap((workout) => workout.sets));
+export function dayVolumeKg(log: Workout[], date: string, baseOf: (workout: Workout) => number | null = () => 0): number {
+  const total = workoutsOn(log, date).reduce((sum, workout) => sum + totalVolumeKg(workout.sets, baseOf(workout) ?? 0), 0);
+  return Math.round(total * 100) / 100;
 }
 
 /** 값이 하나라도 기록된 운동만, 그날의 목록으로 돌려준다. */

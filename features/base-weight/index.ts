@@ -1,1 +1,1 @@
-export { useBaseWeight } from "./use-base-weight";
+export { useBaseWeights } from "./use-base-weight";

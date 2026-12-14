@@ -27,6 +27,9 @@ import {
   freeWeightExercises,
 } from "./index";
 
+import { MODELS } from "./models";
+import { BASE_WEIGHTS } from "./base-weights";
+
 describe("머신 목록", () => {
   it("여섯 부위마다 머신 종목이 1개 이상 있다", () => {
     expect(PARTS).toEqual(["가슴", "등", "어깨", "하체", "팔", "복근"]);
@@ -255,4 +258,13 @@ describe("스미스 머신", () => {
   it("스미스 머신이 아닌 종목은 동작을 고르지 않는다", () => {
     expect(smithVariants("레그 컬")).toBeNull();
   });
+});
+
+it("공식 기본 무게는 플레이트 모델에만 붙는다", () => {
+  const plates = new Set(
+    Object.entries(MODELS).flatMap(([key, models]) =>
+      models.filter((model) => model.category === "Plate").map((model) => `${key.split("|")[1]}|${model.name}`),
+    ),
+  );
+  expect(Object.keys(BASE_WEIGHTS).filter((key) => !plates.has(key))).toEqual([]);
 });

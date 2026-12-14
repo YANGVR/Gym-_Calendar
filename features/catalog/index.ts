@@ -22,5 +22,6 @@ export {
   type MachineCategory,
   type MachineModel,
 } from "./data";
+export { officialBaseKg } from "./base-weights";
 export { EQUIPMENT, equipmentOf, freeWeightExercises, isEquipment, type Equipment } from "./free-weight";
 export { machineExerciseOf, pickerExerciseOf, pickerLabel, smithVariants } from "./smith";

@@ -10,6 +10,8 @@ import {
   setNumbers,
   workingSets,
   previousSession,
+  matchPreviousSets,
+  bestSession,
   removeSet,
   removeWorkout,
   saveSets,
@@ -208,21 +210,21 @@ describe("워밍업 세트", () => {
     expect(setNumbers([warmup, working, working])).toEqual([null, 1, 2]);
   });
 
-  it("본 세트 비교와 총 운동량에서 빠진다", () => {
+  it("본 세트에서는 빠지고 총 운동량에는 들어간다", () => {
     const log = saveSets([], target, [warmup, working]);
 
     expect(workingSets(log[0])).toEqual([working]);
-    expect(totalVolumeKg(log[0].sets)).toBe(500);
+    expect(totalVolumeKg(log[0].sets)).toBe(800);
   });
 });
 
 describe("하루 총 운동량", () => {
-  it("그날 모든 운동의 본 세트를 더하고 워밍업과 다른 날은 뺀다", () => {
+  it("그날 모든 운동의 세트를 워밍업까지 더하고 다른 날은 뺀다", () => {
     const first = saveSets([], target, [{ weightKg: 20, reps: 15, warmup: true }, { weightKg: 50, reps: 10 }]);
     const second = saveSets(first, { ...target, brand: "Cybex" }, [{ weightKg: 40, reps: 5 }]);
     const log = saveSets(second, { ...target, date: "2026-10-26" }, [{ weightKg: 100, reps: 1 }]);
 
-    expect(dayVolumeKg(log, target.date)).toBe(700);
+    expect(dayVolumeKg(log, target.date)).toBe(1000);
     expect(dayVolumeKg(log, "2026-10-01")).toBe(0);
   });
 });
@@ -232,6 +234,41 @@ it("머신 기본 무게를 총 운동량과 세트 비교에 더한다", () => 
     { weightKg: 40, reps: 10 },
     { weightKg: 40, reps: 10, warmup: true },
   ];
-  expect(totalVolumeKg(sets, 10)).toBe(500);
+  expect(totalVolumeKg(sets, 10)).toBe(1000);
   expect(compareSet({ weightKg: 40, reps: 10 }, { weightKg: 40, reps: 8 }, 10)).toEqual({ volumeDiffKg: 100 });
+});
+
+describe("matchPreviousSets", () => {
+  it("본 세트는 번호끼리, 워밍업은 순서끼리 짝짓는다", () => {
+    const previous = {
+      id: "a", date: "2026-12-09", part: "하체", exercise: "스쿼트", brand: "Barbell", model: "",
+      sets: [{ weightKg: 10, reps: 10, warmup: true }, { weightKg: 40, reps: 8 }],
+    };
+    const sets = [{ weightKg: 20, reps: 10, warmup: true }, { weightKg: 45, reps: 8 }, { weightKg: 50, reps: 5 }];
+    expect(matchPreviousSets(sets, previous)).toEqual([previous.sets[0], previous.sets[1], undefined]);
+  });
+});
+
+describe("bestSession", () => {
+  it("앞선 날 중 총 운동량이 가장 큰 기록을 고른다", () => {
+    const session = (date: string, reps: number) => ({
+      id: date, date, part: "하체", exercise: "스쿼트", brand: "Barbell", model: "",
+      sets: [{ weightKg: 100, reps }],
+    });
+    const log = [session("2026-12-01", 10), session("2026-12-05", 5), session("2026-12-09", 20)];
+    expect(bestSession(log, log[0], "2026-12-09")?.date).toBe("2026-12-01");
+    expect(bestSession(log, log[0], "2026-12-01")).toBeUndefined();
+  });
+});
+
+describe("어시스티드 운동량", () => {
+  it("몸무게에서 보조 무게를 빼서 계산한다", () => {
+    expect(totalVolumeKg([{ weightKg: 30, reps: 10, bodyKg: 75 }])).toBe(450);
+  });
+
+  it("세트를 더하면 몸무게를 이어받는다", () => {
+    const key = { ...target, exercise: "어시스티드 풀업/딥" };
+    const log = addSet(saveSets([], key, [{ weightKg: 30, reps: 10, bodyKg: 75 }]), key);
+    expect(log[0].sets[1]).toEqual({ weightKg: null, reps: null, bodyKg: 75 });
+  });
 });

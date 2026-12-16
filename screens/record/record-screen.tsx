@@ -42,17 +42,22 @@ import {
   type Equipment,
   type ExerciseKind,
   type MachineCategory,
+  isAssisted,
 } from "@/features/catalog";
 import {
   formatWeight,
   fromDisplayWeight,
-  toDisplayVolume,
   useWeightUnit,
   type WeightUnit,
 } from "@/features/weight-unit";
 import {
   appendSet,
+  bestSession,
+  bodyKgOf,
+  latestBodyKg,
+  withBodyKg,
   compareSet,
+  matchPreviousSets,
   clearDraft,
   findWorkout,
   getDraft,
@@ -74,6 +79,7 @@ import {
   type WorkoutSet,
 } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
+import { loadKg } from "@/lib/load";
 import { useToday } from "@/lib/use-today";
 import { cn } from "@/lib/utils";
 
@@ -84,6 +90,7 @@ import {
 } from "../record-link";
 
 import { useMachineBase } from "../use-machine-base";
+import { formatVolume, VolumeComparison, VolumeDiff } from "../volume-diff";
 
 export function RecordScreen() {
   const today = useToday();
@@ -529,9 +536,6 @@ function WorkoutPanel({
   const workout = findWorkout(log, target);
   const previous = previousSession(log, selected, date);
   const previousSets = previous ? workingSets(previous) : [];
-  const previousWarmups = previous
-    ? recordedSets(previous).filter((set) => set.warmup)
-    : [];
   // 입력 중인 세트는 저장 버튼을 눌러야 기록에 반영한다. 다른 화면에 갔다 와도 이어 쓰도록 임시로 보관해 둔다.
   const [rows, setRows] = useState<WorkoutSet[]>(
     () =>
@@ -540,8 +544,14 @@ function WorkoutPanel({
         ? workout.sets
         : [{ weightKg: null, reps: null }]),
   );
+  // 어시스티드 머신은 세트마다 몸무게를 함께 저장해, 나중에 몸무게가 바뀌어도 지난 운동량이 그대로다.
+  // 아직 기록이 없는 날은 마지막으로 적은 몸무게를 미리 넣는다.
+  const assisted = isAssisted(selected.exercise);
+  const bodyKg = assisted ? (bodyKgOf(rows) ?? (workout ? undefined : latestBodyKg(log, date))) : undefined;
+  const sets = bodyKg === undefined ? rows : withBodyKg(rows, bodyKg);
+  // 몸무게만 미리 채워진 빈 화면은 바뀐 것이 아니다.
   const dirty =
-    JSON.stringify(withoutBlankSets(rows)) !==
+    JSON.stringify(withoutBlankSets(sets)) !==
     JSON.stringify(workout?.sets ?? []);
   const { date: draftDate, exercise: draftExercise, brand: draftBrand, model: draftModel } = target;
   useEffect(() => {
@@ -555,7 +565,9 @@ function WorkoutPanel({
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
-  const numbers = setNumbers(rows);
+  const numbers = setNumbers(sets);
+  const previousByRow = matchPreviousSets(sets, previous);
+  const best = bestSession(log, selected, date, baseKg ?? 0);
   const video = hasVideo(selected.exercise, selected.brand);
   // 같은 머신으로 하는 다른 동작(안쪽·바깥쪽, 스미스 머신의 각 동작)을 이 화면에서 바꿔 고른다.
   const variants = isEquipment(selected.brand)
@@ -717,6 +729,33 @@ function WorkoutPanel({
         </Card>
       )}
 
+      {assisted && (
+        <div className="flex items-center gap-3">
+          <span className="shrink-0 text-sm font-medium">몸무게</span>
+          <div className="w-44">
+            <NumberField
+              label="몸무게"
+              value={bodyKg ?? null}
+              suffix={unit}
+              inputMode="decimal"
+              placeholder="입력"
+              resetKey={unit}
+              toText={(value) => (value === null ? "" : formatWeight(value, unit))}
+              fromText={(text) => {
+                const value = Number(text.trim().replace(",", "."));
+                return text.trim() === "" || Number.isNaN(value) || value <= 0
+                  ? null
+                  : fromDisplayWeight(value, unit);
+              }}
+              onCommit={(kg) => setRows((current) => withBodyKg(current, kg))}
+            />
+          </div>
+          <span className="text-xs text-muted-foreground">
+            {bodyKg === undefined ? "적으면 보조 무게를 빼요" : "세트 무게를 여기서 빼요"}
+          </span>
+        </div>
+      )}
+
       {isPlate && (
         <div className="flex items-center gap-3">
           <span className="shrink-0 text-sm font-medium">기본 머신 무게</span>
@@ -763,18 +802,12 @@ function WorkoutPanel({
       </Button>
 
       <ul className="flex flex-col gap-3">
-        {rows.map((set, index) => (
+        {sets.map((set, index) => (
           <SetRow
             key={index}
             label={setLabel(numbers[index])}
             set={set}
-            previousSet={
-              numbers[index] === null
-                ? previousWarmups[
-                    numbers.slice(0, index).filter((n) => n === null).length
-                  ]
-                : previousSets[numbers[index] - 1]
-            }
+            previousSet={previousByRow[index]}
             unit={unit}
             baseKg={baseKg}
             onToggleUnit={() => setUnit(unit === "kg" ? "lb" : "kg")}
@@ -794,8 +827,9 @@ function WorkoutPanel({
       </ul>
 
       <TotalVolume
-        currentKg={totalVolumeKg(rows, baseKg ?? 0)}
-        previousKg={previous ? totalVolumeKg(previous.sets, baseKg ?? 0) : null}
+        currentKg={totalVolumeKg(sets, baseKg ?? 0)}
+        previous={previous && { date: previous.date, kg: totalVolumeKg(previous.sets, baseKg ?? 0) }}
+        best={best && { date: best.date, kg: totalVolumeKg(best.sets, baseKg ?? 0) }}
         unit={unit}
       />
 
@@ -811,8 +845,8 @@ function WorkoutPanel({
         size="lg"
         disabled={!dirty}
         onClick={() => {
-          const saved = withoutBlankSets(rows);
-          updateLog((current) => saveSets(current, target, rows));
+          const saved = withoutBlankSets(sets);
+          updateLog((current) => saveSets(current, target, sets));
           setRows(
             saved.length > 0 ? saved : [{ weightKg: null, reps: null }],
           );
@@ -839,19 +873,18 @@ function WorkoutPanel({
   );
 }
 
-/** 이 운동의 모든 세트를 합친 운동량과 지난 운동일의 합계를 비교한다. 입력하는 대로 바로 바뀐다. */
+/** 이 운동의 모든 세트를 합친 운동량을 이전·최고 운동일의 합계와 비교한다. 입력하는 대로 바로 바뀐다. */
 function TotalVolume({
   currentKg,
-  previousKg,
+  previous,
+  best,
   unit,
 }: {
   currentKg: number;
-  previousKg: number | null;
+  previous: { date: string; kg: number } | undefined;
+  best: { date: string; kg: number } | undefined;
   unit: WeightUnit;
 }) {
-  const format = (kg: number) =>
-    `${(Math.round(toDisplayVolume(Math.abs(kg), unit) * 10) / 10).toLocaleString()}${unit}`;
-
   return (
     <div
       aria-label="총 운동량"
@@ -860,21 +893,15 @@ function TotalVolume({
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-medium">총 운동량</span>
         <span className="text-lg font-bold tabular-nums">
-          {format(currentKg)}
+          {formatVolume(currentKg, unit)}
         </span>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs text-muted-foreground">
-        <span>
-          {previousKg === null ? "지난 기록 없음" : `지난번 ${format(previousKg)}`}
-        </span>
-        {previousKg !== null && currentKg > 0 && (
-          <Diff
-            label="지난번보다"
-            value={Math.round((currentKg - previousKg) * 100) / 100}
-            display={format}
-          />
-        )}
-      </div>
+      {previous ? (
+        <VolumeComparison label="이전" {...previous} currentKg={currentKg} unit={unit} />
+      ) : (
+        <p className="text-xs text-muted-foreground">지난 기록 없음</p>
+      )}
+      {best && <VolumeComparison label="Max" {...best} currentKg={currentKg} unit={unit} />}
     </div>
   );
 }
@@ -960,26 +987,20 @@ function SetRow({
         <MinusIcon />
       </ConfirmButton>
       <p className="col-start-2 col-end-5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-        {baseKg !== null && set.weightKg !== null && (
+        {(baseKg !== null || set.bodyKg !== undefined) && set.weightKg !== null && (
           <span className="font-semibold text-foreground">
-            합계 {formatWeight(baseKg + set.weightKg, unit)}
+            {set.bodyKg === undefined ? "합계" : "실제"} {formatWeight(loadKg({ weightKg: set.weightKg, bodyKg: set.bodyKg }, baseKg ?? 0), unit)}
             {unit}
           </span>
         )}
         {previousSet ? (
           <>
             <span>
-              지난번 {formatWeight(previousSet.weightKg, unit)}
+              이전 {formatWeight(previousSet.weightKg, unit)}
               {unit} × {previousSet.reps}
             </span>
             {diff && (
-              <Diff
-                label="운동량"
-                value={diff.volumeDiffKg}
-                display={(v) =>
-                  `${(Math.round(toDisplayVolume(Math.abs(v), unit) * 10) / 10).toLocaleString()}${unit}`
-                }
-              />
+              <VolumeDiff label="운동량" kg={diff.volumeDiffKg} unit={unit} />
             )}
           </>
         ) : (
@@ -987,30 +1008,5 @@ function SetRow({
         )}
       </p>
     </li>
-  );
-}
-
-function Diff({
-  label,
-  value,
-  display,
-}: {
-  label: string;
-  value: number;
-  display: (value: number) => string;
-}) {
-  const sign = value > 0 ? "+" : value < 0 ? "−" : "±";
-  return (
-    <span
-      className={cn(
-        "font-bold tabular-nums",
-        value > 0 && "text-up",
-        value < 0 && "text-destructive",
-        value === 0 && "text-muted-foreground",
-      )}
-    >
-      {label} {sign}
-      {display(value)}
-    </span>
   );
 }

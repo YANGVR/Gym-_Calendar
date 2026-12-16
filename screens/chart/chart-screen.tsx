@@ -11,6 +11,7 @@ import { buildChartData, buildTotalChartData, ProgressChart, setColor } from "@/
 import { formatWeight, toDisplayVolume, useUnitOf } from "@/features/weight-unit";
 import { recordedSets, sessionsOf, setLabel, setNumbers, useWorkoutLog, workingSets } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
+import { loadKg } from "@/lib/load";
 import { useHydrated } from "@/lib/persisted-store";
 
 import { useMachineBase } from "../use-machine-base";
@@ -71,7 +72,7 @@ export function ChartScreen() {
   const session = recent[selectedIndex];
   const sets = recordedSets(session);
   const numbers = setNumbers(sets);
-  const total = workingSets(session).reduce((sum, set) => sum + toDisplayVolume((baseKg + set.weightKg) * set.reps, unit), 0);
+  const total = sets.reduce((sum, set) => sum + toDisplayVolume(loadKg(set, baseKg) * set.reps, unit), 0);
 
   return (
     <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-7">

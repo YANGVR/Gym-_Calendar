@@ -14,14 +14,19 @@ import { PARTS, imageOf, isEquipment } from "@/features/catalog";
 import { formatWeight, fromDisplayWeight, useUnitOf, type WeightUnit } from "@/features/weight-unit";
 import {
   addSet,
+  bestSession,
+  compareSet,
   datesWithRecords,
   dayVolumeKg,
   isRecorded,
+  matchPreviousSets,
+  previousSession,
   removeSet,
   removeWorkout,
   setLabel,
   setNumbers,
   setSetValue,
+  totalVolumeKg,
   useWorkoutLog,
   workoutsOn,
   type Workout,
@@ -31,6 +36,7 @@ import { useToday } from "@/lib/use-today";
 import { cn } from "@/lib/utils";
 
 import { useMachineBase } from "../use-machine-base";
+import { formatVolume, VolumeComparison, VolumeDiff } from "../volume-diff";
 
 const WEEKDAYS = [...("일월화수목금토")];
 
@@ -236,6 +242,9 @@ function DayRecords({
             key={workout.id}
             workout={workout}
             unit={unitOf(workout)}
+            previous={previousSession(log, workout, workout.date)}
+            best={bestSession(log, workout, workout.date, baseOf(workout) ?? 0)}
+            baseKg={baseOf(workout) ?? 0}
             editing={editing === workout.id}
             onToggleEdit={() => onEdit(editing === workout.id ? null : workout.id)}
             onDelete={() => {
@@ -258,6 +267,9 @@ function DayRecords({
 function WorkoutCard({
   workout,
   unit,
+  previous,
+  best,
+  baseKg,
   editing,
   onToggleEdit,
   onDelete,
@@ -267,6 +279,11 @@ function WorkoutCard({
 }: {
   workout: Workout;
   unit: WeightUnit;
+  /** 같은 머신을 이 날보다 앞서 한 가장 최근 기록. */
+  previous: Workout | undefined;
+  /** 같은 머신을 이 날보다 앞서 한 날 중 총 운동량이 가장 컸던 기록. */
+  best: Workout | undefined;
+  baseKg: number;
   editing: boolean;
   onToggleEdit: () => void;
   onDelete: () => void;
@@ -276,6 +293,8 @@ function WorkoutCard({
 }) {
   const numbers = setNumbers(workout.sets);
   const rows = workout.sets.map((set, index) => ({ set, index, label: setLabel(numbers[index]) }));
+  const previousByRow = matchPreviousSets(workout.sets, previous);
+  const totalKg = totalVolumeKg(workout.sets, baseKg);
   // 고치는 중에는 값을 지워 다시 입력하는 줄도 남겨 둔다.
   const sets = editing ? rows : rows.filter(({ set }) => isRecorded(set));
 
@@ -302,6 +321,19 @@ function WorkoutCard({
           <ConfirmButton size="sm" className="text-destructive" confirmLabel="한 번 더 눌러 삭제" onConfirm={onDelete}>
             삭제
           </ConfirmButton>
+        </div>
+
+        <div className="flex flex-col gap-1 rounded-lg bg-muted px-3 py-2">
+          <p className="text-xs text-muted-foreground">
+            총 운동량 <span className="font-bold text-foreground tabular-nums">{formatVolume(totalKg, unit)}</span>
+            {!previous && " · 지난 기록 없음"}
+          </p>
+          {previous && (
+            <VolumeComparison label="이전" date={previous.date} kg={totalVolumeKg(previous.sets, baseKg)} currentKg={totalKg} unit={unit} />
+          )}
+          {best && (
+            <VolumeComparison label="Max" date={best.date} kg={totalVolumeKg(best.sets, baseKg)} currentKg={totalKg} unit={unit} />
+          )}
         </div>
 
         {editing ? (
@@ -349,14 +381,27 @@ function WorkoutCard({
           </ul>
         ) : (
           <ul className="flex flex-col gap-1.5 tabular-nums">
-            {sets.map(({ set, index, label }) => (
-              <li key={index} className="flex gap-2">
-                <span className="w-16 whitespace-nowrap font-bold text-muted-foreground">{label}</span>
-                <span className="font-semibold">
-                  {isRecorded(set) && `${formatWeight(set.weightKg, unit)}${unit} × ${set.reps}회`}
-                </span>
-              </li>
-            ))}
+            {sets.map(({ set, index, label }) => {
+              const before = previousByRow[index];
+              const diff = !set.warmup && isRecorded(set) ? compareSet(set, before, baseKg) : null;
+              return (
+                <li key={index} className="grid grid-cols-[4rem_1fr] items-baseline gap-x-2">
+                  <span className="whitespace-nowrap font-bold text-muted-foreground">{label}</span>
+                  <span className="font-semibold">
+                    {isRecorded(set) && `${formatWeight(set.weightKg, unit)}${unit} × ${set.reps}회`}
+                  </span>
+                  {before && (
+                    <span className="col-start-2 flex flex-wrap gap-x-2 text-xs text-muted-foreground">
+                      <span>
+                        이전 {formatWeight(before.weightKg, unit)}
+                        {unit} × {before.reps}
+                      </span>
+                      {diff && <VolumeDiff label="운동량" kg={diff.volumeDiffKg} unit={unit} />}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
 

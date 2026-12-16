@@ -1,8 +1,12 @@
+import { loadKg } from "@/lib/load";
+
 export type WorkoutSet = {
   weightKg: number | null;
   reps: number | null;
-  /** 1세트 앞에 하는 워밍업 세트. 세트 번호, 비교, 총 운동량, 차트에서 빠진다. */
+  /** 1세트 앞에 하는 워밍업 세트. 세트 번호, 세트별 비교, 세트별 차트에서 빠지고 총 운동량에는 들어간다. */
   warmup?: boolean;
+  /** 어시스티드 머신에서 그날의 몸무게(kg). 있으면 weightKg는 몸무게에서 빼는 보조 무게다. */
+  bodyKg?: number;
 };
 
 export type Workout = {
@@ -49,6 +53,35 @@ export function setLabel(number: number | null): string {
 
 const BLANK: WorkoutSet = { weightKg: null, reps: null };
 
+/** 새 빈 줄. 같은 운동에 몸무게가 적혀 있으면 이어받는다. */
+function blankFor(sets: WorkoutSet[]): WorkoutSet {
+  const bodyKg = bodyKgOf(sets);
+  return bodyKg === undefined ? { ...BLANK } : { ...BLANK, bodyKg };
+}
+
+export function bodyKgOf(sets: WorkoutSet[]): number | undefined {
+  return sets.find((set) => set.bodyKg !== undefined)?.bodyKg;
+}
+
+/** 모든 줄의 몸무게를 바꾼다. null이면 지운다. */
+export function withBodyKg(sets: WorkoutSet[], bodyKg: number | null): WorkoutSet[] {
+  return sets.map((set) => {
+    const next = { ...set };
+    if (bodyKg === null) delete next.bodyKg;
+    else next.bodyKg = bodyKg;
+    return next;
+  });
+}
+
+/** date까지의 기록 중 가장 최근에 적은 몸무게. */
+export function latestBodyKg(log: Workout[], date: string): number | undefined {
+  const latest = log
+    .filter((workout) => workout.date <= date && bodyKgOf(workout.sets) !== undefined)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .at(-1);
+  return latest && bodyKgOf(latest.sets);
+}
+
 function createId(): string {
   return crypto.randomUUID();
 }
@@ -93,7 +126,7 @@ export function setSetValue(
 ): Workout[] {
   return upsert(log, target, (sets) => {
     const next = [...sets];
-    while (next.length <= index) next.push({ ...BLANK });
+    while (next.length <= index) next.push(blankFor(sets));
     next[index] = { ...next[index], ...patch };
     return next;
   });
@@ -102,14 +135,14 @@ export function setSetValue(
 /** 세트 목록 맨 아래에 빈 줄을 붙인다. 이전 세트 값은 채우지 않는다. */
 export function appendSet(sets: WorkoutSet[]): WorkoutSet[] {
   const base = sets.length === 0 ? [{ ...BLANK }] : sets;
-  return [...base, { ...BLANK }];
+  return [...base, blankFor(sets)];
 }
 
 /** 빈 워밍업 줄을 마지막 워밍업 바로 뒤, 곧 1세트 앞에 끼워 넣는다. */
 export function insertWarmupSet(sets: WorkoutSet[]): WorkoutSet[] {
   const base = sets.length === 0 ? [{ ...BLANK }] : sets;
   const at = base.findLastIndex((set) => set.warmup) + 1;
-  return [...base.slice(0, at), { ...BLANK, warmup: true }, ...base.slice(at)];
+  return [...base.slice(0, at), { ...blankFor(sets), warmup: true }, ...base.slice(at)];
 }
 
 /** 빈 줄을 맨 아래에 붙인다. */
@@ -137,6 +170,17 @@ export function removeWorkout(log: Workout[], id: string): Workout[] {
   return log.filter((workout) => workout.id !== id);
 }
 
+/**
+ * sets의 각 줄에 대응하는 지난 운동일의 세트. 본 세트는 같은 번호끼리, 워밍업은 같은 순서끼리 짝짓는다.
+ * 짝이 없으면 undefined.
+ */
+export function matchPreviousSets(sets: WorkoutSet[], previous: Workout | undefined): (RecordedSet | undefined)[] {
+  const working = previous ? workingSets(previous) : [];
+  const warmups = previous ? recordedSets(previous).filter((set) => set.warmup) : [];
+  let warmupCount = 0;
+  return setNumbers(sets).map((number) => (number === null ? warmups[warmupCount++] : working[number - 1]));
+}
+
 /** 같은 머신(종목·브랜드·모델)에서 beforeDate보다 앞선 가장 최근 운동일의 기록. */
 export function previousSession(
   log: Workout[],
@@ -159,17 +203,17 @@ export function previousSession(
 /** 지난번 같은 번호의 세트와 운동량(무게 × 횟수)의 차이. 비교할 세트가 없으면 null. */
 export function compareSet(current: RecordedSet, previous: RecordedSet | undefined, baseKg = 0) {
   if (!previous) return null;
-  const diff = (baseKg + current.weightKg) * current.reps - (baseKg + previous.weightKg) * previous.reps;
+  const diff = loadKg(current, baseKg) * current.reps - loadKg(previous, baseKg) * previous.reps;
   return { volumeDiffKg: Math.round(diff * 100) / 100 };
 }
 
-/** 본 세트의 운동량((머신 기본 무게 + 무게) × 횟수)을 더한 값. 무게와 횟수가 모두 있는 세트만 세고 워밍업은 뺀다. */
+/** 세트의 운동량(실제 무게 × 횟수)을 더한 값. 무게와 횟수가 모두 있는 세트만 세고 워밍업도 넣는다. */
 export function totalVolumeKg(sets: WorkoutSet[], baseKg = 0): number {
-  const total = sets.filter(isRecorded).filter((set) => !set.warmup).reduce((sum, set) => sum + (baseKg + set.weightKg) * set.reps, 0);
+  const total = sets.filter(isRecorded).reduce((sum, set) => sum + loadKg(set, baseKg) * set.reps, 0);
   return Math.round(total * 100) / 100;
 }
 
-/** 그날 한 모든 운동의 총 운동량(본 세트의 무게 × 횟수)을 더한 값. */
+/** 그날 한 모든 운동의 총 운동량을 더한 값. */
 export function dayVolumeKg(log: Workout[], date: string, baseOf: (workout: Workout) => number | null = () => 0): number {
   const total = workoutsOn(log, date).reduce((sum, workout) => sum + totalVolumeKg(workout.sets, baseOf(workout) ?? 0), 0);
   return Math.round(total * 100) / 100;
@@ -182,6 +226,16 @@ export function workoutsOn(log: Workout[], date: string): Workout[] {
 
 export function datesWithRecords(log: Workout[]): Set<string> {
   return new Set(log.filter((workout) => recordedSets(workout).length > 0).map((workout) => workout.date));
+}
+
+/** 같은 머신에서 beforeDate보다 앞선 날 중 총 운동량이 가장 컸던 날의 기록. 같으면 더 최근 것. */
+export function bestSession(log: Workout[], key: MachineKey, beforeDate: string, baseKg = 0): Workout | undefined {
+  let best: Workout | undefined;
+  for (const workout of sessionsOf(log, key)) {
+    if (workout.date >= beforeDate) break;
+    if (!best || totalVolumeKg(workout.sets, baseKg) >= totalVolumeKg(best.sets, baseKg)) best = workout;
+  }
+  return best;
 }
 
 /** 같은 머신(종목·브랜드·모델)의 기록된 운동일들을 오래된 순서로. */

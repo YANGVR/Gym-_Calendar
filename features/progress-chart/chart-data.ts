@@ -1,4 +1,5 @@
 import { toDisplayVolume, type WeightUnit } from "@/features/weight-unit";
+import { loadKg } from "@/lib/load";
 
 export const CHART_SESSION_COUNT = 5;
 
@@ -7,7 +8,7 @@ export type ChartSession = {
   date: string;
   /** 머신 기본 무게(kg). 세트 무게에 더해 운동량을 계산한다. */
   baseKg?: number;
-  sets: { weightKg: number | null; reps: number | null; warmup?: boolean }[];
+  sets: { weightKg: number | null; reps: number | null; warmup?: boolean; bodyKg?: number }[];
 };
 const AXIS_STEP = 100;
 
@@ -21,11 +22,11 @@ export type ChartData = {
   ticks: number[];
 };
 
-/** 운동일마다 워밍업이 아니고 값이 모두 채워진 세트의 운동량(무게 × 횟수). */
-function sessionVolumes(sessions: ChartSession[], unit: WeightUnit): number[][] {
+/** 운동일마다 값이 모두 채워진 세트의 운동량(무게 × 횟수). 워밍업은 includeWarmups일 때만 넣는다. */
+function sessionVolumes(sessions: ChartSession[], unit: WeightUnit, includeWarmups = false): number[][] {
   return sessions.map((session) =>
     session.sets.flatMap((set) =>
-      set.warmup || set.weightKg === null || set.reps === null ? [] : [toDisplayVolume(((session.baseKg ?? 0) + set.weightKg) * set.reps, unit)]
+      (set.warmup && !includeWarmups) || set.weightKg === null || set.reps === null ? [] : [toDisplayVolume(loadKg({ weightKg: set.weightKg, bodyKg: set.bodyKg }, session.baseKg) * set.reps, unit)]
     )
   );
 }
@@ -54,10 +55,10 @@ export function buildChartData(sessions: ChartSession[], unit: WeightUnit): Char
   return { dates: recent.map((session) => session.date), lines, ...axisFor(volumes.flat()) };
 }
 
-/** 최근 5번 운동일의 총 운동량(모든 세트의 무게 × 횟수 합) 선 하나. */
+/** 최근 5번 운동일의 총 운동량(워밍업을 포함한 모든 세트의 무게 × 횟수 합) 선 하나. */
 export function buildTotalChartData(sessions: ChartSession[], unit: WeightUnit): ChartData {
   const recent = sessions.slice(-CHART_SESSION_COUNT);
-  const totals = sessionVolumes(recent, unit).map((volumes) => volumes.reduce((sum, volume) => sum + volume, 0));
+  const totals = sessionVolumes(recent, unit, true).map((volumes) => volumes.reduce((sum, volume) => sum + volume, 0));
 
   return {
     dates: recent.map((session) => session.date),

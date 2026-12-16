@@ -305,7 +305,7 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
     },
     {
       name: "스쿼트 머신",
-      brands: ["Hammer Strength", "Nautilus", "Precor", "Newtech", "Lexco", "Body-Solid", "Arsenal Strength", "True Fitness", "Booty Builder", "Rogers Athletic", "DHZ", "Watson", "Keiser", "Freemotion", "Drax", "TKO", "Atlantis", "Gym80", "Prime"],
+      brands: ["Hammer Strength", "Nautilus", "Matrix", "Precor", "Newtech", "Lexco", "Body-Solid", "Arsenal Strength", "True Fitness", "Booty Builder", "Rogers Athletic", "DHZ", "Watson", "Keiser", "Freemotion", "Drax", "TKO", "Atlantis", "Gym80", "Prime"],
       steps: [
         "어깨 패드 높이를 맞추고 어깨를 패드 아래에 넣은 뒤 발을 발판에 어깨너비로 둡니다.",
         "핸들을 잡고 안전 장치를 푼 뒤, 무릎을 천천히 굽혀 허벅지가 평행이 될 때까지 내려갑니다.",

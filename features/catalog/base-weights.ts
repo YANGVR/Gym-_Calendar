@@ -229,6 +229,15 @@ export const BASE_WEIGHTS: Record<string, number> = {
   // Technogym Pure 카탈로그. 팔마다 500g
   "Technogym|Pure Strength Incline Chest Press (MG1500)": 1,
   "Technogym|Pure Strength Shoulder Press (MG3500)": 1,
+  // showmeweights 판매처 표기(Starting Load)
+  "Panatta|Panatta Freeweight Special Super Dorsy Bar (1FW005)": 20,
+  // 제품 카탈로그 표기(원판 없이 7kg)
+  "Booty Builder|Platinum V4": 7,
+  // Precor 공식 제품 페이지(Starting Weight)
+  "Precor|Discovery Plate Loaded Pulldown (DPL0305)": 2.5,
+  "Precor|Discovery Plate Loaded Seated Row (DPL0309)": 4.5,
+  // rasmedical 판매처 표기(Movement Arm Takeoff Weight 40 lbs)
+  "Nautilus|XPLOAD Leg Press (P3LP)": 18,
 };
 
 export function officialBaseKg(brand: string, model: string): number | null {

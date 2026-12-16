@@ -91,6 +91,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "체스트 프레스|Technogym": [
     { name: "Selection Chest Press", category: "Pin", src: "/machines/chest-press-technogym.png" },
+    { name: "Pure Strength Wide Chest Press (MG1000)", category: "Plate", src: "/machines/technogym-pure-strength-wide-chest-press.jpg" },
   ],
   "디클라인 프레스|Paramount": [
     { name: "FW-8700 Total Chest", category: "Plate", src: "/machines/paramount-fw-8700-total-chest.jpg" },
@@ -155,6 +156,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   "시티드 로우|Technogym": [
     { name: "Selection 900 Low Row", category: "Pin", src: "/machines/seated-row-technogym.jpg" },
     { name: "Selection Pulley", category: "Pin", src: "/machines/seated-row-technogym-selection-pulley.jpg" },
+    { name: "Pure Strength Row (MG3000)", category: "Plate", src: "/machines/technogym-pure-strength-row.jpg" },
   ],
   "T바 로우|Gym80": [
     { name: "Pure Kraft T-Bar Row", category: "Plate", src: "/machines/t-bar-row-gym80.png" },
@@ -176,6 +178,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "숄더 프레스|Cybex": [
     { name: "Prestige VRS Overhead Press", category: "Pin", src: "/machines/shoulder-press-cybex.png" },
+    { name: "Cybex Plate Loaded Overhead Press", category: "Plate", src: "/machines/cybex-plate-loaded-overhead-press.jpg" },
   ],
   "숄더 프레스|Hammer Strength": [
     { name: "MTS Iso-Lateral Shoulder Press", category: "Pin", src: "/machines/shoulder-press-hammer-strength.jpg" },
@@ -201,6 +204,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "레그 컬|Technogym": [
     { name: "Selection Seated Leg Curl", category: "Pin", src: "/machines/leg-curl-technogym.png" },
+    { name: "Pure Strength Standing Leg Curl (MG7000)", category: "Plate", src: "/machines/technogym-pure-strength-standing-leg-curl.jpg" },
   ],
   "레그 익스텐션|Cybex": [
     { name: "Ion Series Leg Extension", category: "Pin", src: "/machines/leg-extension-cybex.png" },
@@ -234,6 +238,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "레그 프레스|Technogym": [
     { name: "Selection Leg Press", category: "Pin", src: "/machines/leg-press-technogym.png" },
+    { name: "Pure Strength Leg Press (MG5000)", category: "Plate", src: "/machines/technogym-pure-strength-leg-press.jpg" },
   ],
   "바이셉 컬|Cybex": [
     { name: "Prestige VRS Arm Curl", category: "Pin", src: "/machines/biceps-curl-cybex.png" },
@@ -503,9 +508,11 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "렛풀다운|Precor": [
     { name: "Resolute Diverging Lat Pulldown (RSL0314)", category: "Pin", src: "/machines/back-precor-rsl0314-lat-pulldown.jpg" },
+    { name: "Discovery Plate Loaded Pulldown (DPL0305)", category: "Plate", src: "/machines/precor-discovery-plate-pulldown-dpl0305.jpg" },
   ],
   "시티드 로우|Precor": [
     { name: "Resolute Diverging Seated Row (RSL0310)", category: "Pin", src: "/machines/back-precor-rsl0310-seated-row.jpg" },
+    { name: "Discovery Plate Loaded Seated Row (DPL0309)", category: "Plate", src: "/machines/precor-discovery-plate-seated-row-dpl0309.jpg" },
   ],
   "렛풀다운|Atlantis": [
     { name: "Unilateral Lat Pulldown (PW623)", category: "Plate", src: "/machines/back-atlantis-pw623-lat-pulldown.jpg" },
@@ -768,6 +775,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "힙 어브덕션|Technogym": [
     { name: "Selection Abductor (M918)", category: "Pin", src: "/machines/x-technogym-selection-abductor-c4289d.jpg" },
+    { name: "Pure Strength Standing Abductor (MG9500)", category: "Plate", src: "/machines/technogym-pure-strength-standing-abductor.jpg" },
   ],
   "힙 어덕션|Technogym": [
     { name: "Selection Adductor (M917)", category: "Pin", src: "/machines/x-technogym-selection-adductor-500efa.jpg" },
@@ -957,6 +965,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "시티드 로우|Prime": [
     { name: "Evolution Seated Row", category: "Pin", src: "/machines/x-prime-evolution-seated-row-78cb40.jpg" },
+    { name: "Plate Loaded Seated Row (P-121)", category: "Plate", src: "/machines/prime-plate-loaded-seated-row.jpg" },
   ],
   "하이 로우|Prime": [
     { name: "Plate Loaded Extreme Row", category: "Plate", src: "/machines/x-prime-plate-loaded-extreme-row-2a3a14.jpg" },
@@ -1072,6 +1081,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Inspiration Leg Press", category: "Pin", src: "/machines/x-nautilus-leg-press-inspiration-22444a.jpg" },
     { name: "Plate-Loaded Angled Leg Press (NP-L1141)", category: "Plate", src: "/machines/x-nautilus-leg-press-angled-l1141-d56174.jpg" },
     { name: "Instinct Dual Leg Press / Calf Raise", category: "Pin", src: "/machines/x-nautilus-leg-press-instinct-dual-ad8776.jpg" },
+    { name: "XPLOAD Leg Press (P3LP)", category: "Plate", src: "/machines/nautilus-xpload-leg-press-p3lp.jpg" },
   ],
   "레그 컬|Nautilus": [
     { name: "Impact Seated Leg Curl", category: "Pin", src: "/machines/x-nautilus-leg-curl-impact-seated-a804b2.jpg" },
@@ -1250,10 +1260,12 @@ export const MODELS: Record<string, MachineModel[]> = {
   "어시스티드 풀업/딥|Hoist": [
     { name: "ROC-IT Chin/Dip Assist (RS-2700)", category: "Pin", src: "/machines/x-hoist-hoist-rs-2700-chin-dip-assist-363e56.jpg" },
     { name: "Hoist HD-3700 Chin/Dip Assist (Dual Axis)", category: "Pin", src: "/machines/x-hoist-hoist-hd-3700-chin-dip-assist-559af0.jpg" },
+    { name: "CF-3962 Fitness Tree", category: "Pin", src: "/machines/hoist-cf-3962-fitness-tree.jpg" },
   ],
   "백 익스텐션 머신|Hoist": [
     { name: "ROC-IT Lower Back (RS-2204)", category: "Pin", src: "/machines/x-hoist-hoist-rs-2204-low-back-8e809f.jpg" },
     { name: "HD-3600 Ab Crunch/Low Back", category: "Pin", src: "/machines/x-hoist-hoist-hd-3600-ab-crunch-low-back-e96a10.jpg" },
+    { name: "CF-3663 Back Hyper", category: "Plate", src: "/machines/hoist-cf-3663-back-hyper.jpg" },
   ],
   "트라이셉스 딥 머신|Cybex": [
     { name: "Cybex VR3 Tricep Press / Seated Dip", category: "Pin", src: "/machines/x-cybex-cybex-vr3-tricep-press-seated-dip-c0e713.jpg" },
@@ -1360,6 +1372,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Panatta Freeweight One Dorsy Bar (1FO005)", category: "Plate", src: "/machines/x-panatta-freeweight-one-dorsy-bar-1fo005-323dec.jpg" },
     { name: "Panatta Freeweight HP Rowing Machine (1HP508)", category: "Plate", src: "/machines/x-panatta-freeweight-hp-rowing-machine-1hp508-0031bf.jpg" },
     { name: "Panatta Freeweight HP Super Power Row (1HP502PRA)", category: "Plate", src: "/machines/x-panatta-freeweight-hp-super-power-row-1hp502pra-fdd3fb.jpg" },
+    { name: "Panatta Freeweight Special Super Dorsy Bar (1FW005)", category: "Plate", src: "/machines/panatta-super-dorsy-bar.jpg" },
   ],
   "T바 로우|Panatta": [
     { name: "Panatta Freeweight Special T-Bar Row (1FW007)", category: "Plate", src: "/machines/x-panatta-freeweight-special-t-bar-row-1fw007-ca5d20.jpg" },
@@ -1587,6 +1600,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "ADVANCE Standing Fly Chest&Back", category: "Pin", src: "/machines/newtech-advance-7-standing-fly-chest-back.jpg" },
     { name: "CABLE MOTION Cable Cross Over", category: "Pin", src: "/machines/newtech-cable-motion-4-cable-cross-over.jpg" },
     { name: "CABLE MOTION Dual Pulley", category: "Pin", src: "/machines/newtech-cable-motion-115-dual-pulley.jpg" },
+    { name: "5Station-C Cable Crossover", category: "Pin", src: "/machines/newtech-5station-c-cable-crossover.jpg" },
   ],
   "렛풀다운|Newtech": [
     { name: "ON HIM Lat Pulldown (High Pulley)", category: "Pin", src: "/machines/newtech-on-him-58-lat-pulldown-high-pulley.jpg" },
@@ -1595,6 +1609,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "M-TORTURE Wide Pulldown Front", category: "Plate", src: "/machines/newtech-m-torture-13-wide-pulldown-front.jpg" },
     { name: "M-TORTURE Wide Pulldown Rear", category: "Plate", src: "/machines/newtech-m-torture-26-wide-pulldown-rear.jpg" },
     { name: "M-TORTURE Vertical Pull Down", category: "Plate", src: "/machines/newtech-m-torture-124-vertical-pull-down.jpg" },
+    { name: "5Station-C High Pulley", category: "Pin", src: "/machines/newtech-multi-gym-pro-5station-c.jpg" },
   ],
   "시티드 로우|Newtech": [
     { name: "ON HIM Seated Row", category: "Pin", src: "/machines/newtech-on-him-59-seated-row.jpg" },
@@ -1605,6 +1620,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "M-TORTURE Front Row", category: "Plate", src: "/machines/newtech-m-torture-12-front-row.jpg" },
     { name: "M-TORTURE Two Way Row", category: "Plate", src: "/machines/newtech-m-torture-24-two-way-row.jpg" },
     { name: "M-TORTURE R Standing & Seated Row Combo (R)", category: "Plate", src: "/machines/newtech-m-torture-r-134-standing-seated-row-combo-r.jpg" },
+    { name: "5Station-C Long Pull", category: "Pin", src: "/machines/newtech-5station-c-long-pull.jpg" },
   ],
   "로우 로우|Newtech": [
     { name: "ON HIM Adjustable Low Pulley", category: "Pin", src: "/machines/newtech-on-him-60-adjustable-low-pulley.jpg" },
@@ -1616,6 +1632,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   "어시스티드 풀업/딥|Newtech": [
     { name: "ON HIM Chin-Up, Dip Assist", category: "Pin", src: "/machines/newtech-on-him-61-chin-up-dip-assist.jpg" },
     { name: "ADVANCE Chin-Up, Dip Assist", category: "Pin", src: "/machines/newtech-advance-44-chin-up-dip-assist.jpg" },
+    { name: "5Station-C Chin & Dip Assist", category: "Pin", src: "/machines/newtech-5station-c-chin-dip.jpg" },
   ],
   "숄더 프레스|Newtech": [
     { name: "ON HIM Shoulder Press", category: "Pin", src: "/machines/newtech-on-him-62-shoulder-press.jpg" },
@@ -1631,6 +1648,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "ADVANCE Standing Lateral Raise", category: "Pin", src: "/machines/newtech-advance-46-standing-lateral-raise.jpg" },
     { name: "PLATE LOAD Multi Lateral Raise", category: "Plate", src: "/machines/newtech-plate-load-103-multi-lateral-raise.jpg" },
     { name: "M-TORTURE Lateral Raise", category: "Plate", src: "/machines/newtech-m-torture-28-lateral-raise.jpg" },
+    { name: "PLATE LOAD Bentover Lateral Raise", category: "Plate", src: "/machines/newtech-bentover-lateral-raise.jpg" },
   ],
   "바이셉 컬|Newtech": [
     { name: "ON HIM Arm Curl", category: "Pin", src: "/machines/newtech-on-him-66-arm-curl.jpg" },
@@ -1729,6 +1747,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "M-TORTURE Belt Squat", category: "Plate", src: "/machines/newtech-m-torture-140-belt-squat.jpg" },
     { name: "M-TORTURE Squat & Calf Raise", category: "Plate", src: "/machines/newtech-m-torture-33-squat-calf-raise.jpg" },
     { name: "M-TORTURE Drop Squat", category: "Plate", src: "/machines/newtech-m-torture-34-drop-squat.jpg" },
+    { name: "M-TORTURE V Squat", category: "Plate", src: "/machines/newtech-m-torture-v-squat.jpg" },
   ],
   "스탠딩 카프 레이즈|Newtech": [
     { name: "M-TORTURE Squat & Calf Raise", category: "Plate", src: "/machines/newtech-m-torture-33-squat-calf-raise.jpg" },
@@ -1753,9 +1772,11 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "힙 어덕션|Paramount": [
     { name: "FS-52 Inner/Outer Thigh", category: "Pin", src: "/machines/paramount-fs-52-inner-outer-thigh.jpg" },
+    { name: "XL-400 Inner/Outer Thigh", category: "Pin", src: "/machines/true-fuse-0400-inner-outer-thigh.jpg" },
   ],
   "힙 어브덕션|Paramount": [
     { name: "FS-52 Inner/Outer Thigh", category: "Pin", src: "/machines/paramount-fs-52-inner-outer-thigh.jpg" },
+    { name: "XL-400 Inner/Outer Thigh", category: "Pin", src: "/machines/true-fuse-0400-inner-outer-thigh.jpg" },
   ],
   "렛풀다운|Paramount": [
     { name: "FS-53 Lat Pulldown/Seated Row", category: "Pin", src: "/machines/paramount-fs-53-lat-pulldown-seated-row-machine.jpg" },
@@ -1814,6 +1835,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "글루트 머신|Star Trac": [
     { name: "Inspiration Glute Press (IP-S1317)", category: "Pin", src: "/machines/star-trac-official-glute-press.jpg" },
+    { name: "Instinct Glute (IN-S1012)", category: "Pin", src: "/machines/star-trac-instinct-glute-in-s1012.jpg" },
   ],
   "힙 어덕션|Star Trac": [
     { name: "Inspiration Abduction/Adduction (IP-S1319)", category: "Pin", src: "/machines/star-trac-official-abduction-adduction.jpg" },
@@ -2461,6 +2483,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "Selectorized Standing Hip Thrust", category: "Pin", src: "/machines/booty-selectorized-standing-hip-thrust.jpg" },
     { name: "Dual Hip Thrust", category: "Plate", src: "/machines/booty-dual-hip-thrust.jpg" },
     { name: "Standing Hip Thrust", category: "Plate", src: "/machines/booty-standing-hip-thrust.jpg" },
+    { name: "Platinum V4", category: "Plate", src: "/machines/booty-platinum-v4.jpg" },
   ],
   "백 익스텐션 머신|Booty Builder": [
     { name: "Selectorized Back Extension", category: "Pin", src: "/machines/booty-selectorized-back-extension.jpg" },
@@ -3199,5 +3222,8 @@ export const MODELS: Record<string, MachineModel[]> = {
   ],
   "스쿼트 머신|Prime": [
     { name: "Plate Loaded Pendulum Squat (XP-139)", category: "Plate", src: "/machines/prime-plate-loaded-pendulum-squat-xp-139.jpg" },
+  ],
+  "스쿼트 머신|Matrix": [
+    { name: "Varsity Perfect Squat (VY-400)", category: "Plate", src: "/machines/matrix-varsity-perfect-squat-vy-400.jpg" },
   ],
 };

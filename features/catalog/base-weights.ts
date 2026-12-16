@@ -238,6 +238,21 @@ export const BASE_WEIGHTS: Record<string, number> = {
   "Precor|Discovery Plate Loaded Seated Row (DPL0309)": 4.5,
   // rasmedical 판매처 표기(Movement Arm Takeoff Weight 40 lbs)
   "Nautilus|XPLOAD Leg Press (P3LP)": 18,
+  // 핵 스쿼트. 원판 없이 드는 캐리지 무게
+  // technogym.com 제품 페이지
+  "Technogym|Pure Strength Hack Squat (MG8500)": 48,
+  // lifefitness.com 제품 페이지(Starting Resistance 125 lb). 캐리지가 하나라 두 배 하지 않는다
+  "Hammer Strength|Hammer Strength Plate Loaded Hack Squat": 57,
+  "Life Fitness|Plate-Loaded Hack Squat": 57,
+  // 판매처의 제품 시트(carriage weight 80 lb)
+  "Nautilus|Plate-Loaded Hack Squat (NP-L1130)": 36,
+  // panattasport.com 및 판매처(e-athlos, Sorin Fitness)의 빈 무게
+  "Panatta|Panatta Freeweight One Hack Squat (1FO087)": 40,
+  "Panatta|Panatta Freeweight Special Super Hack Squat (1FW087)": 60,
+  "Panatta|Panatta Freeweight Special Super Power Squat (1FW084)": 45,
+  "Panatta|Panatta Freeweight HP Hack Squat (1HP587)": 45,
+  // bodysolid.com 제품 페이지(carriage 60 lb). 일부 판매처는 80 lb로 적는다
+  "Body-Solid|Leg Press Hack Squat (GLPH1100B)": 27,
 };
 
 export function officialBaseKg(brand: string, model: string): number | null {

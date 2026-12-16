@@ -133,7 +133,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="화면 이동"
-        className="sticky bottom-0 order-5 -mx-4 grid grid-cols-4 gap-1 border-t bg-background px-4 py-2 lg:static lg:order-2 lg:mx-0 lg:flex lg:border-t-0 lg:border-b lg:px-0 lg:py-0"
+        className="sticky bottom-0 z-10 order-5 -mx-4 grid grid-cols-4 gap-1 border-t bg-background px-4 py-2 lg:static lg:order-2 lg:mx-0 lg:flex lg:border-t-0 lg:border-b lg:px-0 lg:py-0"
       >
         {TABS.map((tab) => (
           <Link

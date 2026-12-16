@@ -16,6 +16,8 @@ type State = {
 };
 
 const SAVE_DELAY_MS = 400;
+/** updated_at은 처음 저장할 때만 채워지고 고쳐도 바뀌지 않아, 같은 날 안에서는 운동을 추가한 순서가 된다. */
+const ADDED_ORDER = "updated_at";
 
 const initial: State = { log: [], loaded: false, loadError: false, sync: "idle" };
 let state: State = initial;
@@ -94,6 +96,7 @@ export async function loadWorkouts() {
         .select(WORKOUT_COLUMNS)
         .eq("user_id", auth.user.id)
         .order("date", { ascending: true })
+        .order(ADDED_ORDER, { ascending: true })
     : { data: null, error: new Error("not_signed_in") };
   loading = false;
   if (error) {
@@ -111,7 +114,8 @@ export async function fetchWorkoutsOf(userId: string): Promise<Workout[]> {
     .from("workouts")
     .select(WORKOUT_COLUMNS)
     .eq("user_id", userId)
-    .order("date", { ascending: true });
+    .order("date", { ascending: true })
+    .order(ADDED_ORDER, { ascending: true });
   if (error) throw error;
   return ((data ?? []) as WorkoutRow[]).map(fromRow);
 }

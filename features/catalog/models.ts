@@ -2469,6 +2469,9 @@ export const MODELS: Record<string, MachineModel[]> = {
   "레그 프레스|Booty Builder": [
     { name: "Selectorized Pendulum Hip Press", category: "Pin", src: "/machines/booty-selectorized-pendulum-hip-press.jpg" },
   ],
+  "벨트 스쿼트|Booty Builder": [
+    { name: "Belt Squat", category: "Plate", src: "/machines/booty-belt-squat.jpg" },
+  ],
   "스쿼트 머신|Booty Builder": [
     { name: "Selectorized Deadlift/Split Squat", category: "Pin", src: "/machines/booty-selectorized-deadlift-split-squat.jpg" },
     { name: "Belt Squat", category: "Plate", src: "/machines/booty-belt-squat.jpg" },

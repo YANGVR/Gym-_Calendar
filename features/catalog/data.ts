@@ -313,6 +313,15 @@ export const CATALOG: Record<string, ExerciseEntry[]> = {
       ],
     },
     {
+      name: "벨트 스쿼트",
+      brands: ["Booty Builder"],
+      steps: [
+        "벨트를 골반에 단단히 채우고 체인을 원판 걸이에 연결한 뒤 발판 위에 어깨너비로 섭니다.",
+        "상체를 세우고 손잡이를 잡은 채 무릎을 천천히 굽혀 허벅지가 평행이 될 때까지 내려갑니다.",
+        "발바닥 전체로 밀어 무릎과 엉덩이를 펴며 시작 자세로 돌아옵니다.",
+      ],
+    },
+    {
       name: "힙 어브덕션",
       brands: ["Hammer Strength", "Life Fitness", "Technogym", "Cybex", "Gym80", "Prime", "Nautilus", "Matrix", "Precor", "Atlantis", "Hoist", "Panatta", "Star Trac", "Newtech", "Paramount", "Lexco", "Body-Solid", "Arsenal Strength", "True Fitness", "Booty Builder", "DHZ", "Watson", "Keiser", "Freemotion", "Impulse", "Drax"],
       steps: [

@@ -1836,6 +1836,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   "글루트 머신|Star Trac": [
     { name: "Inspiration Glute Press (IP-S1317)", category: "Pin", src: "/machines/star-trac-official-glute-press.jpg" },
     { name: "Instinct Glute (IN-S1012)", category: "Pin", src: "/machines/star-trac-instinct-glute-in-s1012.jpg" },
+    { name: "Impact Glute", category: "Pin", src: "/machines/star-trac-impact-glute.jpg" },
   ],
   "힙 어덕션|Star Trac": [
     { name: "Inspiration Abduction/Adduction (IP-S1319)", category: "Pin", src: "/machines/star-trac-official-abduction-adduction.jpg" },

@@ -267,3 +267,47 @@ describe("운동 고르기: Free Weight", () => {
     });
   });
 });
+
+describe("운동 검색", () => {
+  beforeEach(() => {
+    replace.mockClear();
+    stored.log = [];
+  });
+  const search = (query: string) =>
+    fireEvent.change(screen.getByRole("textbox", { name: "운동 검색" }), { target: { value: query } });
+
+  it("검색하면 결과가 나오고, 누르면 그 머신이 바로 선택된다", () => {
+    render(<RecordScreen />);
+    search("짐80 neck press");
+
+    expect(screen.queryByRole("group", { name: "머신 카테고리" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Pure Kraft Neck Press/ }));
+
+    const url = new URL(replace.mock.calls[0][0], "http://localhost");
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      part: "어깨",
+      exercise: "숄더 프레스",
+      brand: "Gym80",
+      model: "Pure Kraft Neck Press (4371)",
+    });
+  });
+
+  it("부위로 좁히고, 검색어를 지우면 단계별 화면으로 돌아간다", () => {
+    render(<RecordScreen />);
+    search("스타트랙");
+
+    const parts = screen.getByRole("group", { name: "검색 결과 부위" });
+    fireEvent.click(within(parts).getByRole("button", { name: "복근" }));
+    const results = within(screen.getByRole("region", { name: "검색 결과" })).getAllByRole("listitem");
+    expect(results.every((item) => item.textContent?.includes("Star Trac · ") && item.textContent.includes("복근"))).toBe(true);
+
+    fireEvent.click(screen.getByRole("button", { name: "검색어 지우기" }));
+    expect(screen.getByRole("group", { name: "머신 카테고리" })).toBeInTheDocument();
+  });
+
+  it("맞는 운동이 없으면 없다고 알려 준다", () => {
+    render(<RecordScreen />);
+    search("없는머신");
+    expect(screen.getByRole("status")).toHaveTextContent("검색 결과가 없어요");
+  });
+});

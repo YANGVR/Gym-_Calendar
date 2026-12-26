@@ -89,6 +89,7 @@ import {
   type RecordSelection,
 } from "../record-link";
 
+import { ExerciseSearchField, ExerciseSearchResults } from "./exercise-search";
 import { useMachineBase } from "../use-machine-base";
 import { formatVolume, VolumeComparison, VolumeDiff } from "../volume-diff";
 
@@ -172,176 +173,43 @@ function ExercisePicker({
   const [equipment, setEquipment] = useState<Equipment>(
     selectedEquipment ?? equipmentOf(part)[0],
   );
+  const [query, setQuery] = useState("");
 
   return (
     <Card>
       <CardContent className="flex flex-col gap-4">
-        <section className="flex flex-col gap-2">
-          <h2 className="text-xs font-medium text-muted-foreground">분류</h2>
-          <ToggleGroup
-            variant="outline"
-            spacing={1}
-            className="flex-wrap"
-            aria-label="분류"
-            value={[kind]}
-            onValueChange={(value) => {
-              if (!value[0]) return;
-              setKind(value[0] as ExerciseKind);
-              setOpenBrand(null);
+        <ExerciseSearchField value={query} onChange={setQuery} />
+        {/* 검색하는 동안에는 단계별로 고르는 화면 대신 결과를 보여 준다. 검색어를 지우면 보던 단계로 돌아간다. */}
+        {query.trim() ? (
+          <ExerciseSearchResults
+            key={query.trim()}
+            query={query}
+            selected={selected}
+            countOf={(hit) =>
+              countSessions(log, hit.exercise, hit.brand, hit.model)
+            }
+            onSelect={(choice) => {
+              setQuery("");
+              onSelect(choice);
             }}
-          >
-            {KINDS.map((name) => (
-              <ToggleGroupItem key={name} value={name}>
-                {name}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </section>
-        <section className="flex flex-col gap-2">
-          <h2 className="text-xs font-medium text-muted-foreground">부위</h2>
-          <ToggleGroup
-            variant="outline"
-            spacing={1}
-            className="flex-wrap"
-            aria-label="부위"
-            value={[part]}
-            onValueChange={(value) => {
-              if (!value[0]) return;
-              const first = exercisesByUse(log, value[0])[0];
-              setPart(value[0]);
-              setExercise(first);
-              setCategory(categoriesOf(first)[0]);
-              setOpenBrand(null);
-              setEquipment(equipmentOf(value[0])[0]);
-            }}
-          >
-            {partsOf(kind).map((name) => (
-              <ToggleGroupItem key={name} value={name}>
-                {name}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </section>
-        {kind === "Free Weight" ? (
-          <>
-            <section className="flex flex-col gap-2">
-              <h2 className="text-xs font-medium text-muted-foreground">
-                장비
-              </h2>
-              <ToggleGroup
-                variant="outline"
-                spacing={1}
-                className="flex-wrap"
-                aria-label="장비"
-                value={[equipment]}
-                onValueChange={(value) =>
-                  value[0] && setEquipment(value[0] as Equipment)
-                }
-              >
-                {equipmentOf(part).map((name) => (
-                  <ToggleGroupItem key={name} value={name}>
-                    {name}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </section>
-            <section className="flex flex-col gap-2">
-              <h2 className="text-xs font-medium text-muted-foreground">
-                종목
-              </h2>
-              <div
-                role="group"
-                aria-label="프리웨이트 종목"
-                className="grid grid-cols-2 gap-2"
-              >
-                {mostRecorded(
-                  freeWeightExercises(part, equipment),
-                  (name) =>
-                    sessionsOf(log, {
-                      exercise: name,
-                      brand: equipment,
-                      model: "",
-                    }).length,
-                ).map(({ item: name, count }) => {
-                  const on =
-                    selected?.exercise === name && selected.brand === equipment;
-                  return (
-                    <button
-                      key={name}
-                      type="button"
-                      aria-label={name}
-                      aria-pressed={on}
-                      onClick={() =>
-                        onSelect({
-                          part,
-                          exercise: name,
-                          brand: equipment,
-                          model: "",
-                        })
-                      }
-                      className="flex flex-col gap-1.5 rounded-lg border bg-card p-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-muted aria-pressed:bg-muted"
-                    >
-                      <MachineImage
-                        brand={equipment}
-                        alt={`${name} ${equipment}`}
-                        src={imageOf(name, equipment)?.src}
-                        className="aspect-[4/3] w-full text-sm"
-                      />
-                      <span className="px-0.5 text-sm font-semibold">
-                        {name}
-                      </span>
-                      <span className="px-0.5 pb-0.5 text-xs text-muted-foreground">
-                        {count ? `기록 ${count}회` : "기록 없음"}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-          </>
+          />
         ) : (
           <>
             <section className="flex flex-col gap-2">
-              <h2 className="text-xs font-medium text-muted-foreground">
-                종목
-              </h2>
+              <h2 className="text-xs font-medium text-muted-foreground">분류</h2>
               <ToggleGroup
                 variant="outline"
                 spacing={1}
                 className="flex-wrap"
-                aria-label="종목"
-                value={[exercise]}
+                aria-label="분류"
+                value={[kind]}
                 onValueChange={(value) => {
                   if (!value[0]) return;
-                  setExercise(value[0]);
-                  setCategory(categoriesOf(value[0])[0]);
+                  setKind(value[0] as ExerciseKind);
                   setOpenBrand(null);
                 }}
               >
-                {exercisesByUse(log, part).map((name) => (
-                  <ToggleGroupItem key={name} value={name}>
-                    {pickerLabel(name)}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </section>
-            <section className="flex flex-col gap-2">
-              <h2 className="text-xs font-medium text-muted-foreground">
-                머신 카테고리
-              </h2>
-              <ToggleGroup
-                variant="outline"
-                spacing={1}
-                className="flex-wrap"
-                aria-label="머신 카테고리"
-                value={[category]}
-                onValueChange={(value) => {
-                  if (!value[0]) return;
-                  setCategory(value[0] as MachineCategory);
-                  setOpenBrand(null);
-                }}
-              >
-                {categoriesOf(exercise).map((name) => (
+                {KINDS.map((name) => (
                   <ToggleGroupItem key={name} value={name}>
                     {name}
                   </ToggleGroupItem>
@@ -349,96 +217,97 @@ function ExercisePicker({
               </ToggleGroup>
             </section>
             <section className="flex flex-col gap-2">
-              <h2 className="text-xs font-medium text-muted-foreground">
-                머신 브랜드
-              </h2>
-              <div className="grid grid-cols-2 gap-2">
-                {mostRecorded(brandsIn(exercise, category), (brand) =>
-                  modelsIn(exercise, brand, category).reduce(
-                    (sum, model) =>
-                      sum + countSessions(log, exercise, brand, model.name),
-                    0,
-                  ),
-                ).map(({ item: brand, count }) => {
-                  const models = modelsIn(exercise, brand, category);
-                  return (
-                    <button
-                      key={brand}
-                      type="button"
-                      aria-pressed={
-                        selected?.brand === brand &&
-                        pickerExerciseOf(selected.exercise) === exercise
-                      }
-                      onClick={() => setOpenBrand(brand)}
-                      className="flex flex-col gap-0.5 rounded-lg border bg-card p-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-muted aria-pressed:bg-muted"
-                    >
-                      <BrandLogo
-                        brand={brand}
-                        src={brandLogo(brand)}
-                        className="mb-1.5 aspect-[3/1] w-full max-w-32"
-                      />
-                      <span className="text-sm font-semibold">{brand}</span>
-                      <span className="text-xs text-muted-foreground">
-                        머신 {models.length}종 ·{" "}
-                        {count ? `기록 ${count}회` : "기록 없음"}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <h2 className="text-xs font-medium text-muted-foreground">부위</h2>
+              <ToggleGroup
+                variant="outline"
+                spacing={1}
+                className="flex-wrap"
+                aria-label="부위"
+                value={[part]}
+                onValueChange={(value) => {
+                  if (!value[0]) return;
+                  const first = exercisesByUse(log, value[0])[0];
+                  setPart(value[0]);
+                  setExercise(first);
+                  setCategory(categoriesOf(first)[0]);
+                  setOpenBrand(null);
+                  setEquipment(equipmentOf(value[0])[0]);
+                }}
+              >
+                {partsOf(kind).map((name) => (
+                  <ToggleGroupItem key={name} value={name}>
+                    {name}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
             </section>
-            <Dialog
-              open={openBrand !== null}
-              onOpenChange={(open) => !open && setOpenBrand(null)}
-            >
-              {openBrand && (
-                <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-2xl">
-                  <DialogHeader>
-                    <DialogTitle>{openBrand} 머신 모델</DialogTitle>
-                    <DialogDescription>
-                      {pickerLabel(exercise)} · {category}
-                    </DialogDescription>
-                  </DialogHeader>
+            {kind === "Free Weight" ? (
+              <>
+                <section className="flex flex-col gap-2">
+                  <h2 className="text-xs font-medium text-muted-foreground">
+                    장비
+                  </h2>
+                  <ToggleGroup
+                    variant="outline"
+                    spacing={1}
+                    className="flex-wrap"
+                    aria-label="장비"
+                    value={[equipment]}
+                    onValueChange={(value) =>
+                      value[0] && setEquipment(value[0] as Equipment)
+                    }
+                  >
+                    {equipmentOf(part).map((name) => (
+                      <ToggleGroupItem key={name} value={name}>
+                        {name}
+                      </ToggleGroupItem>
+                    ))}
+                  </ToggleGroup>
+                </section>
+                <section className="flex flex-col gap-2">
+                  <h2 className="text-xs font-medium text-muted-foreground">
+                    종목
+                  </h2>
                   <div
                     role="group"
-                    aria-label="머신 모델"
+                    aria-label="프리웨이트 종목"
                     className="grid grid-cols-2 gap-2"
                   >
                     {mostRecorded(
-                      modelsIn(exercise, openBrand, category),
-                      (model) =>
-                        countSessions(log, exercise, openBrand, model.name),
-                    ).map(({ item: model, count }) => {
+                      freeWeightExercises(part, equipment),
+                      (name) =>
+                        sessionsOf(log, {
+                          exercise: name,
+                          brand: equipment,
+                          model: "",
+                        }).length,
+                    ).map(({ item: name, count }) => {
                       const on =
-                        selected !== null &&
-                        pickerExerciseOf(selected.exercise) === exercise &&
-                        selected.brand === openBrand &&
-                        selected.model === model.name;
+                        selected?.exercise === name && selected.brand === equipment;
                       return (
                         <button
-                          key={model.name}
+                          key={name}
                           type="button"
+                          aria-label={name}
                           aria-pressed={on}
-                          onClick={() => {
-                            setOpenBrand(null);
+                          onClick={() =>
                             onSelect({
                               part,
-                              exercise,
-                              brand: openBrand,
-                              model: model.name,
-                            });
-                          }}
+                              exercise: name,
+                              brand: equipment,
+                              model: "",
+                            })
+                          }
                           className="flex flex-col gap-1.5 rounded-lg border bg-card p-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-muted aria-pressed:bg-muted"
                         >
                           <MachineImage
-                            brand={openBrand}
-                            alt={`${openBrand} ${model.name}`}
-                            src={model.src}
-                            clip={model.clip}
+                            brand={equipment}
+                            alt={`${name} ${equipment}`}
+                            src={imageOf(name, equipment)?.src}
                             className="aspect-[4/3] w-full text-sm"
                           />
                           <span className="px-0.5 text-sm font-semibold">
-                            {model.name}
+                            {name}
                           </span>
                           <span className="px-0.5 pb-0.5 text-xs text-muted-foreground">
                             {count ? `기록 ${count}회` : "기록 없음"}
@@ -447,9 +316,161 @@ function ExercisePicker({
                       );
                     })}
                   </div>
-                </DialogContent>
-              )}
-            </Dialog>
+                </section>
+              </>
+            ) : (
+              <>
+                <section className="flex flex-col gap-2">
+                  <h2 className="text-xs font-medium text-muted-foreground">
+                    종목
+                  </h2>
+                  <ToggleGroup
+                    variant="outline"
+                    spacing={1}
+                    className="flex-wrap"
+                    aria-label="종목"
+                    value={[exercise]}
+                    onValueChange={(value) => {
+                      if (!value[0]) return;
+                      setExercise(value[0]);
+                      setCategory(categoriesOf(value[0])[0]);
+                      setOpenBrand(null);
+                    }}
+                  >
+                    {exercisesByUse(log, part).map((name) => (
+                      <ToggleGroupItem key={name} value={name}>
+                        {pickerLabel(name)}
+                      </ToggleGroupItem>
+                    ))}
+                  </ToggleGroup>
+                </section>
+                <section className="flex flex-col gap-2">
+                  <h2 className="text-xs font-medium text-muted-foreground">
+                    머신 카테고리
+                  </h2>
+                  <ToggleGroup
+                    variant="outline"
+                    spacing={1}
+                    className="flex-wrap"
+                    aria-label="머신 카테고리"
+                    value={[category]}
+                    onValueChange={(value) => {
+                      if (!value[0]) return;
+                      setCategory(value[0] as MachineCategory);
+                      setOpenBrand(null);
+                    }}
+                  >
+                    {categoriesOf(exercise).map((name) => (
+                      <ToggleGroupItem key={name} value={name}>
+                        {name}
+                      </ToggleGroupItem>
+                    ))}
+                  </ToggleGroup>
+                </section>
+                <section className="flex flex-col gap-2">
+                  <h2 className="text-xs font-medium text-muted-foreground">
+                    머신 브랜드
+                  </h2>
+                  <div className="grid grid-cols-2 gap-2">
+                    {mostRecorded(brandsIn(exercise, category), (brand) =>
+                      modelsIn(exercise, brand, category).reduce(
+                        (sum, model) =>
+                          sum + countSessions(log, exercise, brand, model.name),
+                        0,
+                      ),
+                    ).map(({ item: brand, count }) => {
+                      const models = modelsIn(exercise, brand, category);
+                      return (
+                        <button
+                          key={brand}
+                          type="button"
+                          aria-pressed={
+                            selected?.brand === brand &&
+                            pickerExerciseOf(selected.exercise) === exercise
+                          }
+                          onClick={() => setOpenBrand(brand)}
+                          className="flex flex-col gap-0.5 rounded-lg border bg-card p-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-muted aria-pressed:bg-muted"
+                        >
+                          <BrandLogo
+                            brand={brand}
+                            src={brandLogo(brand)}
+                            className="mb-1.5 aspect-[3/1] w-full max-w-32"
+                          />
+                          <span className="text-sm font-semibold">{brand}</span>
+                          <span className="text-xs text-muted-foreground">
+                            머신 {models.length}종 ·{" "}
+                            {count ? `기록 ${count}회` : "기록 없음"}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+                <Dialog
+                  open={openBrand !== null}
+                  onOpenChange={(open) => !open && setOpenBrand(null)}
+                >
+                  {openBrand && (
+                    <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-2xl">
+                      <DialogHeader>
+                        <DialogTitle>{openBrand} 머신 모델</DialogTitle>
+                        <DialogDescription>
+                          {pickerLabel(exercise)} · {category}
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div
+                        role="group"
+                        aria-label="머신 모델"
+                        className="grid grid-cols-2 gap-2"
+                      >
+                        {mostRecorded(
+                          modelsIn(exercise, openBrand, category),
+                          (model) =>
+                            countSessions(log, exercise, openBrand, model.name),
+                        ).map(({ item: model, count }) => {
+                          const on =
+                            selected !== null &&
+                            pickerExerciseOf(selected.exercise) === exercise &&
+                            selected.brand === openBrand &&
+                            selected.model === model.name;
+                          return (
+                            <button
+                              key={model.name}
+                              type="button"
+                              aria-pressed={on}
+                              onClick={() => {
+                                setOpenBrand(null);
+                                onSelect({
+                                  part,
+                                  exercise,
+                                  brand: openBrand,
+                                  model: model.name,
+                                });
+                              }}
+                              className="flex flex-col gap-1.5 rounded-lg border bg-card p-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-muted aria-pressed:bg-muted"
+                            >
+                              <MachineImage
+                                brand={openBrand}
+                                alt={`${openBrand} ${model.name}`}
+                                src={model.src}
+                                clip={model.clip}
+                                className="aspect-[4/3] w-full text-sm"
+                              />
+                              <span className="px-0.5 text-sm font-semibold">
+                                {model.name}
+                              </span>
+                              <span className="px-0.5 pb-0.5 text-xs text-muted-foreground">
+                                {count ? `기록 ${count}회` : "기록 없음"}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </DialogContent>
+                  )}
+                </Dialog>
+              </>
+            )}
           </>
         )}
       </CardContent>

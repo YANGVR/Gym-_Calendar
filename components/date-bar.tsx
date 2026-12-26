@@ -39,7 +39,7 @@ export function DateBar({
       </div>
       {date !== today && (
         <Button variant="outline" onClick={() => onChange(today)}>
-          오늘로
+          Today
         </Button>
       )}
     </div>

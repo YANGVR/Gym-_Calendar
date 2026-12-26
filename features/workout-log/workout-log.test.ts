@@ -16,6 +16,7 @@ import {
   removeWorkout,
   saveSets,
   setSetValue,
+  partsByWorkoutCount,
   workoutsOn,
   type Workout,
 } from "./index";
@@ -158,6 +159,24 @@ describe("조회와 비교", () => {
     expect(workoutsOn(log, "2026-10-29")).toEqual([]);
     expect(workoutsOn(log, "2026-10-26").map((w) => w.id)).toEqual(["b"]);
     expect([...datesWithRecords(log)].sort()).toEqual(["2026-10-22", "2026-10-26", "2026-10-28"]);
+  });
+});
+
+describe("날짜의 부위 순서", () => {
+  it("운동 수가 많은 부위가 먼저 오고, 같으면 정해진 순서를 따른다", () => {
+    const add = (log: Workout[], part: string, exercise: string) =>
+      setSetValue(log, { ...target, part, exercise }, 0, { weightKg: 20, reps: 10 });
+    let log = add([], "등", "렛풀다운");
+    log = add(log, "복근", "크런치");
+    log = add(log, "어깨", "숄더 프레스");
+    log = add(log, "어깨", "레터럴 레이즈");
+
+    expect(partsByWorkoutCount(log, target.date, ["가슴", "등", "어깨", "복근"])).toEqual([
+      { part: "어깨", count: 2 },
+      { part: "등", count: 1 },
+      { part: "복근", count: 1 },
+    ]);
+    expect(partsByWorkoutCount(log, "2026-10-30", ["가슴", "등"])).toEqual([]);
   });
 });
 

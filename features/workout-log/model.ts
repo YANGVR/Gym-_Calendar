@@ -224,6 +224,15 @@ export function workoutsOn(log: Workout[], date: string): Workout[] {
   return log.filter((workout) => workout.date === date && recordedSets(workout).length > 0);
 }
 
+/** 그날 기록한 부위와 운동 수를, 수가 많은 순서로 돌려준다. 수가 같으면 order에 적힌 순서를 따른다. */
+export function partsByWorkoutCount(log: Workout[], date: string, order: readonly string[]): { part: string; count: number }[] {
+  const workouts = workoutsOn(log, date);
+  return order
+    .map((part) => ({ part, count: workouts.filter((workout) => workout.part === part).length }))
+    .filter(({ count }) => count > 0)
+    .sort((a, b) => b.count - a.count);
+}
+
 export function datesWithRecords(log: Workout[]): Set<string> {
   return new Set(log.filter((workout) => recordedSets(workout).length > 0).map((workout) => workout.date));
 }

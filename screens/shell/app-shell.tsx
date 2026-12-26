@@ -19,7 +19,7 @@ import { DateBar } from "@/components/date-bar";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PARTS } from "@/features/catalog";
 import { useDarkMode } from "@/features/theme";
-import { flushWorkouts, resetWorkouts, useWorkoutLog, useWorkoutSync, workoutsOn } from "@/features/workout-log";
+import { flushWorkouts, partsByWorkoutCount, resetWorkouts, useWorkoutLog, useWorkoutSync, workoutsOn } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
 import { createClient } from "@/lib/supabase/client";
 import { useToday } from "@/lib/use-today";
@@ -51,10 +51,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const record = today ? parseRecordLink(params, today) : null;
   const stripDate = onRecord && record ? record.date : today;
   const workouts = stripDate ? workoutsOn(log, stripDate) : [];
-  // 그날 한 운동을 부위별로 센다. 예: 가슴3+등1
-  const partSummary = PARTS.map((part) => [part, workouts.filter((workout) => workout.part === part).length] as const)
-    .filter(([, count]) => count > 0)
-    .map(([part, count]) => `${part}${count}`)
+  // 그날 한 운동을 부위별로 세어 많은 순서로 적는다. 예: 가슴3+등1
+  const partSummary = (stripDate ? partsByWorkoutCount(log, stripDate, PARTS) : [])
+    .map(({ part, count }) => `${part}${count}`)
     .join("+");
   const current = TABS.find((tab) => isActive(tab.href, pathname)) ?? TABS[0];
 

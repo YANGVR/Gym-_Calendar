@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon, MinusIcon, PlusIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, CrownIcon, MinusIcon, PlusIcon } from "lucide-react";
 import { Jua } from "next/font/google";
 import { useState } from "react";
 
@@ -20,6 +20,7 @@ import {
   dayVolumeKg,
   isRecorded,
   matchPreviousSets,
+  partsByWorkoutCount,
   previousSession,
   removeSet,
   removeWorkout,
@@ -93,7 +94,7 @@ export function CalendarScreen() {
               <ChevronRightIcon />
             </Button>
           </div>
-          <div className="grid grid-cols-7 gap-0.5 text-center">
+          <div className="-mx-2 grid grid-cols-7 gap-0.5 text-center sm:mx-0">
             {WEEKDAYS.map((name) => (
               <span key={name} className="py-1 text-xs font-semibold text-muted-foreground">
                 {name}
@@ -109,8 +110,8 @@ export function CalendarScreen() {
                   isToday={iso === today}
                   isSelected={iso === day}
                   hasRecord={recordedDates.has(iso)}
-                  // 그날 기록이 있는 부위를 가슴, 등, 어깨, 하체, 팔, 복근 순서로 한 번씩만 보여 준다.
-                  parts={PARTS.filter((part) => workoutsOn(log, iso).some((workout) => workout.part === part))}
+                  // 그날 기록이 있는 부위와 운동 수를, 수가 많은 순서로 한 번씩만 보여 준다.
+                  parts={partsByWorkoutCount(log, iso, PARTS)}
                   totalKg={dayVolumeKg(log, iso, baseOf)}
                   onSelect={() => {
                     setSelected(iso);
@@ -154,16 +155,21 @@ function DayCell({
   isToday: boolean;
   isSelected: boolean;
   hasRecord: boolean;
-  parts: string[];
+  parts: { part: string; count: number }[];
   totalKg: number;
   onSelect: () => void;
 }) {
   const dayNumber = Number(iso.slice(8));
+  // 운동 수가 가장 많은 부위가 그날의 메인이다. 수가 같으면 모두 메인으로 본다.
+  const mainCount = parts[0]?.count;
+  const partLabel = parts
+    .map(({ part, count }) => `${part} ${count}개${count === mainCount ? "(메인)" : ""}`)
+    .join(", ");
   return (
     <Button
       variant={isSelected ? "default" : "ghost"}
       aria-pressed={isSelected}
-      aria-label={`${Number(iso.slice(5, 7))}월 ${dayNumber}일${hasRecord ? `, 기록 있음: ${parts.join(", ")}` : ""}${totalKg > 0 ? `, 총 ${formatTotal(totalKg)}` : ""}`}
+      aria-label={`${Number(iso.slice(5, 7))}월 ${dayNumber}일${hasRecord ? `, 기록 있음: ${partLabel}` : ""}${totalKg > 0 ? `, 총 ${formatTotal(totalKg)}` : ""}`}
       className={cn(
         "h-auto min-h-14 flex-col justify-start gap-0.5 self-stretch px-0 py-1 font-medium tabular-nums",
         isToday && !isSelected && "ring-1 ring-foreground",
@@ -171,24 +177,29 @@ function DayCell({
       onClick={onSelect}
     >
       <span>{dayNumber}</span>
-      {parts.map((part) => (
+      {parts.map(({ part, count }) => (
         <span
           key={part}
           aria-hidden="true"
           className={cn(
             partFont.className,
-            "min-w-9 rounded-sm px-1 py-0.5 text-xs leading-tight text-white",
+            "relative min-w-9 rounded-sm px-0.5 py-0.5 text-xs leading-tight text-white",
             PART_BACKGROUND[part],
           )}
         >
+          {/* 폰의 좁은 칸에서 배지가 넓어지지 않게 모서리에 걸쳐 둔다. */}
+          {count === mainCount && (
+            <CrownIcon className="absolute -top-2 -left-1.5 size-3.5 -rotate-18 fill-amber-300 stroke-amber-950" />
+          )}
           {part}
+          {count}
         </span>
       ))}
-      {/* 폰의 좁은 칸에서도 다섯 자리 합계가 잘리지 않게 단위를 아랫줄에 둔다. */}
+      {/* 폰의 좁은 칸에서도 다섯 자리 합계와 단위가 한 줄에 들어가게 글자를 줄인다. */}
       {totalKg > 0 && (
-        <span aria-hidden="true" className="flex flex-col text-[0.625rem] font-semibold leading-tight tracking-tight">
-          <span>{Math.round(totalKg).toLocaleString()}</span>
-          <span className="font-medium opacity-70">kg</span>
+        <span aria-hidden="true" className="text-[0.5625rem] font-semibold leading-tight tracking-tight whitespace-nowrap sm:text-[0.625rem]">
+          {Math.round(totalKg).toLocaleString()}
+          <span className="text-[0.5rem] font-medium opacity-70 sm:text-[0.625rem]">kg</span>
         </span>
       )}
     </Button>

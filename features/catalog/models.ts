@@ -884,8 +884,7 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "gym80 Pure Kraft Pullover", category: "Plate", src: "/machines/x-gym80-gym80-pure-kraft-pullover-4350n-25cec8.jpg" },
   ],
   "어시스티드 풀업/딥|Gym80": [
-    { name: "gym80 Kneeling / Chinning-Dipping Machine", category: "Pin", src: "/machines/x-gym80-gym80-kneeling-chinning-dipping-machine-3017-b13bf6.jpg" },
-    { name: "gym80 Sygnum 3017 Kneeling / Chinning-Dipping Machine", category: "Pin", src: "/machines/x-gym80-gym80-3017-kneeling-chinning-dipping-machine-aee544.jpg" },
+    { name: "gym80 Kneeling / Chinning-Dipping Machine", category: "Pin", src: "/machines/x-gym80-gym80-3017-kneeling-chinning-dipping-machine-aee544.jpg" },
   ],
   "백 익스텐션 머신|Gym80": [
     { name: "gym80 Lower Back Machine", category: "Pin", src: "/machines/x-gym80-gym80-lower-back-machine-3007-a39c7e.jpg" },
@@ -910,7 +909,6 @@ export const MODELS: Record<string, MachineModel[]> = {
     { name: "gym80 Lying Leg Curl", category: "Pin", src: "/machines/x-gym80-gym80-lying-leg-curl-3002-be7d1c.jpg" },
   ],
   "핵 스쿼트|Gym80": [
-    { name: "gym80 Pure Kraft Squat Machine", category: "Plate", src: "/machines/x-gym80-gym80-pure-kraft-squat-machine-4038n-c43bb3.jpg" },
     { name: "gym80 Pure Kraft Pendulum Squat", category: "Plate", src: "/machines/x-gym80-gym80-pure-kraft-pendulum-squat-4353n-211a70.jpg" },
   ],
   "힙 어브덕션|Gym80": [
@@ -941,8 +939,6 @@ export const MODELS: Record<string, MachineModel[]> = {
   "트라이셉스 딥 머신|Gym80": [
     { name: "gym80 Dip Machine", category: "Pin", src: "/machines/x-gym80-gym80-dip-machine-3036-3b5409.jpg" },
     { name: "gym80 Pure Kraft Triceps Dip Dual", category: "Plate", src: "/machines/x-gym80-gym80-pure-kraft-triceps-dip-dual-4335-9850e0.jpg" },
-    { name: "gym80 Sygnum 3036 Dip Machine", category: "Pin", src: "/machines/x-gym80-gym80-3036-dip-machine-f2b8cc.jpg" },
-    { name: "gym80 Pure Kraft 4335 Triceps Dip Dual", category: "Plate", src: "/machines/x-gym80-gym80-4335-pure-kraft-triceps-dip-dual-da8d77.jpg" },
     { name: "gym80 Standing 5904 Standing Triceps Dip", category: "Plate", src: "/machines/x-gym80-gym80-5904-standing-triceps-dip-6ed4fe.jpg" },
     { name: "gym80 80Athletics 80A00015 Triceps Dip", category: "Plate", src: "/machines/x-gym80-gym80-80a00015-triceps-dip-8ac161.jpg" },
   ],

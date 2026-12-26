@@ -892,6 +892,7 @@ export const MODELS: Record<string, MachineModel[]> = {
   "숄더 프레스|Gym80": [
     { name: "gym80 Shoulder Press", category: "Pin", src: "/machines/x-gym80-gym80-shoulder-press-3032-029c8b.jpg" },
     { name: "gym80 Pure Kraft Shoulder Press Dual", category: "Plate", src: "/machines/x-gym80-gym80-pure-kraft-shoulder-press-dual-4320-b262ca.jpg" },
+    { name: "Pure Kraft Neck Press (4371)", category: "Plate", src: "/machines/gym80-pure-kraft-neck-press-4371.jpg" },
   ],
   "리어 델트 머신|Gym80": [
     { name: "gym80 Butterfly Reverse", category: "Pin", src: "/machines/x-gym80-gym80-butterfly-reverse-3025-408005.jpg" },

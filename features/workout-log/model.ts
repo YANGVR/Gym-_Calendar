@@ -73,13 +73,29 @@ export function withBodyKg(sets: WorkoutSet[], bodyKg: number | null): WorkoutSe
   });
 }
 
-/** date까지의 기록 중 가장 최근에 적은 몸무게. */
-export function latestBodyKg(log: Workout[], date: string): number | undefined {
+/** 몸무게를 세트 무게로 쓰는 종목에서, 세트에 적힌 몸무게. */
+export function ownWeightKgOf(sets: WorkoutSet[]): number | undefined {
+  return sets.find((set) => set.weightKg !== null && set.weightKg > 0)?.weightKg ?? undefined;
+}
+
+/** 횟수를 적은 모든 줄의 무게를 몸무게로 채운다. 횟수가 없는 줄은 빈 줄로 남긴다. */
+export function withOwnWeight(sets: WorkoutSet[], kg: number | undefined): WorkoutSet[] {
+  return sets.map((set) => ({ ...set, weightKg: set.reps === null ? null : (kg ?? null) }));
+}
+
+/** date까지의 기록 중 가장 최근에 적은 몸무게. usesBodyWeight는 몸무게를 세트 무게로 쓰는 종목인지 알려 준다. */
+export function latestBodyKg(
+  log: Workout[],
+  date: string,
+  usesBodyWeight: (exercise: string) => boolean = () => false
+): number | undefined {
+  const bodyOf = (workout: Workout) =>
+    usesBodyWeight(workout.exercise) ? ownWeightKgOf(workout.sets) : bodyKgOf(workout.sets);
   const latest = log
-    .filter((workout) => workout.date <= date && bodyKgOf(workout.sets) !== undefined)
+    .filter((workout) => workout.date <= date && bodyOf(workout) !== undefined)
     .sort((a, b) => a.date.localeCompare(b.date))
     .at(-1);
-  return latest && bodyKgOf(latest.sets);
+  return latest && bodyOf(latest);
 }
 
 function createId(): string {

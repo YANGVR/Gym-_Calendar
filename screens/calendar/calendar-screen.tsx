@@ -10,7 +10,7 @@ import { NumberField } from "@/components/number-field";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
-import { PARTS, imageOf, isEquipment } from "@/features/catalog";
+import { PARTS, imageOf, isEquipment, usesBodyWeight } from "@/features/catalog";
 import { formatWeight, fromDisplayWeight, useUnitOf, type WeightUnit } from "@/features/weight-unit";
 import {
   addSet,
@@ -20,6 +20,7 @@ import {
   dayVolumeKg,
   isRecorded,
   matchPreviousSets,
+  ownWeightKgOf,
   partsByWorkoutCount,
   previousSession,
   removeSet,
@@ -306,6 +307,9 @@ function WorkoutCard({
   const rows = workout.sets.map((set, index) => ({ set, index, label: setLabel(numbers[index]) }));
   const previousByRow = matchPreviousSets(workout.sets, previous);
   const totalKg = totalVolumeKg(workout.sets, baseKg);
+  // 몸무게를 세트 무게로 쓰는 종목은 횟수만 고치고, 새 세트에는 그날의 몸무게를 채운다.
+  const ownWeight = usesBodyWeight(workout.exercise);
+  const ownWeightKg = ownWeightKgOf(workout.sets);
   // 고치는 중에는 값을 지워 다시 입력하는 줄도 남겨 둔다.
   const sets = editing ? rows : rows.filter(({ set }) => isRecorded(set));
 
@@ -350,9 +354,12 @@ function WorkoutCard({
         {editing ? (
           <ul className="flex flex-col gap-2">
             {sets.map(({ set, index, label }) => (
-              <li key={index} className="grid grid-cols-[4rem_1fr_1fr_3.5rem] items-center gap-2">
+              <li key={index} className={cn(
+                  "grid items-center gap-2",
+                  ownWeight ? "grid-cols-[4rem_1fr_3.5rem]" : "grid-cols-[4rem_1fr_1fr_3.5rem]"
+                )}>
                 <span className="whitespace-nowrap text-sm font-bold text-muted-foreground">{label}</span>
-                <NumberField
+                {!ownWeight && <NumberField
                   label={`${label} 무게`}
                   value={set.weightKg}
                   suffix={unit}
@@ -364,7 +371,7 @@ function WorkoutCard({
                     return text.trim() === "" || Number.isNaN(value) ? null : fromDisplayWeight(value, unit);
                   }}
                   onCommit={(value) => onChangeSet(index, { weightKg: value })}
-                />
+                />}
                 <NumberField
                   label={`${label} 횟수`}
                   value={set.reps}
@@ -376,7 +383,7 @@ function WorkoutCard({
                     const value = Number(text.trim());
                     return text.trim() === "" || Number.isNaN(value) ? null : Math.round(value);
                   }}
-                  onCommit={(value) => onChangeSet(index, { reps: value })}
+                  onCommit={(value) => onChangeSet(index, ownWeight && ownWeightKg !== undefined ? { reps: value, weightKg: ownWeightKg } : { reps: value })}
                 />
                 <ConfirmButton
                   variant="outline"

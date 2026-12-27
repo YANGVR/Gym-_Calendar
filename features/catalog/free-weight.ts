@@ -671,6 +671,10 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
         steps: ["바닥에 누워 무릎을 세우고 손을 머리 옆에 둡니다.", "복근을 말아 상체를 일으키며 팔꿈치를 무릎 쪽으로 가져옵니다.", "천천히 누우며 돌아옵니다."],
       },
       {
+        name: "행잉 레그 레이즈",
+        steps: ["철봉을 어깨너비로 잡고 팔을 펴서 매달립니다.", "무릎을 편 채 아랫배 힘으로 다리를 몸통과 90도가 될 때까지 들어 올립니다.", "몸이 흔들리지 않게 천천히 내립니다."],
+      },
+      {
         name: "캡틴 체어 니 레이즈",
         steps: ["캡틴 체어에 팔꿈치를 올리고 등을 기대어 몸을 지탱합니다.", "아랫배 힘으로 무릎을 가슴 쪽으로 끌어올립니다.", "몸이 흔들리지 않게 천천히 내립니다."],
       },
@@ -873,10 +877,21 @@ const FREE_WEIGHT_IMAGES: Record<string, string> = {
   "Bodyweight|디클라인 벤치 레그 레이즈": "/free-weight/bodyweight-decline-bench-leg-raise.png",
   "Bodyweight|토르소 트위스트": "/free-weight/bodyweight-torso-twist.png",
   "Bodyweight|엘보 싯업": "/free-weight/bodyweight-elbow-sit-up.png",
+  "Bodyweight|행잉 레그 레이즈": "/free-weight/bodyweight-hanging-leg-raise.png",
   "Bodyweight|캡틴 체어 니 레이즈": "/free-weight/bodyweight-captains-chair-knee-raise.png",
   "Bodyweight|캡틴 체어 오블리크 니 레이즈": "/free-weight/bodyweight-captains-chair-oblique-knee-raise.png",
   "Bodyweight|러시안 트위스트": "/free-weight/bodyweight-russian-twist.png",
 };
+
+/** Everkinetic·wger(CC BY-SA)가 아닌 그림의 출처. */
+const OTHER_IMAGE_SOURCES: Record<string, string> = {
+  "Bodyweight|행잉 레그 레이즈": "Endomondo",
+};
+
+/** 기본 출처(Everkinetic, wger)와 다른 곳에서 온 그림이면 그 출처. */
+export function freeWeightImageSource(exercise: string, equipment: Equipment): string | undefined {
+  return OTHER_IMAGE_SOURCES[`${equipment}|${exercise}`];
+}
 
 /** 프리웨이트 운동 사진 주소. 없으면 undefined. */
 export function freeWeightImage(exercise: string, equipment: Equipment): string | undefined {

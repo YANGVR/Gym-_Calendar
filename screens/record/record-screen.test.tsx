@@ -3,17 +3,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { replace, stored } = vi.hoisted(() => ({
   replace: vi.fn(),
-  stored: { log: [] as unknown[] },
+  stored: { log: [] as unknown[], params: "", update: vi.fn() },
 }));
 
 vi.mock("next/navigation", () => ({
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams(stored.params),
   useRouter: () => ({ replace, push: vi.fn() }),
 }));
 vi.mock("@/lib/supabase/client", () => ({ createClient: () => ({}) }));
 vi.mock("@/features/workout-log", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/features/workout-log")>()),
-  useWorkoutLog: () => [stored.log, vi.fn()],
+  useWorkoutLog: () => [stored.log, stored.update],
 }));
 
 import { equipmentOf, freeWeightExercises } from "@/features/catalog";
@@ -309,5 +309,34 @@ describe("운동 검색", () => {
     render(<RecordScreen />);
     search("없는머신");
     expect(screen.getByRole("status")).toHaveTextContent("검색 결과가 없어요");
+  });
+});
+
+describe("행잉 레그 레이즈 기록", () => {
+  it("무게 칸 대신 몸무게를 한 번 적고, 모든 세트에 그 무게로 저장한다", () => {
+    stored.log = [];
+    stored.update.mockClear();
+    stored.params = "part=복근&exercise=행잉 레그 레이즈&brand=Bodyweight";
+    render(<RecordScreen />);
+
+    expect(screen.queryByLabelText("1세트 무게")).not.toBeInTheDocument();
+    const type = (label: string, value: string) => {
+      const input = screen.getByLabelText(label);
+      fireEvent.change(input, { target: { value } });
+      fireEvent.blur(input);
+    };
+    type("1세트 횟수", "12");
+    expect(screen.getByRole("button", { name: "저장" })).toBeDisabled();
+    type("몸무게", "62");
+    fireEvent.click(screen.getByRole("button", { name: "세트 추가" }));
+    type("2세트 횟수", "10");
+    fireEvent.click(screen.getByRole("button", { name: "저장" }));
+
+    const saved = stored.update.mock.calls[0][0]([]);
+    expect(saved[0].sets).toEqual([
+      { weightKg: 62, reps: 12 },
+      { weightKg: 62, reps: 10 },
+    ]);
+    stored.params = "";
   });
 });

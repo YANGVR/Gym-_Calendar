@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   addSet,
+  latestBodyKg,
+  withOwnWeight,
   compareSet,
   totalVolumeKg,
   datesWithRecords,
@@ -289,5 +291,22 @@ describe("어시스티드 운동량", () => {
     const key = { ...target, exercise: "어시스티드 풀업/딥" };
     const log = addSet(saveSets([], key, [{ weightKg: 30, reps: 10, bodyKg: 75 }]), key);
     expect(log[0].sets[1]).toEqual({ weightKg: null, reps: null, bodyKg: 75 });
+  });
+});
+
+describe("몸무게를 세트 무게로 쓰는 운동", () => {
+  it("횟수를 적은 세트에만 몸무게가 들어간다", () => {
+    const sets = withOwnWeight([{ weightKg: null, reps: 12 }, { weightKg: null, reps: 10 }, { weightKg: 62, reps: null }], 62);
+    expect(sets.map((set) => set.weightKg)).toEqual([62, 62, null]);
+    expect(totalVolumeKg(sets)).toBe(62 * 22);
+  });
+
+  it("가장 최근에 적은 몸무게를 운동 종류와 상관없이 찾는다", () => {
+    const assisted = { ...target, date: "2026-12-01", exercise: "어시스티드 풀업/딥" };
+    const own = { ...target, date: "2026-12-05", exercise: "행잉 레그 레이즈" };
+    const log = saveSets(saveSets([], assisted, [{ weightKg: 30, reps: 10, bodyKg: 62 }]), own, [{ weightKg: 63, reps: 12 }]);
+    const uses = (exercise: string) => exercise === own.exercise;
+    expect(latestBodyKg(log, "2026-12-04", uses)).toBe(62);
+    expect(latestBodyKg(log, "2026-12-09", uses)).toBe(63);
   });
 });

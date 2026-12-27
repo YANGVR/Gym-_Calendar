@@ -30,6 +30,7 @@ import {
   imageOf,
   modelsIn,
   modelsOf,
+  freeWeightImageSource,
   isEquipment,
   equipmentOf,
   freeWeightExercises,
@@ -43,6 +44,7 @@ import {
   type ExerciseKind,
   type MachineCategory,
   isAssisted,
+  usesBodyWeight,
 } from "@/features/catalog";
 import {
   formatWeight,
@@ -55,7 +57,9 @@ import {
   bestSession,
   bodyKgOf,
   latestBodyKg,
+  ownWeightKgOf,
   withBodyKg,
+  withOwnWeight,
   compareSet,
   matchPreviousSets,
   clearDraft,
@@ -568,8 +572,18 @@ function WorkoutPanel({
   // 어시스티드 머신은 세트마다 몸무게를 함께 저장해, 나중에 몸무게가 바뀌어도 지난 운동량이 그대로다.
   // 아직 기록이 없는 날은 마지막으로 적은 몸무게를 미리 넣는다.
   const assisted = isAssisted(selected.exercise);
-  const bodyKg = assisted ? (bodyKgOf(rows) ?? (workout ? undefined : latestBodyKg(log, date))) : undefined;
-  const sets = bodyKg === undefined ? rows : withBodyKg(rows, bodyKg);
+  // 맨몸 종목은 무게를 세트마다 적지 않고, 몸무게 하나를 모든 세트의 무게로 저장한다.
+  const ownWeight = usesBodyWeight(selected.exercise);
+  const bodyKg = ownWeight
+    ? (ownWeightKgOf(rows) ?? ownWeightKgOf(workout?.sets ?? []) ?? latestBodyKg(log, date, usesBodyWeight))
+    : assisted
+      ? (bodyKgOf(rows) ?? (workout ? undefined : latestBodyKg(log, date, usesBodyWeight)))
+      : undefined;
+  const sets = ownWeight
+    ? withOwnWeight(rows, bodyKg)
+    : bodyKg === undefined
+      ? rows
+      : withBodyKg(rows, bodyKg);
   // 몸무게만 미리 채워진 빈 화면은 바뀐 것이 아니다.
   const dirty =
     JSON.stringify(withoutBlankSets(sets)) !==
@@ -590,6 +604,9 @@ function WorkoutPanel({
   const previousByRow = matchPreviousSets(sets, previous);
   const best = bestSession(log, selected, date, baseKg ?? 0);
   const video = hasVideo(selected.exercise, selected.brand);
+  const otherImageSource = isEquipment(selected.brand)
+    ? freeWeightImageSource(selected.exercise, selected.brand)
+    : undefined;
   // 같은 머신으로 하는 다른 동작(안쪽·바깥쪽, 스미스 머신의 각 동작)을 이 화면에서 바꿔 고른다.
   const variants = isEquipment(selected.brand)
     ? null
@@ -721,16 +738,22 @@ function WorkoutPanel({
             />
             {isEquipment(selected.brand) && (
               <p className="text-xs text-muted-foreground">
-                운동 그림: Everkinetic, wger (
-                <a
-                  href="https://creativecommons.org/licenses/by-sa/4.0/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline underline-offset-2"
-                >
-                  CC BY-SA 4.0
-                </a>
-                )
+                {otherImageSource ? (
+                  `운동 그림: ${otherImageSource}`
+                ) : (
+                  <>
+                    운동 그림: Everkinetic, wger (
+                    <a
+                      href="https://creativecommons.org/licenses/by-sa/4.0/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-2"
+                    >
+                      CC BY-SA 4.0
+                    </a>
+                    )
+                  </>
+                )}
               </p>
             )}
             <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
@@ -750,14 +773,20 @@ function WorkoutPanel({
         </Card>
       )}
 
-      {assisted && (
+      {(assisted || ownWeight) && (
         <div className="flex items-center gap-3">
           <span className="shrink-0 text-sm font-medium">몸무게</span>
           <div className="w-44">
             <NumberField
               label="몸무게"
               value={bodyKg ?? null}
-              suffix={unit}
+              suffix={
+                ownWeight ? (
+                  <UnitButton unit={unit} onToggle={() => setUnit(unit === "kg" ? "lb" : "kg")} />
+                ) : (
+                  unit
+                )
+              }
               inputMode="decimal"
               placeholder="입력"
               resetKey={unit}
@@ -768,11 +797,23 @@ function WorkoutPanel({
                   ? null
                   : fromDisplayWeight(value, unit);
               }}
-              onCommit={(kg) => setRows((current) => withBodyKg(current, kg))}
+              onCommit={(kg) =>
+                setRows((current) =>
+                  ownWeight
+                    ? current.map((row) => ({ ...row, weightKg: kg }))
+                    : withBodyKg(current, kg),
+                )
+              }
             />
           </div>
           <span className="text-xs text-muted-foreground">
-            {bodyKg === undefined ? "적으면 보조 무게를 빼요" : "세트 무게를 여기서 빼요"}
+            {ownWeight
+              ? bodyKg === undefined
+                ? "적어야 저장할 수 있어요"
+                : "모든 세트에 들어가요"
+              : bodyKg === undefined
+                ? "적으면 보조 무게를 빼요"
+                : "세트 무게를 여기서 빼요"}
           </span>
         </div>
       )}
@@ -831,6 +872,7 @@ function WorkoutPanel({
             previousSet={previousByRow[index]}
             unit={unit}
             baseKg={baseKg}
+            ownWeight={ownWeight}
             onToggleUnit={() => setUnit(unit === "kg" ? "lb" : "kg")}
             onChange={(patch) =>
               setRows((current) =>
@@ -864,7 +906,7 @@ function WorkoutPanel({
       </Button>
       <Button
         size="lg"
-        disabled={!dirty}
+        disabled={!dirty || (ownWeight && bodyKg === undefined)}
         onClick={() => {
           const saved = withoutBlankSets(sets);
           updateLog((current) => saveSets(current, target, sets));
@@ -927,12 +969,25 @@ function TotalVolume({
   );
 }
 
+function UnitButton({ unit, onToggle }: { unit: WeightUnit; onToggle: () => void }) {
+  return (
+    <InputGroupButton
+      variant="outline"
+      aria-label={`무게 단위 ${unit}. 누르면 ${unit === "kg" ? "lb" : "kg"}로 바꿔요`}
+      onClick={onToggle}
+    >
+      {unit}
+    </InputGroupButton>
+  );
+}
+
 function SetRow({
   label,
   set,
   previousSet,
   unit,
   baseKg,
+  ownWeight,
   onToggleUnit,
   onChange,
   onRemove,
@@ -942,6 +997,8 @@ function SetRow({
   previousSet: { weightKg: number; reps: number } | undefined;
   unit: WeightUnit;
   baseKg: number | null;
+  /** 무게 칸 없이 횟수만 적는 종목. 무게는 위에 적은 몸무게다. */
+  ownWeight: boolean;
   onToggleUnit: () => void;
   onChange: (patch: Partial<WorkoutSet>) => void;
   onRemove: () => void;
@@ -951,22 +1008,19 @@ function SetRow({
   const blank = set.weightKg === null && set.reps === null;
 
   return (
-    <li className="grid grid-cols-[4rem_1fr_1fr_3.5rem] items-center gap-x-2 gap-y-1">
+    <li
+      className={cn(
+        "grid items-center gap-x-2 gap-y-1",
+        ownWeight ? "grid-cols-[4rem_1fr_3.5rem]" : "grid-cols-[4rem_1fr_1fr_3.5rem]",
+      )}
+    >
       <span className="whitespace-nowrap text-sm font-bold text-muted-foreground">
         {label}
       </span>
-      <NumberField
+      {!ownWeight && <NumberField
         label={`${label} 무게`}
         value={set.weightKg}
-        suffix={
-          <InputGroupButton
-            variant="outline"
-            aria-label={`무게 단위 ${unit}. 누르면 ${unit === "kg" ? "lb" : "kg"}로 바꿔요`}
-            onClick={onToggleUnit}
-          >
-            {unit}
-          </InputGroupButton>
-        }
+        suffix={<UnitButton unit={unit} onToggle={onToggleUnit} />}
         inputMode="decimal"
         placeholder={
           previousSet ? formatWeight(previousSet.weightKg, unit) : "무게"
@@ -980,7 +1034,7 @@ function SetRow({
             : fromDisplayWeight(value, unit);
         }}
         onCommit={(value) => onChange({ weightKg: value })}
-      />
+      />}
       <NumberField
         label={`${label} 횟수`}
         value={set.reps}
@@ -1007,7 +1061,7 @@ function SetRow({
       >
         <MinusIcon />
       </ConfirmButton>
-      <p className="col-start-2 col-end-5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+      <p className="col-start-2 -col-end-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
         {(baseKg !== null || set.bodyKg !== undefined) && set.weightKg !== null && (
           <span className="font-semibold text-foreground">
             {set.bodyKg === undefined ? "합계" : "실제"} {formatWeight(loadKg({ weightKg: set.weightKg, bodyKg: set.bodyKg }, baseKg ?? 0), unit)}

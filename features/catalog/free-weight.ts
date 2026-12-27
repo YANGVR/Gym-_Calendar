@@ -863,7 +863,7 @@ const FREE_WEIGHT_IMAGES: Record<string, string> = {
   "Cable|양팔 로프 오버헤드 트라이셉스 익스텐션": "/free-weight/cable-two-arm-rope-overhead-triceps-extension.png",
   "Cable|케이블 페이스 풀": "/free-weight/cable-face-pull-steps.png",
   "Cable|하이 케이블 리어 델트 플라이": "/free-weight/cable-high-rear-delt-fly-end.png",
-  "Cable|케이블 리버스 플라이": "/free-weight/cable-reverse-fly.png",
+  "Cable|케이블 리버스 플라이": "/free-weight/cable-reverse-fly-end.png",
   "Dumbbell|헥스 프레스": "/free-weight/dumbbell-hex-press.png",
   "Cable|시티드 플라이": "/free-weight/cable-seated-fly.png",
   "Bodyweight|핑거팁 푸시업": "/free-weight/bodyweight-finger-push-up.png",
@@ -892,6 +892,7 @@ const FREE_WEIGHT_IMAGES: Record<string, string> = {
 const OTHER_IMAGE_SOURCES: Record<string, string> = {
   "Bodyweight|행잉 레그 레이즈": "Endomondo",
   "Cable|양팔 로프 오버헤드 트라이셉스 익스텐션": "BurnFit",
+  "Cable|케이블 리버스 플라이": "BurnFit",
 };
 
 /** 기본 출처(Everkinetic, wger)와 다른 곳에서 온 그림이면 그 출처. */

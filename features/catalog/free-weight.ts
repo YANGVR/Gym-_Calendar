@@ -572,7 +572,11 @@ const FREE_WEIGHT: Record<string, Record<Equipment, FreeWeightEntry[]>> = {
       },
       {
         name: "로프 오버헤드 트라이셉스 익스텐션",
-        steps: ["낮거나 중간 높이 풀리에 로프를 걸고 케이블을 등지고 서서, 로프를 머리 뒤에서 두 손으로 잡고 한 발을 앞으로 내딛습니다.", "팔꿈치를 머리 옆에 모은 채 로프를 머리 위로 곧게 펴 올립니다.", "삼두가 늘어나도록 천천히 로프를 머리 뒤로 내립니다."],
+        steps: ["낮은 풀리에 로프를 걸고 케이블을 등지고 서서, 로프를 머리 뒤에서 한 손으로 잡고 반대 손으로 팔꿈치를 받칩니다.", "팔꿈치를 머리 옆에 고정한 채 팔을 머리 위로 곧게 펴 올립니다.", "삼두가 늘어나도록 천천히 머리 뒤로 내리고, 반대쪽도 반복합니다."],
+      },
+      {
+        name: "양팔 로프 오버헤드 트라이셉스 익스텐션",
+        steps: ["낮은 풀리에 로프를 걸고 케이블을 등지고 서서, 로프 양 끝을 머리 뒤에서 두 손으로 잡습니다.", "팔꿈치를 머리 옆에 모은 채 두 팔을 머리 위로 곧게 펴 올립니다.", "삼두가 늘어나도록 천천히 로프를 머리 뒤로 내립니다."],
       },
     ],
     Bodyweight: [
@@ -856,6 +860,7 @@ const FREE_WEIGHT_IMAGES: Record<string, string> = {
   "Cable|니링 트라이셉스 익스텐션": "/free-weight/cable-kneeling-triceps-extension.png",
   "Cable|니링 컨센트레이션 트라이셉스 익스텐션": "/free-weight/cable-kneeling-triceps-concentration-extension.png",
   "Cable|로프 오버헤드 트라이셉스 익스텐션": "/free-weight/cable-rope-overhead-triceps-extension-steps.png",
+  "Cable|양팔 로프 오버헤드 트라이셉스 익스텐션": "/free-weight/cable-two-arm-rope-overhead-triceps-extension.png",
   "Cable|케이블 페이스 풀": "/free-weight/cable-face-pull-steps.png",
   "Cable|하이 케이블 리어 델트 플라이": "/free-weight/cable-high-rear-delt-fly-end.png",
   "Cable|케이블 리버스 플라이": "/free-weight/cable-reverse-fly.png",
@@ -886,6 +891,7 @@ const FREE_WEIGHT_IMAGES: Record<string, string> = {
 /** Everkinetic·wger(CC BY-SA)가 아닌 그림의 출처. */
 const OTHER_IMAGE_SOURCES: Record<string, string> = {
   "Bodyweight|행잉 레그 레이즈": "Endomondo",
+  "Cable|양팔 로프 오버헤드 트라이셉스 익스텐션": "BurnFit",
 };
 
 /** 기본 출처(Everkinetic, wger)와 다른 곳에서 온 그림이면 그 출처. */

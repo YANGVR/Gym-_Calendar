@@ -1,6 +1,6 @@
 "use client";
 
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { ArrowDownIcon, MinusIcon, PlusIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -53,6 +53,7 @@ import {
   type WeightUnit,
 } from "@/features/weight-unit";
 import {
+  appendDropSet,
   appendSet,
   bestSession,
   bodyKgOf,
@@ -65,6 +66,7 @@ import {
   clearDraft,
   findWorkout,
   getDraft,
+  groupDrops,
   insertWarmupSet,
   isRecorded,
   previousSession,
@@ -73,11 +75,11 @@ import {
   saveSets,
   sessionsOf,
   setDraft,
-  setLabel,
-  setNumbers,
+  setLabels,
   totalVolumeKg,
   useWorkoutLog,
   withoutBlankSets,
+  withoutSet,
   workingSets,
   workoutsOn,
   type WorkoutSet,
@@ -94,6 +96,7 @@ import {
 } from "../record-link";
 
 import { ExerciseSearchField, ExerciseSearchResults } from "./exercise-search";
+import { DROP_TEXT } from "../drop-style";
 import { useMachineBase } from "../use-machine-base";
 import { formatVolume, VolumeComparison, VolumeDiff } from "../volume-diff";
 
@@ -560,7 +563,7 @@ function WorkoutPanel({
   const target = { ...selected, date };
   const workout = findWorkout(log, target);
   const previous = previousSession(log, selected, date);
-  const previousSets = previous ? workingSets(previous) : [];
+  const previousSets = previous ? recordedSets(previous).filter((set) => !set.warmup) : [];
   // 입력 중인 세트는 저장 버튼을 눌러야 기록에 반영한다. 다른 화면에 갔다 와도 이어 쓰도록 임시로 보관해 둔다.
   const [rows, setRows] = useState<WorkoutSet[]>(
     () =>
@@ -600,7 +603,7 @@ function WorkoutPanel({
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
-  const numbers = setNumbers(sets);
+  const labels = setLabels(sets);
   const previousByRow = matchPreviousSets(sets, previous);
   const best = bestSession(log, selected, date, baseKg ?? 0);
   const video = hasVideo(selected.exercise, selected.brand);
@@ -620,6 +623,30 @@ function WorkoutPanel({
     const rest = workoutsOn(next, date)[0];
     onNavigate(rest ? { ...rest, date } : { date });
   }
+
+  /** index번째 세트의 입력 줄. 드랍 카드 안에서는 보이는 이름(시작, 드랍 1)과 읽어 주는 이름이 다르다. */
+  const setRow = (index: number, card?: { label: string; name: string }) => (
+    <SetRow
+      label={card?.label ?? labels[index]}
+      name={card?.name ?? labels[index]}
+      compact={card !== undefined}
+      set={sets[index]}
+      previousSet={previousByRow[index]}
+      unit={unit}
+      baseKg={baseKg}
+      ownWeight={ownWeight}
+      onToggleUnit={() => setUnit(unit === "kg" ? "lb" : "kg")}
+      onChange={(patch) =>
+        setRows((current) => current.map((row, i) => (i === index ? { ...row, ...patch } : row)))
+      }
+      onRemove={() =>
+        setRows((current) => {
+          const next = withoutSet(current, index);
+          return next.length > 0 ? next : [{ weightKg: null, reps: null }];
+        })
+      }
+    />
+  );
 
   return (
     <div className="flex flex-col gap-4">
@@ -848,8 +875,8 @@ function WorkoutPanel({
       <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
         {previous
           ? `지난 기록 · ${formatDateLabel(previous.date)} — ${previousSets
-              .map((set) => `${formatWeight(set.weightKg, unit)}×${set.reps}`)
-              .join(", ")}`
+              .map((set, index) => `${index === 0 ? "" : set.drop ? " → " : ", "}${formatWeight(set.weightKg, unit)}×${set.reps}`)
+              .join("")}`
           : "첫 기록이에요. 비교할 지난 기록이 아직 없어요."}
       </p>
 
@@ -864,30 +891,58 @@ function WorkoutPanel({
       </Button>
 
       <ul className="flex flex-col gap-3">
-        {sets.map((set, index) => (
-          <SetRow
-            key={index}
-            label={setLabel(numbers[index])}
-            set={set}
-            previousSet={previousByRow[index]}
-            unit={unit}
-            baseKg={baseKg}
-            ownWeight={ownWeight}
-            onToggleUnit={() => setUnit(unit === "kg" ? "lb" : "kg")}
-            onChange={(patch) =>
-              setRows((current) =>
-                current.map((row, i) => (i === index ? { ...row, ...patch } : row)),
-              )
-            }
-            onRemove={() =>
-              setRows((current) => {
-                const next = current.filter((_, i) => i !== index);
-                return next.length > 0 ? next : [{ weightKg: null, reps: null }];
-              })
-            }
-          />
-        ))}
+        {groupDrops(sets).map(([start, ...drops]) =>
+          drops.length === 0 ? (
+            <li key={start}>{setRow(start)}</li>
+          ) : (
+            <li
+              key={start}
+              aria-label={`${labels[start]} 드랍세트`}
+              className="flex flex-col gap-2 rounded-lg border border-orange-300 bg-orange-50 p-2.5 dark:border-orange-900 dark:bg-orange-950/30"
+            >
+              <p className="flex items-center gap-2 text-sm font-bold">
+                {labels[start]}
+                <span className="rounded bg-orange-700 px-1.5 py-0.5 text-[0.6875rem] leading-none text-white">
+                  DROP ×{drops.length}
+                </span>
+                <span className="ml-auto text-xs font-medium text-muted-foreground tabular-nums">
+                  {[start, ...drops].reduce((sum, index) => sum + (sets[index].reps ?? 0), 0)}회 ·{" "}
+                  {formatVolume(totalVolumeKg([start, ...drops].map((index) => sets[index]), baseKg ?? 0), unit)}
+                </span>
+              </p>
+              {setRow(start, { label: "시작", name: labels[start] })}
+              {drops.map((index) => (
+                <div key={index}>
+                  {setRow(index, { label: labels[index], name: `${labels[start]} ${labels[index]}` })}
+                </div>
+              ))}
+            </li>
+          ),
+        )}
       </ul>
+
+      <div className={cn("grid gap-2", !ownWeight && "grid-cols-2")}>
+        <Button
+          size="lg"
+          variant="outline"
+          onClick={() => setRows((current) => appendSet(current))}
+        >
+          <PlusIcon data-icon="inline-start" />
+          세트 추가
+        </Button>
+        {/* 몸무게로 하는 종목은 낮출 무게가 없다. */}
+        {!ownWeight && (
+          <Button
+            size="lg"
+            variant="outline"
+            className={DROP_TEXT}
+            onClick={() => setRows((current) => appendDropSet(current))}
+          >
+            <ArrowDownIcon data-icon="inline-start" />
+            드랍 추가
+          </Button>
+        )}
+      </div>
 
       <TotalVolume
         currentKg={totalVolumeKg(sets, baseKg ?? 0)}
@@ -896,14 +951,6 @@ function WorkoutPanel({
         unit={unit}
       />
 
-      <Button
-        size="lg"
-        variant="outline"
-        onClick={() => setRows((current) => appendSet(current))}
-      >
-        <PlusIcon data-icon="inline-start" />
-        세트 추가
-      </Button>
       <Button
         size="lg"
         disabled={!dirty || (ownWeight && bodyKg === undefined)}
@@ -983,6 +1030,8 @@ function UnitButton({ unit, onToggle }: { unit: WeightUnit; onToggle: () => void
 
 function SetRow({
   label,
+  name,
+  compact,
   set,
   previousSet,
   unit,
@@ -992,7 +1041,12 @@ function SetRow({
   onChange,
   onRemove,
 }: {
+  /** 줄 앞에 보이는 이름. */
   label: string;
+  /** 입력 칸과 삭제 버튼을 읽어 줄 때 쓰는 이름. */
+  name: string;
+  /** 카드 안이라 폭이 좁다. */
+  compact: boolean;
   set: WorkoutSet;
   previousSet: { weightKg: number; reps: number } | undefined;
   unit: WeightUnit;
@@ -1008,17 +1062,21 @@ function SetRow({
   const blank = set.weightKg === null && set.reps === null;
 
   return (
-    <li
+    <div
       className={cn(
         "grid items-center gap-x-2 gap-y-1",
-        ownWeight ? "grid-cols-[4rem_1fr_3.5rem]" : "grid-cols-[4rem_1fr_1fr_3.5rem]",
+        ownWeight
+          ? "grid-cols-[4rem_1fr_3.5rem]"
+          : compact
+            ? "grid-cols-[2.75rem_1fr_1fr_3rem]"
+            : "grid-cols-[4rem_1fr_1fr_3.5rem]",
       )}
     >
-      <span className="whitespace-nowrap text-sm font-bold text-muted-foreground">
+      <span className={cn("whitespace-nowrap text-sm font-bold", set.drop ? DROP_TEXT : "text-muted-foreground")}>
         {label}
       </span>
       {!ownWeight && <NumberField
-        label={`${label} 무게`}
+        label={`${name} 무게`}
         value={set.weightKg}
         suffix={<UnitButton unit={unit} onToggle={onToggleUnit} />}
         inputMode="decimal"
@@ -1036,7 +1094,7 @@ function SetRow({
         onCommit={(value) => onChange({ weightKg: value })}
       />}
       <NumberField
-        label={`${label} 횟수`}
+        label={`${name} 횟수`}
         value={set.reps}
         suffix="회"
         inputMode="numeric"
@@ -1054,7 +1112,7 @@ function SetRow({
       <ConfirmButton
         variant="outline"
         className="h-10 w-full text-destructive"
-        aria-label={`${label} 삭제`}
+        aria-label={`${name} 삭제`}
         confirmLabel="삭제"
         immediate={blank}
         onConfirm={onRemove}
@@ -1079,9 +1137,9 @@ function SetRow({
             )}
           </>
         ) : (
-          !set.warmup && <span>지난 기록 없음</span>
+          !set.warmup && !set.drop && <span>지난 기록 없음</span>
         )}
       </p>
-    </li>
+    </div>
   );
 }

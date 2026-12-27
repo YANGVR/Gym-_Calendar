@@ -5,6 +5,8 @@ export type WorkoutSet = {
   reps: number | null;
   /** 1세트 앞에 하는 워밍업 세트. 세트 번호, 세트별 비교, 세트별 차트에서 빠지고 총 운동량에는 들어간다. */
   warmup?: boolean;
+  /** 앞 세트에 이어 쉬지 않고 무게를 낮춰 한 줄. 세트 번호와 세트별 차트에서 빠지고 총 운동량에는 들어간다. */
+  drop?: boolean;
   /** 어시스티드 머신에서 그날의 몸무게(kg). 있으면 weightKg는 몸무게에서 빼는 보조 무게다. */
   bodyKg?: number;
 };
@@ -32,23 +34,62 @@ export function isRecorded(set: WorkoutSet): set is RecordedSet {
   return set.weightKg !== null && set.reps !== null;
 }
 
+/** 남길 줄만 고른다. 드랍을 거느린 세트가 빠지면, 남은 첫 드랍이 그 자리를 이어받아 앞 세트에 잘못 붙지 않는다. */
+function keepSets(sets: WorkoutSet[], keep: (set: WorkoutSet, index: number) => boolean): WorkoutSet[] {
+  let startLost = false;
+  return sets.flatMap((set, index) => {
+    const kept = keep(set, index);
+    if (!set.drop) startLost = !kept;
+    if (!kept) return [];
+    if (!set.drop || !startLost) return [set];
+    startLost = false;
+    const start = { ...set };
+    delete start.drop;
+    return [start];
+  });
+}
+
 export function recordedSets(workout: Workout): RecordedSet[] {
-  return workout.sets.filter(isRecorded);
+  return keepSets(workout.sets, isRecorded).filter(isRecorded);
 }
 
-/** 워밍업을 뺀 본 세트 중 값이 모두 입력된 것. 비교와 차트는 이것만 본다. */
+/** 워밍업과 드랍을 뺀 본 세트 중 값이 모두 입력된 것. 세트 수와 차트는 이것만 본다. */
 export function workingSets(workout: Workout): RecordedSet[] {
-  return recordedSets(workout).filter((set) => !set.warmup);
+  return recordedSets(workout).filter((set) => !set.warmup && !set.drop);
 }
 
-/** 목록 순서대로의 세트 번호. 워밍업은 번호가 없고(null), 본 세트만 1부터 센다. */
+/** 목록 순서대로의 자리. 워밍업과 드랍은 세트 번호를 늘리지 않고, 드랍은 앞 세트 안에서 1부터 센다. */
+function setSlots(sets: WorkoutSet[]) {
+  let number = 0;
+  let drop = 0;
+  let warmup = 0;
+  return sets.map((set) => {
+    if (set.warmup) return { number: null, label: "Warm-up", key: `warmup-${++warmup}` };
+    if (set.drop) return { number: null, label: `드랍 ${++drop}`, key: `${number}-${drop}` };
+    drop = 0;
+    number += 1;
+    return { number, label: `${number}세트`, key: `${number}` };
+  });
+}
+
+/** 목록 순서대로의 세트 번호. 워밍업과 드랍은 번호가 없다(null). */
 export function setNumbers(sets: WorkoutSet[]): (number | null)[] {
-  let count = 0;
-  return sets.map((set) => (set.warmup ? null : ++count));
+  return setSlots(sets).map(({ number }) => number);
 }
 
-export function setLabel(number: number | null): string {
-  return number === null ? "Warm-up" : `${number}세트`;
+/** 목록 순서대로의 이름: "Warm-up", "1세트", "드랍 1". */
+export function setLabels(sets: WorkoutSet[]): string[] {
+  return setSlots(sets).map(({ label }) => label);
+}
+
+/** 드랍을 앞 세트와 한 묶음으로 모은다. 값은 sets에서의 위치다. */
+export function groupDrops(sets: WorkoutSet[]): number[][] {
+  const groups: number[][] = [];
+  sets.forEach((set, index) => {
+    if (set.drop && groups.length > 0) groups[groups.length - 1].push(index);
+    else groups.push([index]);
+  });
+  return groups;
 }
 
 const BLANK: WorkoutSet = { weightKg: null, reps: null };
@@ -154,6 +195,18 @@ export function appendSet(sets: WorkoutSet[]): WorkoutSet[] {
   return [...base, blankFor(sets)];
 }
 
+/** 마지막 세트에 이어서 할 빈 드랍 줄을 붙인다. 이어 갈 본 세트가 없으면 본 세트를 붙인다. */
+export function appendDropSet(sets: WorkoutSet[]): WorkoutSet[] {
+  const last = sets.at(-1);
+  if (!last || last.warmup) return appendSet(sets);
+  return [...sets, { ...blankFor(sets), drop: true }];
+}
+
+/** index번째 줄을 뺀다. */
+export function withoutSet(sets: WorkoutSet[], index: number): WorkoutSet[] {
+  return keepSets(sets, (_, i) => i !== index);
+}
+
 /** 빈 워밍업 줄을 마지막 워밍업 바로 뒤, 곧 1세트 앞에 끼워 넣는다. */
 export function insertWarmupSet(sets: WorkoutSet[]): WorkoutSet[] {
   const base = sets.length === 0 ? [{ ...BLANK }] : sets;
@@ -168,7 +221,7 @@ export function addSet(log: Workout[], target: WorkoutTarget): Workout[] {
 
 /** 값이 하나도 없는 빈 줄을 뺀다. */
 export function withoutBlankSets(sets: WorkoutSet[]): WorkoutSet[] {
-  return sets.filter((set) => set.weightKg !== null || set.reps !== null);
+  return keepSets(sets, (set) => set.weightKg !== null || set.reps !== null);
 }
 
 /** 운동의 세트를 입력한 목록으로 통째로 바꿔 저장한다. 빈 줄은 버리고, 남는 줄이 없으면 운동을 지운다. */
@@ -179,7 +232,7 @@ export function saveSets(log: Workout[], target: WorkoutTarget, sets: WorkoutSet
 export function removeSet(log: Workout[], key: WorkoutKey, index: number): Workout[] {
   const existing = findWorkout(log, key);
   if (!existing) return log;
-  return upsert(log, { ...key, part: existing.part }, (sets) => sets.filter((_, i) => i !== index));
+  return upsert(log, { ...key, part: existing.part }, (sets) => withoutSet(sets, index));
 }
 
 export function removeWorkout(log: Workout[], id: string): Workout[] {
@@ -187,14 +240,13 @@ export function removeWorkout(log: Workout[], id: string): Workout[] {
 }
 
 /**
- * sets의 각 줄에 대응하는 지난 운동일의 세트. 본 세트는 같은 번호끼리, 워밍업은 같은 순서끼리 짝짓는다.
+ * sets의 각 줄에 대응하는 지난 운동일의 세트. 본 세트는 같은 번호끼리, 워밍업은 같은 순서끼리, 드랍은 같은 세트의 같은 순서끼리 짝짓는다.
  * 짝이 없으면 undefined.
  */
 export function matchPreviousSets(sets: WorkoutSet[], previous: Workout | undefined): (RecordedSet | undefined)[] {
-  const working = previous ? workingSets(previous) : [];
-  const warmups = previous ? recordedSets(previous).filter((set) => set.warmup) : [];
-  let warmupCount = 0;
-  return setNumbers(sets).map((number) => (number === null ? warmups[warmupCount++] : working[number - 1]));
+  const before = previous ? recordedSets(previous) : [];
+  const byKey = new Map(setSlots(before).map(({ key }, index) => [key, before[index]]));
+  return setSlots(sets).map(({ key }) => byKey.get(key));
 }
 
 /** 같은 머신(종목·브랜드·모델)에서 beforeDate보다 앞선 가장 최근 운동일의 기록. */
@@ -223,7 +275,7 @@ export function compareSet(current: RecordedSet, previous: RecordedSet | undefin
   return { volumeDiffKg: Math.round(diff * 100) / 100 };
 }
 
-/** 세트의 운동량(실제 무게 × 횟수)을 더한 값. 무게와 횟수가 모두 있는 세트만 세고 워밍업도 넣는다. */
+/** 세트의 운동량(실제 무게 × 횟수)을 더한 값. 무게와 횟수가 모두 있는 세트만 세고 워밍업과 드랍도 넣는다. */
 export function totalVolumeKg(sets: WorkoutSet[], baseKg = 0): number {
   const total = sets.filter(isRecorded).reduce((sum, set) => sum + loadKg(set, baseKg) * set.reps, 0);
   return Math.round(total * 100) / 100;

@@ -9,7 +9,7 @@ import { PARTS } from "@/features/catalog";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { buildChartData, buildTotalChartData, ProgressChart, setColor } from "@/features/progress-chart";
 import { formatWeight, toDisplayVolume, useUnitOf } from "@/features/weight-unit";
-import { recordedSets, sessionsOf, setLabel, setNumbers, useWorkoutLog, workingSets } from "@/features/workout-log";
+import { recordedSets, sessionsOf, setLabels, setNumbers, useWorkoutLog, workingSets } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
 import { loadKg } from "@/lib/load";
 import { useHydrated } from "@/lib/persisted-store";
@@ -72,6 +72,7 @@ export function ChartScreen() {
   const session = recent[selectedIndex];
   const sets = recordedSets(session);
   const numbers = setNumbers(sets);
+  const labels = setLabels(sets);
   const total = sets.reduce((sum, set) => sum + toDisplayVolume(loadKg(set, baseKg) * set.reps, unit), 0);
 
   return (
@@ -159,12 +160,12 @@ export function ChartScreen() {
           <ul className="flex flex-col gap-1.5 tabular-nums">
             {sets.map((set, index) => (
               <li key={index} className="flex items-center gap-2">
-                {/* 워밍업은 차트에 선이 없어 색 칸을 비워 둔다. */}
+                {/* 워밍업과 드랍은 차트에 선이 없어 색 칸을 비워 둔다. */}
                 <span
                   className="size-2.5 rounded-sm"
                   style={{ background: numbers[index] === null ? undefined : setColor(numbers[index]) }}
                 />
-                <span>{setLabel(numbers[index])}</span>
+                <span>{labels[index]}</span>
                 <span className="ml-auto text-muted-foreground">
                   {formatWeight(set.weightKg, unit)}
                   {unit} × {set.reps}회

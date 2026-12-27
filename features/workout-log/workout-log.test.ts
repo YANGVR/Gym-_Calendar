@@ -9,7 +9,11 @@ import {
   datesWithRecords,
   dayVolumeKg,
   insertWarmupSet,
-  setNumbers,
+  setLabels,
+  appendDropSet,
+  groupDrops,
+  recordedSets,
+  withoutBlankSets,
   workingSets,
   previousSession,
   matchPreviousSets,
@@ -228,7 +232,7 @@ describe("워밍업 세트", () => {
   });
 
   it("세트 번호는 본 세트만 1부터 센다", () => {
-    expect(setNumbers([warmup, working, working])).toEqual([null, 1, 2]);
+    expect(setLabels([warmup, working, working])).toEqual(["Warm-up", "1세트", "2세트"]);
   });
 
   it("본 세트에서는 빠지고 총 운동량에는 들어간다", () => {
@@ -236,6 +240,40 @@ describe("워밍업 세트", () => {
 
     expect(workingSets(log[0])).toEqual([working]);
     expect(totalVolumeKg(log[0].sets)).toBe(800);
+  });
+});
+
+describe("드랍세트", () => {
+  const set = (weightKg: number, reps: number) => ({ weightKg, reps });
+  const drop = (weightKg: number, reps: number) => ({ weightKg, reps, drop: true });
+  const sets = [set(10, 15), set(10, 12), drop(7.5, 8), drop(5, 8), set(10, 10)];
+
+  it("마지막 세트에 빈 드랍 줄을 붙이고, 이어 갈 본 세트가 없으면 본 세트를 붙인다", () => {
+    expect(appendDropSet([set(10, 12)])).toEqual([set(10, 12), { weightKg: null, reps: null, drop: true }]);
+    expect(appendDropSet([{ ...set(5, 10), warmup: true }]).at(-1)).toEqual({ weightKg: null, reps: null });
+  });
+
+  it("세트 번호를 늘리지 않고 앞 세트와 묶이며, 세트 수에서는 빠지고 총 운동량에는 들어간다", () => {
+    const log = saveSets([], target, sets);
+
+    expect(setLabels(sets)).toEqual(["1세트", "2세트", "드랍 1", "드랍 2", "3세트"]);
+    expect(groupDrops(sets)).toEqual([[0], [1, 2, 3], [4]]);
+    expect(workingSets(log[0])).toHaveLength(3);
+    expect(totalVolumeKg(log[0].sets)).toBe(470);
+  });
+
+  it("지난번 같은 세트의 같은 순서 드랍과 짝짓고, 다음 세트 번호는 밀리지 않는다", () => {
+    const [previous] = saveSets([], target, [set(9, 15), drop(6, 6), set(9, 12), drop(7, 8), set(9, 10)]);
+
+    expect(matchPreviousSets(sets, previous)).toEqual([set(9, 15), set(9, 12), drop(7, 8), undefined, set(9, 10)]);
+  });
+
+  it("시작 세트를 지우면 첫 드랍이 그 자리를 이어받는다", () => {
+    const log = removeSet(saveSets([], target, sets), target, 1);
+
+    expect(log[0].sets).toEqual([set(10, 15), set(7.5, 8), drop(5, 8), set(10, 10)]);
+    expect(withoutBlankSets([set(10, 15), { weightKg: null, reps: null }, drop(5, 8)])).toEqual([set(10, 15), set(5, 8)]);
+    expect(recordedSets({ ...log[0], sets: [{ weightKg: 10, reps: null }, drop(5, 8)] })).toEqual([set(5, 8)]);
   });
 });
 

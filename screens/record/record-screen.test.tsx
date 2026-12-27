@@ -312,6 +312,40 @@ describe("운동 검색", () => {
   });
 });
 
+describe("드랍세트 기록", () => {
+  it("드랍 추가를 누르면 마지막 세트가 카드로 묶이고, 다음 세트는 카드 밖에 이어진다", () => {
+    stored.log = [];
+    stored.update.mockClear();
+    stored.params = "part=어깨&exercise=레터럴 레이즈&brand=Dumbbell";
+    render(<RecordScreen />);
+    const type = (label: string, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+    type("1세트 무게", "10");
+    type("1세트 횟수", "12");
+    fireEvent.click(screen.getByRole("button", { name: "드랍 추가" }));
+    type("1세트 드랍 1 무게", "7.5");
+    type("1세트 드랍 1 횟수", "8");
+
+    const card = screen.getByRole("listitem", { name: "1세트 드랍세트" });
+    expect(card).toHaveTextContent("DROP ×1");
+    expect(card).toHaveTextContent("20회 · 180kg");
+
+    fireEvent.click(screen.getByRole("button", { name: "세트 추가" }));
+    type("2세트 무게", "10");
+    type("2세트 횟수", "10");
+    expect(within(card).queryByLabelText("2세트 무게")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "저장" }));
+
+    expect(stored.update.mock.calls[0][0]([])[0].sets).toEqual([
+      { weightKg: 10, reps: 12 },
+      { weightKg: 7.5, reps: 8, drop: true },
+      { weightKg: 10, reps: 10 },
+    ]);
+    stored.params = "";
+  });
+});
+
 describe("행잉 레그 레이즈 기록", () => {
   it("무게 칸 대신 몸무게를 한 번 적고, 모든 세트에 그 무게로 저장한다", () => {
     stored.log = [];

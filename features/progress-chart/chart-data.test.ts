@@ -23,13 +23,13 @@ describe("차트 데이터", () => {
     ]);
   });
 
-  it("워밍업 세트는 선에는 없고 합계에는 들어간다", () => {
+  it("워밍업과 드랍은 선에는 없고 합계에는 들어간다", () => {
     const sessions = [
-      { date: "2026-10-29", sets: [{ weightKg: 20, reps: 15, warmup: true }, { weightKg: 50, reps: 10 }] },
+      { date: "2026-10-29", sets: [{ weightKg: 20, reps: 15, warmup: true }, { weightKg: 50, reps: 10 }, { weightKg: 30, reps: 10, drop: true }] },
     ];
 
     expect(buildChartData(sessions, "kg").lines).toEqual([{ setNumber: 1, points: [500] }]);
-    expect(buildTotalChartData(sessions, "kg").lines[0].points).toEqual([800]);
+    expect(buildTotalChartData(sessions, "kg").lines[0].points).toEqual([1100]);
   });
 
   it("최근 5번 운동일만 보여준다", () => {

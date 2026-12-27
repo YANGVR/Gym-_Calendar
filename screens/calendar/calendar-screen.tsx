@@ -25,8 +25,7 @@ import {
   previousSession,
   removeSet,
   removeWorkout,
-  setLabel,
-  setNumbers,
+  setLabels,
   setSetValue,
   totalVolumeKg,
   useWorkoutLog,
@@ -37,6 +36,7 @@ import { formatDateLabel, monthCells, parseISODate } from "@/lib/date";
 import { useToday } from "@/lib/use-today";
 import { cn } from "@/lib/utils";
 
+import { DROP_TEXT } from "../drop-style";
 import { PART_BACKGROUND } from "../part-background";
 import { useMachineBase } from "../use-machine-base";
 import { formatVolume, VolumeComparison, VolumeDiff } from "../volume-diff";
@@ -294,8 +294,8 @@ function WorkoutCard({
   onChangeSet: (index: number, patch: { weightKg?: number | null; reps?: number | null }) => void;
   onRemoveSet: (index: number) => void;
 }) {
-  const numbers = setNumbers(workout.sets);
-  const rows = workout.sets.map((set, index) => ({ set, index, label: setLabel(numbers[index]) }));
+  const labels = setLabels(workout.sets);
+  const rows = workout.sets.map((set, index) => ({ set, index, label: labels[index] }));
   const previousByRow = matchPreviousSets(workout.sets, previous);
   const totalKg = totalVolumeKg(workout.sets, baseKg);
   // 몸무게를 세트 무게로 쓰는 종목은 횟수만 고치고, 새 세트에는 그날의 몸무게를 채운다.
@@ -349,7 +349,7 @@ function WorkoutCard({
                   "grid items-center gap-2",
                   ownWeight ? "grid-cols-[4rem_1fr_3.5rem]" : "grid-cols-[4rem_1fr_1fr_3.5rem]"
                 )}>
-                <span className="whitespace-nowrap text-sm font-bold text-muted-foreground">{label}</span>
+                <span className={cn("whitespace-nowrap text-sm font-bold", set.drop ? DROP_TEXT : "text-muted-foreground")}>{label}</span>
                 {!ownWeight && <NumberField
                   label={`${label} 무게`}
                   value={set.weightKg}
@@ -395,7 +395,7 @@ function WorkoutCard({
               const diff = !set.warmup && isRecorded(set) ? compareSet(set, before, baseKg) : null;
               return (
                 <li key={index} className="grid grid-cols-[4rem_1fr] items-baseline gap-x-2">
-                  <span className="whitespace-nowrap font-bold text-muted-foreground">{label}</span>
+                  <span className={cn("whitespace-nowrap font-bold", set.drop ? DROP_TEXT : "text-muted-foreground")}>{label}</span>
                   <span className="font-semibold">
                     {isRecorded(set) && `${formatWeight(set.weightKg, unit)}${unit} × ${set.reps}회`}
                   </span>

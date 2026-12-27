@@ -10,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { imageOf, isEquipment } from "@/features/catalog";
 import { fetchFriendLists } from "@/features/friends";
 import { formatWeight, useUnitOf } from "@/features/weight-unit";
-import { datesWithRecords, fetchWorkoutsOf, recordedSets, setLabel, setNumbers, workoutsOn, type Workout } from "@/features/workout-log";
+import { datesWithRecords, fetchWorkoutsOf, recordedSets, setLabels, workoutsOn, type Workout } from "@/features/workout-log";
 import { formatDateLabel } from "@/lib/date";
 
 type State = { status: "loading" } | { status: "error" } | { status: "ready"; username: string; log: Workout[] };
@@ -95,7 +95,7 @@ export function FriendLogScreen() {
                       {recordedSets(workout).map((set, index, sets) => (
                         <li key={index} className="flex gap-2">
                           <span className="w-16 whitespace-nowrap text-muted-foreground">
-                            {setLabel(setNumbers(sets)[index])}
+                            {setLabels(sets)[index]}
                           </span>
                           <span>
                             {formatWeight(set.weightKg, unitOf(workout))}

@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils";
 
 import { parseRecordLink, recordHref } from "../record-link";
 import { DataGate } from "./data-gate";
+import { WorkoutList } from "./workout-list";
 
 const TABS = [
   { href: "/", label: "기록", title: "헬스 일지", Icon: DumbbellIcon },
@@ -166,38 +167,24 @@ export function AppShell({ children }: { children: ReactNode }) {
             {stripDate === today ? "오늘 한 운동" : `${formatDateLabel(stripDate)} 한 운동`}
             {partSummary && <span className="ml-2 font-semibold text-foreground">{partSummary}</span>}
           </h2>
-          <div className="flex flex-wrap gap-1.5">
-            {onRecord && (
-              <Link
-                href={recordHref({ ...record?.selected, date: record?.date, pick: true }, today)}
-                className={cn(buttonVariants({ variant: "outline", size: "sm" }), "border-dashed text-muted-foreground")}
-              >
-                + 운동 추가
-              </Link>
-            )}
-            {workouts.map((workout) => {
-              const active =
-                onRecord &&
+          {workouts.length > 0 && (
+            <WorkoutList
+              workouts={workouts}
+              hrefOf={(workout) => recordHref({ ...workout, date: workout.date }, today)}
+              isOpen={(workout) =>
                 !record?.pick &&
                 record?.selected?.exercise === workout.exercise &&
                 record.selected.brand === workout.brand &&
-                record.selected.model === workout.model;
-              return (
-                <Link
-                  key={workout.id}
-                  href={recordHref({ ...workout, date: workout.date }, today)}
-                  aria-label={`${workout.exercise} ${workout.brand}${workout.model ? ` ${workout.model}` : ""} 기록 열기`}
-                  className={cn(
-                    buttonVariants({ variant: active ? "default" : "outline", size: "sm" }),
-                    "max-w-full"
-                  )}
-                >
-                  <span>{workout.exercise}</span>
-                  <small className="truncate text-[0.7rem] opacity-70">{workout.brand}</small>
-                </Link>
-              );
-            })}
-          </div>
+                record.selected.model === workout.model
+              }
+            />
+          )}
+          <Link
+            href={recordHref({ ...record?.selected, date: record?.date, pick: true }, today)}
+            className={cn(buttonVariants({ variant: "outline" }), "w-full border-dashed text-muted-foreground")}
+          >
+            + 운동 추가
+          </Link>
         </section>
       )}
 

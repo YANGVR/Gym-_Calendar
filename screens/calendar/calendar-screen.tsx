@@ -37,6 +37,7 @@ import { formatDateLabel, monthCells, parseISODate } from "@/lib/date";
 import { useToday } from "@/lib/use-today";
 import { cn } from "@/lib/utils";
 
+import { PART_BACKGROUND } from "../part-background";
 import { useMachineBase } from "../use-machine-base";
 import { formatVolume, VolumeComparison, VolumeDiff } from "../volume-diff";
 
@@ -47,16 +48,6 @@ const formatTotal = (kg: number) => `${Math.round(kg).toLocaleString()}kg`;
 
 // 날짜 아래 부위 이름에만 쓰는 둥근 글꼴. 굵기가 하나뿐이라 따로 굵게 하지 않는다.
 const partFont = Jua({ weight: "400", subsets: ["latin"] });
-
-// 부위마다 다른 배경색. 글자는 모두 흰색이라 흰 글자가 잘 보이는 진한 색만 쓴다.
-const PART_BACKGROUND: Record<string, string> = {
-  가슴: "bg-red-700",
-  등: "bg-blue-700",
-  어깨: "bg-amber-700",
-  하체: "bg-green-700",
-  팔: "bg-purple-700",
-  복근: "bg-teal-700",
-};
 
 export function CalendarScreen() {
   const today = useToday();
